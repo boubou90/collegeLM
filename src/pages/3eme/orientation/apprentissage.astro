@@ -89,10 +89,10 @@ const sections = [
 
 <ClassLayout title="L'apprentissage après la 3ème" level="3eme">
   <div class="apprentissage-container">
-    <BackButton href="/3eme/orientation" />
+    <BackButton href="/3eme/orientation/" />
     <h1>L'apprentissage après la 3ème</h1>
     
-    <div class="introduction" data-aos="fade-up">
+    <div class="introduction">
       <p>
         L'apprentissage est une voie de formation qui permet d'acquérir une expérience professionnelle 
         tout en préparant un diplôme. C'est une excellente façon d'apprendre un métier et d'entrer 
@@ -102,7 +102,7 @@ const sections = [
 
     <div class="sections">
       {sections.map(section => (
-        <section class="info-section" data-aos="fade-up">
+        <section class="info-section">
           <h2>{section.title}</h2>
           <div class="content">
             {section.content.split('\n').map(line => (
@@ -113,7 +113,7 @@ const sections = [
       ))}
     </div>
 
-    <div class="resources" data-aos="fade-up">
+    <div class="resources">
       <h2>Ressources utiles</h2>
       <div class="links">
         <a href="https://www.alternance.emploi.gouv.fr" target="_blank" rel="noopener noreferrer" class="resource-link">
@@ -146,6 +146,7 @@ const sections = [
 </ClassLayout>
 
 <style>
+  /* LOT 5, phase 3 : couleurs figées remplacées par les tokens clair/sombre (src/styles/tokens.css) */
   .apprentissage-container {
     max-width: 1200px;
     margin: 0 auto;
@@ -160,7 +161,7 @@ const sections = [
   }
 
   .introduction {
-    background: white;
+    background: var(--surface);
     padding: 2rem;
     border-radius: 1rem;
     margin-bottom: 2rem;
@@ -168,7 +169,7 @@ const sections = [
   }
 
   .introduction p {
-    color: #64748b;
+    color: var(--muted);
     line-height: 1.6;
     font-size: 1.1rem;
   }
@@ -179,7 +180,7 @@ const sections = [
   }
 
   .info-section {
-    background: white;
+    background: var(--surface);
     padding: 2rem;
     border-radius: 1rem;
     box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
@@ -192,17 +193,19 @@ const sections = [
   }
 
   .content {
-    color: #4b5563;
+    color: var(--graphite);
     line-height: 1.8;
   }
 
   .content p {
     margin-bottom: 0.5rem;
+    /* L'adresse www.alternance.emploi.gouv.fr ne doit pas élargir la carte à 320 px */
+    overflow-wrap: anywhere;
   }
 
   .resources {
     margin-top: 3rem;
-    background: white;
+    background: var(--surface);
     padding: 2rem;
     border-radius: 1rem;
     box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
@@ -216,7 +219,7 @@ const sections = [
 
   .links {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
     gap: 1rem;
   }
 
@@ -225,7 +228,7 @@ const sections = [
     align-items: center;
     gap: 0.5rem;
     padding: 1rem;
-    background: var(--primary);
+    background: var(--primary-solid);
     color: white;
     text-decoration: none;
     border-radius: 0.5rem;
@@ -233,7 +236,7 @@ const sections = [
   }
 
   .resource-link:hover {
-    background: var(--primary-dark);
+    background: var(--primary-solid-hover);
     transform: translateY(-2px);
   }
 

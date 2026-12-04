@@ -1,0 +1,158 @@
+/*
+ * Tokens de design — direction « Atelier lumineux » (refonte 2026-12).
+ * Reprend l'identité du site en ligne (commit 2a75879) : fond clair bleuté, cartes blanches arrondies
+ * à ombre douce, titres bleu nuit, bandeau d'accueil dégradé bleu → violet, une couleur par niveau.
+ * Référence : .claude/skills/premium-web-design/SKILL.md (valeurs et ratios de contraste).
+ * Importé une seule fois, en global, par src/layouts/Layout.astro.
+ *
+ * Les noms hérités de la direction précédente (--paper, --ink, --graphite, --rule, --font-mono…) sont
+ * conservés pour que les 88 fichiers qui les utilisent suivent la nouvelle direction sans réécriture.
+ */
+
+:root {
+  /* Neutres (ratios mesurés sur --paper et sur blanc) */
+  --paper: #F5F7FB;        /* fond de page, bleuté très clair */
+  --surface: #FFFFFF;      /* cartes et blocs posés */
+  --surface-2: #F8FAFC;    /* fond secondaire dans une carte */
+  --ink: #1E293B;          /* texte principal : 13,6:1 */
+  --graphite: #475569;     /* texte secondaire : 7,1:1 */
+  --muted: #56627A;        /* métadonnées : 5,7:1 */
+  --rule: #E2E8F0;         /* bordures fines */
+  --rule-strong: #CBD5E1;  /* bordures marquées (tableaux, champs) */
+  --hover: #EEF2F8;        /* survol */
+  --mark: #FFE58A;         /* surligneur pédagogique (encre dessus : 14:1) */
+  --focus: #2563EB;        /* anneau de focus */
+  --title: #1E3A8A;        /* titres de section : 9,7:1 */
+
+  /* Marque du site : dégradé du bandeau d'accueil (identique au site en ligne), texte blanc ≥ 6,3:1 */
+  --brand: #4338CA;
+  --brand-grad: linear-gradient(135deg, #1E3A8A 0%, #4338CA 60%, #6D28D9 100%);
+
+  /* Niveaux — valeurs de base imposées (repères graphiques, jamais pour du texte sur fond clair) */
+  --c-5eme: #3B82F6;
+  --c-4eme: #10B981;
+  --c-3eme: #F97316;
+  /* Encres de niveau (texte coloré, boutons pleins à texte blanc) */
+  --c-5eme-ink: #1D4ED8;   /* 6,3:1 sur --paper */
+  --c-4eme-ink: #047857;   /* 5,1:1 */
+  --c-3eme-ink: #C2410C;   /* 4,8:1 */
+  /* Teintes douces (fonds de pastilles, d'encadrés) */
+  --c-5eme-soft: #EFF6FF;
+  --c-4eme-soft: #ECFDF5;
+  --c-3eme-soft: #FFF7ED;
+  /* Dégradés de bandeau : texte blanc ≥ 5,2:1 sur les deux premiers tiers, ≥ 3,5:1 (grand texte) à l'extrémité */
+  --c-5eme-grad: linear-gradient(135deg, #1E3A8A 0%, #1D4ED8 55%, #2563EB 100%);
+  --c-4eme-grad: linear-gradient(135deg, #064E3B 0%, #047857 55%, #059669 100%);
+  --c-3eme-grad: linear-gradient(135deg, #7C2D12 0%, #C2410C 55%, #EA580C 100%);
+  --on-level: #0B1220;     /* texte posé sur une couleur de base claire */
+
+  /* Retours d'action (quiz) */
+  --success: #047857;
+  --danger: #B91C1C;
+
+  /* Niveau courant : surchargé par [data-level] */
+  --level: var(--c-5eme);
+  --level-ink: var(--c-5eme-ink);
+  --level-soft: var(--c-5eme-soft);
+  --level-grad: var(--c-5eme-grad);
+
+  /* Typographie : police du système, comme le site en ligne (San Francisco, Segoe UI, Roboto…).
+     Aucun fichier de police à télécharger. --font-mono est un alias conservé pour les anciens repères. */
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: var(--font-sans);
+  --fs-meta: 0.8125rem;
+  --fs-small: 0.875rem;
+  --fs-body: 1.0625rem;
+  --fs-lead: 1.1875rem;
+  --fs-h4: 1.0625rem;
+  --fs-h3: 1.25rem;
+  --fs-h2: clamp(1.375rem, 1.1rem + 1vw, 1.75rem);
+  --fs-h1: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+  --fs-display: clamp(2.125rem, 1.4rem + 3vw, 3.5rem);
+  --lh-body: 1.65;
+  --lh-title: 1.2;
+  --measure: 72ch;
+
+  /* Espacements (échelle 4 px) */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
+  --sp-9: 96px;
+
+  /* Formes : l'arrondi suit la hiérarchie (bandeau > carte > bloc > élément) */
+  --radius: 12px;          /* blocs, champs, boutons carrés */
+  --radius-sm: 8px;        /* petits éléments (pastilles carrées, cases) */
+  --radius-lg: 20px;       /* cartes */
+  --radius-xl: 28px;       /* bandeaux */
+  --radius-pill: 999px;    /* boutons d'action, badges */
+  --rule-w: 1px;
+  --rule-w-strong: 1px;
+
+  /* Ombres douces, teintées d'ardoise */
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.07);
+  --shadow-md: 0 2px 4px rgba(15, 23, 42, 0.04), 0 10px 24px -6px rgba(15, 23, 42, 0.12);
+  --shadow-lg: 0 4px 8px rgba(15, 23, 42, 0.04), 0 24px 48px -12px rgba(15, 23, 42, 0.18);
+  --shadow-brand: 0 24px 48px -16px rgba(67, 56, 202, 0.45);
+
+  /* Composants partagés (R1.1) : mêmes mesures partout, ajustées une seule fois pour le mobile */
+  --gutter: 2rem;          /* marge latérale des pages */
+  --card-pad: var(--sp-5); /* rembourrage d'une carte */
+  --card-pad-lg: var(--sp-6);
+  --btn-h: 50px;           /* hauteur des boutons d'action */
+  --btn-pad-x: var(--sp-6);
+  --btn-fs: 1rem;
+  --tile: 52px;            /* tuile d'icône ou de numéro */
+  --tile-radius: 16px;
+
+  /* Mouvement (retours d'action) */
+  --t-fast: 150ms;
+  --t-open: 220ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (max-width: 640px) {
+  :root {
+    --gutter: 1rem;
+    --card-pad: var(--sp-4);
+    --card-pad-lg: var(--sp-5);
+    --btn-h: 48px;
+    --btn-pad-x: var(--sp-5);
+    --tile: 44px;
+    --tile-radius: 14px;
+  }
+}
+
+[data-level="4eme"] { --level: var(--c-4eme); --level-ink: var(--c-4eme-ink); --level-soft: var(--c-4eme-soft); --level-grad: var(--c-4eme-grad); }
+[data-level="3eme"] { --level: var(--c-3eme); --level-ink: var(--c-3eme-ink); --level-soft: var(--c-3eme-soft); --level-grad: var(--c-3eme-grad); }
+
+[data-theme="dark"] {
+  --paper: #0F172A;
+  --surface: #1E293B;
+  --surface-2: #172036;
+  --ink: #F1F5F9;          /* 16,3:1 */
+  --graphite: #CBD5E1;     /* 12,0:1 */
+  --muted: #94A3B8;        /* 7,0:1 ; 5,7:1 sur --surface */
+  --rule: #334155;
+  --rule-strong: #475569;
+  --hover: #26334A;
+  --mark: #5B4A12;
+  --focus: #60A5FA;
+  --title: #93C5FD;
+  --c-5eme-ink: #60A5FA;
+  --c-4eme-ink: #34D399;
+  --c-3eme-ink: #FB923C;
+  --c-5eme-soft: rgba(59, 130, 246, 0.14);
+  --c-4eme-soft: rgba(16, 185, 129, 0.14);
+  --c-3eme-soft: rgba(249, 115, 22, 0.14);
+  --success: #34D399;
+  --danger: #F87171;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 2px 4px rgba(0, 0, 0, 0.2), 0 10px 24px -6px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 4px 8px rgba(0, 0, 0, 0.2), 0 24px 48px -12px rgba(0, 0, 0, 0.55);
+  --shadow-brand: 0 24px 48px -16px rgba(0, 0, 0, 0.6);
+}

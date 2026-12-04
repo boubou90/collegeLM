@@ -1,0 +1,352 @@
+/* ── LOT D : interface des quiz de séquence — restylée par la refonte « Atelier lumineux » ──
+   (carte arrondie à bandeau du niveau, boutons en pilule, réponses en cartes, barres arrondies ;
+   structure, classes et logique inchangées — ligne réservée du meilleur score A1 conservée)
+   Utilisé uniquement par SequenceQuiz.tsx (4 modèles de quiz, 28 pages). Classes préfixées « sq- ».
+   Couleurs : tokens du site (clair et sombre) ; couleur du niveau par [data-level] (--level, --level-ink)
+   et, pour les fonds pleins à texte blanc, --sq-accent (encre du niveau, posée par le composant). */
+
+.sq {
+  --sq-accent: #1D4ED8;
+  max-width: 700px;
+  margin: 2rem auto;
+  background: var(--surface);
+  color: var(--ink);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  padding: calc(var(--card-pad-lg) + 6px) var(--sp-7) var(--sp-7);
+}
+.sq::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 6px;
+  background: var(--level-grad);
+}
+
+/* Repère de niveau (ex. « 4ème — Séquence 1 ») */
+.sq-chip {
+  display: inline-block;
+  padding: 4px 14px;
+  background: var(--sq-accent);
+  color: #ffffff;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  border-radius: var(--radius-pill);
+}
+
+/* Boutons */
+.sq-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  min-height: var(--btn-h);
+  padding: 0 var(--btn-pad-x);
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font: inherit;
+  font-size: var(--btn-fs);
+  line-height: 1.2;
+  text-align: center;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform var(--t-fast) var(--ease-out), box-shadow var(--t-fast), background-color var(--t-fast);
+}
+
+.sq-btn-primary {
+  background: linear-gradient(135deg, var(--sq-accent), color-mix(in srgb, var(--sq-accent) 72%, #000));
+  border-color: var(--sq-accent);
+  color: #ffffff;
+  box-shadow: 0 10px 22px -10px var(--sq-accent);
+}
+.sq-btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 28px -10px var(--sq-accent); }
+
+.sq-btn-secondary {
+  background: var(--surface);
+  border-color: var(--rule-strong);
+  color: var(--title);
+}
+.sq-btn-secondary:hover { background: var(--hover); }
+
+.sq-btn:focus-visible,
+.sq-answer:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ── 1. Écran de lancement : centré, comme sur le site en ligne ── */
+.sq-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: var(--sp-4);
+  text-align: center;
+}
+
+.sq-intro-icon {
+  display: grid;
+  place-items: center;
+  width: 80px;
+  height: 80px;
+  font-size: 2.5rem;
+  line-height: 1;
+  background: var(--level-soft);
+  border-radius: 50%;
+  box-shadow: 0 0 0 8px color-mix(in srgb, var(--level-soft) 50%, transparent);
+  color: var(--level-ink); /* LOT F, phase 4 : pictogramme SVG de la couleur du niveau */
+}
+
+.sq-title {
+  margin: var(--sp-3) 0 var(--sp-1);
+  font-size: var(--fs-h2);
+  font-weight: 800;
+  line-height: var(--lh-title);
+  color: var(--title);
+}
+
+.sq-subject {
+  margin: 0 0 var(--sp-2);
+  font-size: var(--fs-lead);
+  font-weight: 700;
+  color: var(--level-ink);
+}
+
+.sq-meta {
+  margin: 0 0 var(--sp-2);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--graphite);
+}
+
+/* LOT A1 (CLS) : ligne du meilleur score toujours présente, hauteur réservée d'une ligne. À conserver. */
+.sq-best {
+  min-height: 1.6em;
+  margin: 0 0 var(--sp-4);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--graphite);
+}
+.sq-best strong { color: var(--ink); }
+
+/* ── 2. Progression ── */
+.sq-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-3);
+}
+
+.sq-count {
+  font-size: 0.9375rem;
+  font-weight: 800;
+  color: var(--title);
+  font-variant-numeric: tabular-nums;
+}
+
+.sq-progress {
+  height: 10px;
+  margin-bottom: var(--sp-5);
+  background: var(--hover);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+.sq-progress-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--level-grad);
+  transition: width 0.3s ease;
+}
+
+/* ── 3. Question et réponses ── */
+.sq-question {
+  margin: 0 0 var(--sp-5);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--title);
+}
+
+.sq-answers {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.sq-answer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  width: 100%;
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--surface);
+  color: var(--ink);
+  border: 2px solid var(--rule);
+  border-radius: var(--radius-lg);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.45;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--t-fast), background-color var(--t-fast), transform var(--t-fast) var(--ease-out);
+}
+
+/* Survol réservé aux appareils à pointeur (sur écran tactile, il resterait affiché après le toucher) */
+@media (hover: hover) {
+  .sq-answer:hover { border-color: var(--level); background: var(--level-soft); transform: translateX(3px); }
+}
+
+.sq-letter {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  font-size: 0.9375rem;
+  font-weight: 800;
+  color: var(--level-ink);
+  background: var(--level-soft);
+  border: 0;
+  border-radius: 50%;
+}
+
+/* Après la réponse : bonne réponse, réponse fausse choisie, autres réponses atténuées */
+.sq-answer.is-locked { cursor: default; }
+.sq-answer.is-locked:hover { background: var(--surface); border-color: var(--rule); transform: none; }
+
+.sq-answer.is-correct,
+.sq-answer.is-correct:hover {
+  border-color: var(--success);
+  background: color-mix(in srgb, var(--success) 14%, var(--surface));
+}
+.sq-answer.is-correct .sq-letter {
+  background: var(--success);
+  border-color: var(--success);
+  color: var(--paper);
+}
+
+.sq-answer.is-wrong,
+.sq-answer.is-wrong:hover {
+  border-color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 12%, var(--surface));
+}
+.sq-answer.is-wrong .sq-letter {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: var(--paper);
+}
+
+/* Repère de correction visible sans la couleur (coche / croix) — LOT F, phase 4 : icônes SVG en masque,
+   colorées par la couleur de fond (succès / erreur), au lieu des caractères coche / croix */
+.sq-answer.is-correct::after,
+.sq-answer.is-wrong::after {
+  content: '';
+  flex-shrink: 0;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-left: auto;
+  -webkit-mask: var(--sq-mark) center / contain no-repeat;
+  mask: var(--sq-mark) center / contain no-repeat;
+}
+.sq-answer.is-correct::after {
+  background-color: var(--success);
+  --sq-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12.5 9.5 17.5 19.5 6.5'/%3E%3C/svg%3E");
+}
+.sq-answer.is-wrong::after {
+  background-color: var(--danger);
+  --sq-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 6l12 12M18 6 6 18'/%3E%3C/svg%3E");
+}
+
+.sq-answer.is-dim { color: var(--muted); }
+.sq-answer.is-dim .sq-letter { color: var(--muted); border-color: var(--rule); }
+
+.sq-next {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--sp-5);
+}
+
+/* ── 4. Résultats ── */
+.sq-result { text-align: center; }
+
+.sq-stars {
+  display: flex;
+  justify-content: center;
+  gap: 0.4rem;
+  font-size: 2rem;
+  color: var(--level); /* LOT F, phase 4 : étoiles SVG de la couleur du niveau */
+}
+
+.sq-score {
+  margin: var(--sp-3) 0 var(--sp-3);
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--title);
+  font-variant-numeric: tabular-nums;
+}
+
+.sq-scorebar {
+  max-width: 320px;
+  height: 12px;
+  margin: 0 auto var(--sp-4);
+  background: var(--hover);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+.sq-scorebar span {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--level-grad);
+}
+
+.sq-msg {
+  margin: 0 0 var(--sp-2);
+  font-size: var(--fs-body);
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.sq-best-final {
+  margin: 0 0 var(--sp-2);
+  font-size: 0.9rem;
+  color: var(--graphite);
+}
+
+/* R1.1 : boutons de fin de quiz de même largeur (celle du plus long) */
+.sq-actions {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  justify-content: center;
+  width: max-content;
+  max-width: 100%;
+  margin: var(--sp-5) auto 0;
+  gap: var(--sp-3);
+}
+
+@media (max-width: 640px) {
+  .sq { padding: calc(var(--card-pad-lg) + 6px) var(--card-pad) var(--card-pad-lg); border-radius: var(--radius-lg); }
+  .sq-actions { grid-auto-flow: row; width: 100%; }
+  .sq-intro { gap: var(--sp-3); }
+  .sq-intro-icon { width: 60px; height: 60px; font-size: 1.875rem; }
+  .sq-title { margin-top: var(--sp-2); }
+  .sq-intro .sq-btn,
+  .sq-actions .sq-btn { width: 100%; }
+  .sq-next .sq-btn { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sq-progress-fill { transition: none; }
+}

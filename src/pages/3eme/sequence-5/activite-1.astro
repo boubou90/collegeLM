@@ -25,7 +25,7 @@ const documents: { title: string; pdfUrl: string }[] = [
 ---
 
 <ClassLayout title="Activité 1 - Séquence 5 - 3ème" level={level}>
-  <BackButton href={`/${level}/sequence-5`} />
+  <BackButton href={`/${level}/sequence-5/`} />
   <h1>Séquence 5 – Datas : Le poids caché de nos vies numériques · Activité 1</h1>
 
   <ActivitySection
@@ -34,7 +34,7 @@ const documents: { title: string; pdfUrl: string }[] = [
     documents={documents}
     activityNumber={1}
     totalActivities={1}
-    sequenceHref="/3eme/sequence-5"
+    sequenceHref="/3eme/sequence-5/"
     sequenceLabel="Séquence 5 – Datas : Le poids caché de nos vies numériques"
     retenir={{
       definitions: [
@@ -322,9 +322,11 @@ const documents: { title: string; pdfUrl: string }[] = [
 </ClassLayout>
 
 <style>
+  /* LOT C : « Bureau d'études » — arrondis de 2 px, sans ombre ni dégradé ; panneaux lisibles en mode sombre.
+     Contenus, couleurs pédagogiques des cartes et liens inchangés. */
   h1 {
     text-align: center;
-    color: #1e3a8a;
+    color: var(--heading);
     margin-bottom: 2rem;
   }
 
@@ -337,7 +339,7 @@ const documents: { title: string; pdfUrl: string }[] = [
     margin-bottom: 1.75rem;
     padding: 0.75rem 1rem;
     background: #f0f4ff;
-    border-radius: 0.5rem;
+    border-radius: var(--radius);
     border: 1px solid #c7d7f9;
   }
 
@@ -350,7 +352,7 @@ const documents: { title: string; pdfUrl: string }[] = [
   .competences-titre {
     font-size: 0.75rem;
     font-weight: 700;
-    color: #64748b;
+    color: var(--graphite); /* LOT 5 : #64748b = 4,4:1 sur #f0f4ff */
     text-transform: uppercase;
     letter-spacing: 0.05em;
     width: 100%;
@@ -363,7 +365,7 @@ const documents: { title: string; pdfUrl: string }[] = [
   .competence-tag {
     font-size: 0.78rem;
     font-weight: 600;
-    color: #1e3a8a;
+    color: var(--heading);
     background: #dbeafe;
     border-radius: 999px;
     padding: 0.2rem 0.65rem;
@@ -392,7 +394,7 @@ const documents: { title: string; pdfUrl: string }[] = [
   .section-bloc h3 {
     font-size: 1.05rem;
     font-weight: 800;
-    color: #1e3a8a;
+    color: var(--heading);
     margin-bottom: 0.75rem;
     padding-bottom: 0.35rem;
     border-bottom: 2px solid #dbeafe;
@@ -414,10 +416,10 @@ const documents: { title: string; pdfUrl: string }[] = [
     margin-top: 0.75rem;
     padding: 0.6rem 0.9rem;
     background: #f1f5fb;
-    border-left: 3px solid #1e3a8a;
-    border-radius: 0 0.4rem 0.4rem 0;
+    border-left: 3px solid var(--heading);
+    border-radius: 0 var(--radius) var(--radius) 0;
     font-size: 0.88rem;
-    color: #1e3a8a;
+    color: var(--heading);
     line-height: 1.6;
   }
 
@@ -431,7 +433,7 @@ const documents: { title: string; pdfUrl: string }[] = [
   .objectif {
     background: #f8faff;
     border: 1px solid #dbeafe;
-    border-radius: 0.6rem;
+    border-radius: var(--radius);
     padding: 1rem 1.25rem;
   }
 
@@ -454,9 +456,9 @@ const documents: { title: string; pdfUrl: string }[] = [
   .problematique-box {
     margin-top: 0.75rem;
     padding: 0.75rem 1rem;
-    background: #1e3a8a;
+    background: var(--surface-strong);
     color: #fff;
-    border-radius: 0.5rem;
+    border-radius: var(--radius);
     font-size: 0.9rem;
     line-height: 1.6;
   }
@@ -471,7 +473,7 @@ const documents: { title: string; pdfUrl: string }[] = [
     margin: 1rem 0;
     padding: 1rem;
     background: #f8fafc;
-    border-radius: 0.5rem;
+    border-radius: var(--radius);
     border: 1px solid #e2e8f0;
   }
 
@@ -496,7 +498,7 @@ const documents: { title: string; pdfUrl: string }[] = [
 
   .parcours-fleche {
     font-size: 1.4rem;
-    color: #1e3a8a;
+    color: var(--heading);
     font-weight: 700;
     padding-top: 0.75rem;
   }
@@ -515,10 +517,10 @@ const documents: { title: string; pdfUrl: string }[] = [
     gap: 0.75rem;
     align-items: flex-start;
     padding: 0.7rem 1rem;
-    border-radius: 0.4rem;
+    border-radius: var(--radius);
     font-size: 0.9rem;
     line-height: 1.55;
-    border-left: 3px solid #1e3a8a;
+    border-left: 3px solid var(--heading);
     background: #f8fafc;
   }
 
@@ -534,7 +536,7 @@ const documents: { title: string; pdfUrl: string }[] = [
   .multiple-carte {
     background: #f0f4ff;
     border: 1px solid #c7d7f9;
-    border-radius: 0.5rem;
+    border-radius: var(--radius);
     padding: 0.75rem;
     text-align: center;
   }
@@ -547,7 +549,7 @@ const documents: { title: string; pdfUrl: string }[] = [
   .multiple-symbole {
     font-size: 1.4rem;
     font-weight: 900;
-    color: #1e3a8a;
+    color: var(--heading);
     font-family: monospace;
   }
 
@@ -560,7 +562,7 @@ const documents: { title: string; pdfUrl: string }[] = [
 
   .multiple-val {
     font-size: 0.72rem;
-    color: #64748b;
+    color: var(--graphite); /* LOT 5 : #64748b < 4,5:1 sur fond pastel */
   }
 
   /* ── Facteurs ── */
@@ -574,8 +576,8 @@ const documents: { title: string; pdfUrl: string }[] = [
   .facteur-item {
     padding: 0.5rem 0.9rem;
     background: #f8fafc;
-    border-left: 3px solid #1e3a8a;
-    border-radius: 0 0.4rem 0.4rem 0;
+    border-left: 3px solid var(--heading);
+    border-radius: 0 var(--radius) var(--radius) 0;
     font-size: 0.875rem;
     line-height: 1.5;
   }
@@ -589,7 +591,7 @@ const documents: { title: string; pdfUrl: string }[] = [
   }
 
   .taille-carte {
-    border-radius: 0.5rem;
+    border-radius: var(--radius);
     padding: 0.9rem;
     text-align: center;
     border: 1px solid;
@@ -624,7 +626,7 @@ const documents: { title: string; pdfUrl: string }[] = [
   }
 
   .incidence-bloc {
-    border-radius: 0.5rem;
+    border-radius: var(--radius);
     padding: 0.9rem 1rem;
     border: 1px solid;
   }
@@ -661,8 +663,8 @@ const documents: { title: string; pdfUrl: string }[] = [
     gap: 0.75rem;
     align-items: flex-start;
     background: #f8fafc;
-    border-left: 3px solid #1e3a8a;
-    border-radius: 0 0.4rem 0.4rem 0;
+    border-left: 3px solid var(--heading);
+    border-radius: 0 var(--radius) var(--radius) 0;
     padding: 0.65rem 0.9rem;
     font-size: 0.875rem;
     line-height: 1.55;
@@ -679,7 +681,7 @@ const documents: { title: string; pdfUrl: string }[] = [
     padding: 0.75rem 1rem;
     background: #fffbeb;
     border: 1px solid #fcd34d;
-    border-radius: 0.5rem;
+    border-radius: var(--radius);
   }
 
   .hypothese-item {
@@ -693,7 +695,7 @@ const documents: { title: string; pdfUrl: string }[] = [
   .exemple-calcul {
     background: #f8fafc;
     border-left: 3px solid #2563eb;
-    border-radius: 0 0.5rem 0.5rem 0;
+    border-radius: 0 var(--radius) var(--radius) 0;
     padding: 0.9rem 1rem;
     font-size: 0.875rem;
     line-height: 1.7;
@@ -732,14 +734,14 @@ const documents: { title: string; pdfUrl: string }[] = [
   .resource-links li {
     padding: 0.75rem 1rem;
     background: #f1f5fb;
-    border-left: 3px solid #1e3a8a;
-    border-radius: 0 0.4rem 0.4rem 0;
+    border-left: 3px solid var(--heading);
+    border-radius: 0 var(--radius) var(--radius) 0;
     font-size: 0.9rem;
     line-height: 1.6;
   }
 
   .resource-links a {
-    color: #1e3a8a;
+    color: var(--heading);
     font-weight: 500;
     text-decoration: underline;
     text-underline-offset: 2px;
@@ -753,4 +755,43 @@ const documents: { title: string; pdfUrl: string }[] = [
     .parcours-chaine { flex-direction: column; align-items: center; }
     .parcours-fleche { transform: rotate(90deg); }
   }
+
+  /* LOT 5, phase 3 : équivalents sombres des fonds clairs et textes foncés figés de cette page
+     (le fond restait clair en mode sombre alors que le texte devenait clair). Couleurs claires inchangées. */
+  :global([data-theme="dark"]) /* ── Compétences ── */
+  .competences-box { background: var(--surface); }
+  :global([data-theme="dark"]) .section-bloc h4 { color: var(--ink); }
+  :global([data-theme="dark"]) /* ── Objectif ── */
+  .objectif { background: var(--surface); }
+  :global([data-theme="dark"]) /* ── Parcours ── */
+  .parcours-chaine { background: var(--surface); }
+  :global([data-theme="dark"]) .parcours-label { color: var(--ink); }
+  :global([data-theme="dark"]) .parcours-label span { color: var(--ink); }
+  :global([data-theme="dark"]) .unite-bit, :global([data-theme="dark"]) .unite-octet { background: var(--surface); }
+  :global([data-theme="dark"]) .multiple-carte { background: var(--surface); }
+  :global([data-theme="dark"]) .multiple-carte.accent { background: var(--surface); }
+  :global([data-theme="dark"]) .multiple-nom { color: var(--ink); }
+  :global([data-theme="dark"]) .multiple-val { color: var(--ink); }
+  :global([data-theme="dark"]) .facteur-item { background: var(--surface); }
+  :global([data-theme="dark"]) .taille-carte.image { background: var(--surface); }
+  :global([data-theme="dark"]) .taille-carte.son { background: var(--surface); }
+  :global([data-theme="dark"]) .taille-carte.video { background: var(--surface); }
+  :global([data-theme="dark"]) .taille-titre { color: var(--ink); }
+  :global([data-theme="dark"]) .taille-detail { color: var(--ink); }
+  :global([data-theme="dark"]) .incidence-bloc.stockage { background: var(--surface); }
+  :global([data-theme="dark"]) .incidence-bloc.flux { background: var(--surface); }
+  :global([data-theme="dark"]) .incidence-bloc.reseaux { background: var(--surface); }
+  :global([data-theme="dark"]) .incidence-titre { color: var(--ink); }
+  :global([data-theme="dark"]) .incidence-bloc ul { color: var(--ink); }
+  :global([data-theme="dark"]) .destination-item { background: var(--surface); }
+  :global([data-theme="dark"]) /* ── Exemple ── */
+  .hypotheses-box { background: var(--surface); }
+  :global([data-theme="dark"]) .hypothese-item { background: var(--surface); color: var(--ink); }
+  :global([data-theme="dark"]) .exemple-calcul { background: var(--surface); }
+  :global([data-theme="dark"]) .calcul-note { color: var(--ink); }
+  :global([data-theme="dark"]) /* ── Impacts ── */
+  .impacts-liste { color: var(--ink); }
+  :global([data-theme="dark"]) .resource-links li { background: var(--surface); }
+  :global([data-theme="dark"]) .resource-links a:hover { color: var(--ink); }
+
 </style>

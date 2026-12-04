@@ -1,10 +1,48 @@
 import { useState, useEffect } from 'react';
+// LOT F, phase 4 : bouton d'effacement en icône SVG (nom accessible inchangé : « Effacer la recherche »).
+import Icon from './Icon';
 
 interface SearchResult {
   title: string;
   url: string;
   description: string;
   level: string;
+  type: string;
+  keywords: string[];
+}
+
+// Index généré au build depuis les données réelles du site (src/pages/search-index.json.ts).
+let indexPromise: Promise<SearchResult[]> | null = null;
+function loadIndex(): Promise<SearchResult[]> {
+  if (!indexPromise) {
+    indexPromise = fetch('/search-index.json')
+      .then((r) => (r.ok ? r.json() : []))
+      .catch(() => {
+        indexPromise = null; // nouvel essai possible à la prochaine saisie
+        return [];
+      });
+  }
+  return indexPromise;
+}
+
+// Recherche insensible à la casse et aux accents (« reseau » trouve « réseau »).
+const normalize = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+function search(index: SearchResult[], query: string): SearchResult[] {
+  const words = normalize(query).split(/\s+/).filter(Boolean);
+  if (!words.length) return [];
+  return index
+    .map((item) => {
+      const title = normalize(item.title);
+      const rest = normalize([item.description, item.keywords.join(' '), item.level, item.type].join(' '));
+      if (!words.every((w) => title.includes(w) || rest.includes(w))) return null;
+      const score = words.reduce((acc, w) => acc + (title.includes(w) ? 3 : 0) + (normalize(item.keywords.join(' ')).includes(w) ? 1 : 0), 0);
+      return { item, score };
+    })
+    .filter((x): x is { item: SearchResult; score: number } => x !== null)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 8)
+    .map((x) => x.item);
 }
 
 export default function Search() {
@@ -12,38 +50,19 @@ export default function Search() {
   const [results, setResults] = useState<SearchResult[]>([]);
   const [isOpen, setIsOpen] = useState(false);
 
-  // Données de recherche (à terme, pourrait être généré automatiquement)
-  const searchData: SearchResult[] = [
-    // 5ème
-    { title: 'Réseaux informatiques', url: '/5eme/sequence-1', description: 'Introduction aux réseaux et leurs composants', level: '5ème' },
-    { title: 'Évolution des objets techniques', url: '/5eme/sequence-3', description: 'Étude de l\'évolution des objets techniques', level: '5ème' },
-    { title: 'Modélisation 3D', url: '/5eme/sequence-4', description: 'Initiation à SketchUp et modélisation', level: '5ème' },
-    { title: 'Chaînes d\'énergie', url: '/5eme/sequence-7', description: 'Les différentes formes d\'énergie', level: '5ème' },
-
-    // 4ème
-    { title: 'Systèmes automatiques', url: '/4eme/sequence-3', description: 'Étude des systèmes automatiques et domotique', level: '4ème' },
-    { title: 'Sources et formes d\'énergie', url: '/4eme/sequence-4', description: 'Conversion et gestion de l\'énergie', level: '4ème' },
-    { title: 'Programmation et algorithmes', url: '/4eme/sequence-5', description: 'Initiation à la programmation', level: '4ème' },
-
-    // 3ème
-    { title: 'Préparation Brevet', url: '/3eme/brevet', description: 'Sujets et révisions pour le Brevet', level: '3ème' },
-    { title: 'Orientation', url: '/3eme/orientation', description: 'Information sur les lycées et filières', level: '3ème' },
-    { title: 'Chaîne d\'information', url: '/3eme/cours/cours-chaine-energie-information', description: 'Cours sur les chaînes d\'énergie et d\'information', level: '3ème' },
-  ];
-
   useEffect(() => {
+    let cancelled = false;
     if (query.length > 2) {
-      const filtered = searchData.filter(item =>
-        item.title.toLowerCase().includes(query.toLowerCase()) ||
-        item.description.toLowerCase().includes(query.toLowerCase()) ||
-        item.level.toLowerCase().includes(query.toLowerCase())
-      );
-      setResults(filtered);
-      setIsOpen(true);
+      loadIndex().then((index) => {
+        if (cancelled) return;
+        setResults(search(index, query));
+        setIsOpen(true);
+      });
     } else {
       setResults([]);
       setIsOpen(false);
     }
+    return () => { cancelled = true; };
   }, [query]);
 
   const handleKeyPress = (e: React.KeyboardEvent) => {
@@ -78,7 +97,7 @@ export default function Search() {
             }}
             aria-label="Effacer la recherche"
           >
-            ✕
+            <Icon name="x" />
           </button>
         )}
       </div>
@@ -97,7 +116,7 @@ export default function Search() {
             >
               <div className="result-level">{result.level}</div>
               <div className="result-content">
-                <h3 className="result-title">{result.title}</h3>
+                <h3 className="result-title">{result.type !== 'Page' ? `${result.type} · ` : ''}{result.title}</h3>
                 <p className="result-description">{result.description}</p>
               </div>
             </a>

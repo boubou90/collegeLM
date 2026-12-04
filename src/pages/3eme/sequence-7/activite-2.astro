@@ -25,7 +25,7 @@ const documents: { title: string; pdfUrl?: string; imageUrl?: string }[] = [
 ---
 
 <ClassLayout title="Activité 2 - Séquence 7 - 3ème" level={level}>
-  <BackButton href={`/${level}/sequence-7`} />
+  <BackButton href={`/${level}/sequence-7/`} />
   <h1>Séquence 7 – L’OST idéal : Trottinette électrique et VAE · Activité 2</h1>
 
   <ActivitySection
@@ -34,7 +34,7 @@ const documents: { title: string; pdfUrl?: string; imageUrl?: string }[] = [
     documents={documents}
     activityNumber={2}
     totalActivities={2}
-    sequenceHref="/3eme/sequence-7"
+    sequenceHref="/3eme/sequence-7/"
     sequenceLabel="Séquence 7 – L’OST idéal : Trottinette électrique et VAE"
     retenir={{
       definitions: [
@@ -220,9 +220,11 @@ const documents: { title: string; pdfUrl?: string; imageUrl?: string }[] = [
 </ClassLayout>
 
 <style>
+  /* LOT C : « Bureau d'études » — arrondis de 2 px, sans ombre ni dégradé ; panneaux lisibles en mode sombre.
+     Contenus, couleurs pédagogiques des cartes et liens inchangés. */
   h1 {
     text-align: center;
-    color: #1e3a8a;
+    color: var(--heading);
     margin-bottom: 2rem;
   }
 
@@ -235,7 +237,7 @@ const documents: { title: string; pdfUrl?: string; imageUrl?: string }[] = [
     margin-bottom: 1.75rem;
     padding: 0.75rem 1rem;
     background: #f0f4ff;
-    border-radius: 0.5rem;
+    border-radius: var(--radius);
     border: 1px solid #c7d7f9;
   }
 
@@ -248,7 +250,7 @@ const documents: { title: string; pdfUrl?: string; imageUrl?: string }[] = [
   .competences-titre {
     font-size: 0.75rem;
     font-weight: 700;
-    color: #64748b;
+    color: var(--graphite); /* LOT 5 : #64748b = 4,4:1 sur #f0f4ff */
     text-transform: uppercase;
     letter-spacing: 0.05em;
     width: 100%;
@@ -261,7 +263,7 @@ const documents: { title: string; pdfUrl?: string; imageUrl?: string }[] = [
   .competence-tag {
     font-size: 0.78rem;
     font-weight: 600;
-    color: #1e3a8a;
+    color: var(--heading);
     background: #dbeafe;
     border-radius: 999px;
     padding: 0.2rem 0.65rem;
@@ -290,7 +292,7 @@ const documents: { title: string; pdfUrl?: string; imageUrl?: string }[] = [
   .section-bloc h3 {
     font-size: 1.05rem;
     font-weight: 800;
-    color: #1e3a8a;
+    color: var(--heading);
     margin-bottom: 0.75rem;
     padding-bottom: 0.35rem;
     border-bottom: 2px solid #dbeafe;
@@ -305,10 +307,10 @@ const documents: { title: string; pdfUrl?: string; imageUrl?: string }[] = [
     margin-top: 0.75rem;
     padding: 0.6rem 0.9rem;
     background: #f1f5fb;
-    border-left: 3px solid #1e3a8a;
-    border-radius: 0 0.4rem 0.4rem 0;
+    border-left: 3px solid var(--heading);
+    border-radius: 0 var(--radius) var(--radius) 0;
     font-size: 0.88rem;
-    color: #1e3a8a;
+    color: var(--heading);
     line-height: 1.6;
   }
 
@@ -322,7 +324,7 @@ const documents: { title: string; pdfUrl?: string; imageUrl?: string }[] = [
   .objectif {
     background: #f8faff;
     border: 1px solid #dbeafe;
-    border-radius: 0.6rem;
+    border-radius: var(--radius);
     padding: 1rem 1.25rem;
   }
 
@@ -335,9 +337,9 @@ const documents: { title: string; pdfUrl?: string; imageUrl?: string }[] = [
   .problematique-box {
     margin-top: 0.75rem;
     padding: 0.75rem 1rem;
-    background: #1e3a8a;
+    background: var(--surface-strong);
     color: #fff;
-    border-radius: 0.5rem;
+    border-radius: var(--radius);
     font-size: 0.9rem;
     line-height: 1.6;
   }
@@ -351,7 +353,7 @@ const documents: { title: string; pdfUrl?: string; imageUrl?: string }[] = [
   }
 
   .critere-carte {
-    border-radius: 0.5rem;
+    border-radius: var(--radius);
     padding: 0.9rem;
     border: 1px solid;
     text-align: center;
@@ -392,4 +394,15 @@ const documents: { title: string; pdfUrl?: string; imageUrl?: string }[] = [
   :global([data-theme="dark"]) .demarche-liste {
     color: var(--text);
   }
+
+  /* LOT C : cartes de critères en mode sombre (elles restaient claires) — mêmes teintes que les cartes
+     de catégories des autres fiches de 3ème */
+  :global([data-theme="dark"]) .critere-carte.perf { background: #1e3a5f; border-color: #60a5fa; }
+  :global([data-theme="dark"]) .critere-carte.cout { background: #14291f; border-color: #4ade80; }
+  :global([data-theme="dark"]) .critere-carte.energie { background: #451a03; border-color: #fbbf24; }
+  :global([data-theme="dark"]) .critere-carte.reparabilite { background: #4a044e; border-color: #e879f9; }
+  :global([data-theme="dark"]) .critere-carte.polyvalence { background: #2e1065; border-color: #a78bfa; }
+  :global([data-theme="dark"]) .critere-carte.durabilite { background: #042f2e; border-color: #2dd4bf; }
+  :global([data-theme="dark"]) .critere-titre { color: var(--ink); }
+  :global([data-theme="dark"]) .critere-desc { color: var(--graphite); }
 </style>

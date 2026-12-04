@@ -1,0 +1,27 @@
+/* ── LOT E : quiz type Brevet ──
+   Le quiz réutilise la présentation des quiz de séquence (classes « sq- » de SequenceQuiz.css, lot D,
+   importée sans modification). Ce fichier n'ajoute que l'encadré d'explication affiché après chaque réponse. */
+.bq-explain {
+  margin-top: var(--sp-4);
+  padding: var(--sp-3) var(--sp-4);
+  border: var(--rule-w) solid var(--rule);
+  border-left: 4px solid var(--rule-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.bq-explain.is-ok {
+  border-left-color: var(--success);
+  background: color-mix(in srgb, var(--success) 10%, var(--surface));
+}
+
+.bq-explain.is-ko {
+  border-left-color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 9%, var(--surface));
+}
+
+.bq-explain.is-ok strong { color: var(--success); }
+.bq-explain.is-ko strong { color: var(--danger); }

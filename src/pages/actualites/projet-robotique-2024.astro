@@ -6,7 +6,7 @@ import Layout from '../../layouts/Layout.astro';
 <Layout title="RoboCup 2025">
   <main>
     <!-- Hero Section -->
-    <section class="hero" data-aos="fade-down">
+    <section class="hero">
       <div class="hero-content">
         <h1>Projet Robotique 2024</h1>
         <p class="date">Publié le 20 octobre 2024</p>
@@ -29,7 +29,7 @@ import Layout from '../../layouts/Layout.astro';
       </p>
 
       <!-- Chiffres Clés -->
-      <section class="key-facts" data-aos="fade-up">
+      <section class="key-facts">
         <h2>Chiffres Clés</h2>
         <ul>
           <li><strong>3500 participants</strong></li>
@@ -41,7 +41,7 @@ import Layout from '../../layouts/Layout.astro';
       </section>
 
       <!-- Une Communauté Engagée -->
-      <section class="community" data-aos="fade-up">
+      <section class="community">
         <h2>Une Communauté Engagée</h2>
         <p>
           La <strong>RoboCup</strong> est avant tout une communauté. Les participants échangent tout au long de l'événement, et de nombreuses technologies développées sont <strong>open source</strong>. Chaque édition est également l’occasion d’un <strong>Symposium International</strong>, où sont présentées des contributions scientifiques dans les domaines de la <strong>robotique</strong> et de l’<strong>intelligence artificielle</strong>.
@@ -49,7 +49,7 @@ import Layout from '../../layouts/Layout.astro';
       </section>
 
       <!-- La France et la RoboCup -->
-      <section class="france" data-aos="fade-up">
+      <section class="france">
         <h2>La France et la RoboCup</h2>
         <p>
           La <strong>France</strong> et la <strong>RoboCup</strong> sont liées depuis longtemps. La seconde édition de la compétition a été organisée par <strong>Dominique Duhaut</strong> à la <strong>Cité des Sciences</strong> en 1998. La France a contribué au plus haut niveau, avec des victoires notables comme celle de <strong>Pierre Blazevic</strong> en 1999 et l'équipe <strong>Rhoban</strong> menée par <strong>Olivier Ly</strong>, qui a remporté la ligue <strong>Humanoïd Kid-Size</strong> quatre années consécutives (2016-2019).
@@ -57,38 +57,38 @@ import Layout from '../../layouts/Layout.astro';
       </section>
 
       <!-- Les Ligues de la RoboCup -->
-      <section class="leagues" data-aos="fade-up">
+      <section class="leagues">
         <h2>Les Ligues de la RoboCup</h2>
 
-        <div class="league-card" data-aos="fade-right">
+        <div class="league-card">
           <h3>Soccer</h3>
           <p>
             Le <strong>football</strong> est l'épreuve historique, introduite à la première édition de la RoboCup en 1997. Les robots doivent être totalement autonomes et interagir dans un environnement dynamique.
           </p>
         </div>
 
-        <div class="league-card" data-aos="fade-left">
+        <div class="league-card">
           <h3>@Home</h3>
           <p>
             La ligue <strong>@Home</strong> vise à développer un robot compagnon pour la maison. Les robots interagissent avec les utilisateurs et effectuent des tâches ménagères.
           </p>
         </div>
 
-        <div class="league-card" data-aos="fade-right">
+        <div class="league-card">
           <h3>Rescue</h3>
           <p>
             La ligue <strong>Rescue</strong> met les robots au défi de sauver des personnes dans un site de catastrophe reconstitué.
           </p>
         </div>
 
-        <div class="league-card" data-aos="fade-left">
+        <div class="league-card">
           <h3>Robotique Industrielle</h3>
           <p>
             La <strong>RoboCup</strong> inclut également des ligues dédiées à la <strong>robotique industrielle</strong>, comme <strong>@Work</strong> (sponsorisée par Kuka) et <strong>@Logistic</strong> (sponsorisée par Festo).
           </p>
         </div>
 
-        <div class="league-card" data-aos="fade-right">
+        <div class="league-card">
           <h3>Junior</h3>
           <p>
             La <strong>RoboCupJunior</strong> est dédiée aux enfants et adolescents de 13 à 19 ans. Elle compte des milliers d'équipes à travers le monde et joue un rôle éducatif majeur.
@@ -103,6 +103,7 @@ import Layout from '../../layouts/Layout.astro';
 </Layout>
 
 <style>
+  /* LOT E : « Bureau d'études » — titres à l'encre, arrondis de 2 px, sans ombre ni dégradé ; textes inchangés. */
   /* Variables CSS */
   :root {
     --primary: #2563eb; /* Bleu vif */
@@ -115,7 +116,7 @@ import Layout from '../../layouts/Layout.astro';
   /* Hero Section */
   .hero {
     position: relative;
-    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    background: #1e3a8a; /* blanc 10,4:1 — couleur unie (LOT E) */
     color: white;
     text-align: center;
     padding: 4rem 1rem;
@@ -156,16 +157,15 @@ import Layout from '../../layouts/Layout.astro';
   .article-image {
     width: 50%;
     height: auto;
-    border-radius: 1rem;
+    border-radius: var(--radius);
     margin-bottom: 1.5rem;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   }
 
   /* Key Facts Section */
   .key-facts {
     background: var(--background-light);
     padding: 1.5rem;
-    border-radius: 1rem;
+    border-radius: var(--radius);
     margin-bottom: 2rem;
   }
 
@@ -174,7 +174,7 @@ import Layout from '../../layouts/Layout.astro';
   }
 
   .key-facts h2 {
-    color: var(--primary-dark);
+    color: var(--ink);
     margin-bottom: 1rem;
   }
 
@@ -192,9 +192,8 @@ import Layout from '../../layouts/Layout.astro';
   .league-card {
     background: white;
     padding: 1.5rem;
-    border-radius: 1rem;
+    border-radius: var(--radius);
     margin-bottom: 1rem;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
     transition: transform 0.3s ease;
   }
 
@@ -216,29 +215,22 @@ import Layout from '../../layouts/Layout.astro';
     display: inline-block;
     margin-top: 2rem;
     padding: 0.5rem 1rem;
-    background: var(--primary);
+    background: var(--primary-solid);
     color: white;
     text-decoration: none;
-    border-radius: 0.5rem;
+    border-radius: var(--radius);
     transition: background 0.3s ease;
   }
 
   .back-link:hover {
-    background: var(--primary-dark);
+    background: var(--primary-solid-hover);
   }
 
-  /* Animations */
-  [data-aos] {
-    opacity: 0;
-    transition: opacity 0.6s ease, transform 0.6s ease;
-  }
+  /* LOT 5 : animations d'apparition (AOS) retirées. */
 
-  [data-aos="fade-up"] {
-    transform: translateY(20px);
-  }
-
-  [data-aos].aos-animate {
-    opacity: 1;
-    transform: translateY(0);
+  /* Les animations fade-left/right décalent les cartes de 100 px avant leur apparition :
+     on rogne l'axe horizontal de la section pour éviter le défilement latéral sur mobile. */
+  .leagues {
+    overflow-x: clip;
   }
 </style>

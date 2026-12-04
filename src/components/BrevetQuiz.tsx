@@ -1,4 +1,10 @@
 import { useState, useEffect } from 'react';
+// LOT E : présentation commune avec les quiz de séquence (SequenceQuiz.css, lot D, non modifié) + encadré d'explication.
+// Questions, mélange, score, sauvegarde (« brevet-quiz-best ») inchangés.
+import './SequenceQuiz.css';
+import './BrevetQuiz.css';
+// LOT F, phase 4 : pictogrammes de l'interface en icônes SVG au lieu d'emojis.
+import Icon from './Icon';
 
 type ShuffledQ = { q: string; a: string[]; c: number; explanation: string };
 
@@ -55,9 +61,9 @@ function Stars({ score, total }: { score: number; total: number }) {
   const pct = score / total;
   const filled = pct >= 0.8 ? 3 : pct >= 0.5 ? 2 : pct >= 0.2 ? 1 : 0;
   return (
-    <div style={{ fontSize: '2rem', letterSpacing: '0.2rem' }}>
+    <div className="sq-stars">
       {Array.from({ length: 3 }, (_, i) => (
-        <span key={i} style={{ opacity: i < filled ? 1 : 0.2 }}>⭐</span>
+        <span key={i} style={{ opacity: i < filled ? 1 : 0.2 }}><Icon name="star" /></span>
       ))}
     </div>
   );
@@ -106,38 +112,30 @@ export default function BrevetQuiz() {
     setScore(0); setFinished(false); setStarted(true);
   };
 
-  const accentColor = '#F97316';
-
-  const container: React.CSSProperties = {
-    background: 'var(--card-bg)', borderRadius: '1rem',
-    padding: '2rem', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.1)',
-    maxWidth: '700px', margin: '2rem auto',
-  };
+  // Encre de la 3ème (#C2410C) pour les fonds pleins à texte blanc (5,2:1) ; l'orange de base #F97316 n'offrait que 2,8:1.
+  const accentVar = { '--sq-accent': '#C2410C' } as React.CSSProperties;
 
   if (!started) {
     return (
-      <section style={container}>
-        <div style={{ textAlign: 'center' }}>
-          <div style={{ fontSize: '3rem', marginBottom: '0.5rem' }}>📝</div>
-          <h2 style={{ color: '#1e3a8a', fontSize: '1.4rem', marginBottom: '0.4rem' }}>
+      <section className="sq sq-intro" data-level="3eme" style={accentVar}>
+        <div className="sq-intro-icon" aria-hidden="true"><Icon name="pencil" /></div>
+        <div className="sq-intro-body">
+          <h2 className="sq-title">
             Quiz type Brevet
           </h2>
-          <p style={{ color: '#64748b', marginBottom: '0.4rem', fontSize: '0.9rem' }}>
+          <p className="sq-meta">
             Chaînes d'énergie · Logigrammes · Analyse fonctionnelle · Réseaux
           </p>
-          {bestScore !== null && (
-            <p style={{ color: '#64748b', fontSize: '0.9rem', marginBottom: '1rem' }}>
-              🏆 Meilleur score : <strong>{bestScore}/{BREVET_QUESTIONS.length}</strong>
-            </p>
-          )}
+          {/* Ligne du meilleur score toujours présente (hauteur réservée), remplie après lecture de
+              localStorage : le bouton ne se décale pas (même principe que LOT A1). */}
+          <p className="sq-best">
+            {bestScore !== null && (
+              <><Icon name="trophy" /> Meilleur score : <strong>{bestScore}/{BREVET_QUESTIONS.length}</strong></>
+            )}
+          </p>
           <button
+            className="sq-btn sq-btn-primary"
             onClick={() => { setQuestions(shuffleAll(BREVET_QUESTIONS)); setStarted(true); }}
-            style={{
-              padding: '0.75rem 2rem', background: `linear-gradient(135deg, ${accentColor} 0%, #ef4444 100%)`,
-              color: 'white', border: 'none', borderRadius: '2rem',
-              fontSize: '1rem', fontWeight: 700, cursor: 'pointer',
-              boxShadow: `0 4px 14px ${accentColor}55`,
-            }}
           >
             Commencer →
           </button>
@@ -147,39 +145,32 @@ export default function BrevetQuiz() {
   }
 
   if (finished) {
-    const msg = score >= 5 ? 'Parfait ! Tu es prêt(e) pour le Brevet 🌟' :
-                score >= 3 ? 'Bien joué ! Revois les notions manquantes 📚' :
-                'Courage ! Relis tes cours et réessaie 💪';
+    // Seuils inchangés ; l'emoji de fin de message est remplacé par une icône (affichée après le texte).
+    const [msg, msgIcon] = score >= 5 ? ['Parfait ! Tu es prêt(e) pour le Brevet', 'sparkles'] :
+                score >= 3 ? ['Bien joué ! Revois les notions manquantes', 'book'] :
+                ['Courage ! Relis tes cours et réessaie', 'sprout'];
     return (
-      <section style={container}>
-        <div style={{ textAlign: 'center' }}>
-          <Stars score={score} total={BREVET_QUESTIONS.length} />
-          <h2 style={{ color: '#1e3a8a', fontSize: '1.8rem', margin: '0.75rem 0 0.25rem' }}>
-            {score} / {BREVET_QUESTIONS.length}
-          </h2>
-          <p style={{ color: '#4b5563', marginBottom: '0.5rem', lineHeight: 1.6 }}>{msg}</p>
-          {bestScore !== null && bestScore >= score && bestScore > 0 && (
-            <p style={{ color: '#64748b', fontSize: '0.85rem', marginBottom: '1rem' }}>
-              🏆 Meilleur score : {bestScore}/{BREVET_QUESTIONS.length}
-            </p>
-          )}
-          <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap', marginTop: '1.5rem' }}>
-            <button onClick={handleReset} style={{
-              padding: '0.65rem 1.5rem',
-              background: `linear-gradient(135deg, ${accentColor} 0%, #ef4444 100%)`,
-              color: 'white', border: 'none', borderRadius: '2rem',
-              fontSize: '0.95rem', fontWeight: 700, cursor: 'pointer',
-            }}>
-              🔄 Recommencer
-            </button>
-            <a href="/3eme/revisions" style={{
-              padding: '0.65rem 1.5rem', background: '#f1f5f9',
-              color: '#1e293b', borderRadius: '2rem', textDecoration: 'none',
-              fontSize: '0.95rem', fontWeight: 600, border: '2px solid #e2e8f0',
-            }}>
-              📚 Fiches de révision
-            </a>
-          </div>
+      <section className="sq sq-result" data-level="3eme" style={accentVar}>
+        <Stars score={score} total={BREVET_QUESTIONS.length} />
+        <h2 className="sq-score">
+          {score} / {BREVET_QUESTIONS.length}
+        </h2>
+        <div className="sq-scorebar" aria-hidden="true">
+          <span style={{ width: `${(score / BREVET_QUESTIONS.length) * 100}%` }} />
+        </div>
+        <p className="sq-msg">{msg} <Icon name={msgIcon} /></p>
+        {bestScore !== null && bestScore >= score && bestScore > 0 && (
+          <p className="sq-best-final">
+            <Icon name="trophy" /> Meilleur score : {bestScore}/{BREVET_QUESTIONS.length}
+          </p>
+        )}
+        <div className="sq-actions">
+          <button className="sq-btn sq-btn-primary" onClick={handleReset}>
+            <Icon name="refresh" /> Recommencer
+          </button>
+          <a className="sq-btn sq-btn-secondary" href="/3eme/revisions/">
+            <Icon name="book" /> Fiches de révision
+          </a>
         </div>
       </section>
     );
@@ -191,46 +182,34 @@ export default function BrevetQuiz() {
   const isCorrect = selected !== null && selected === q.c;
 
   return (
-    <section style={container}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-        <span style={{
-          background: accentColor, color: 'white', fontSize: '0.72rem',
-          fontWeight: 700, padding: '0.2rem 0.6rem', borderRadius: '999px',
-        }}>3ème — Type Brevet</span>
-        <span style={{ color: '#94a3b8', fontSize: '0.85rem' }}>
+    <section className="sq sq-run" data-level="3eme" style={accentVar}>
+      <div className="sq-head">
+        <span className="sq-chip">3ème — Type Brevet</span>
+        <span className="sq-count">
           {current + 1} / {BREVET_QUESTIONS.length}
         </span>
       </div>
 
-      <div style={{ background: '#e2e8f0', borderRadius: '999px', height: '6px', marginBottom: '1.5rem', overflow: 'hidden' }}>
-        <div style={{
-          width: `${progress}%`, height: '100%',
-          background: `linear-gradient(90deg, ${accentColor}, #ef4444)`,
-          borderRadius: '999px', transition: 'width 0.4s ease',
-        }} />
+      <div className="sq-progress" aria-hidden="true">
+        <div className="sq-progress-fill" style={{ width: `${progress}%` }} />
       </div>
 
-      <p style={{ color: 'var(--text)', fontSize: '1.05rem', fontWeight: 600, lineHeight: 1.5, marginBottom: '1.5rem' }}>
+      <p className="sq-question">
         {q.q}
       </p>
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+      <div className="sq-answers">
         {q.a.map((answer, idx) => {
-          let bg = 'white', color = '#1e293b', border = '2px solid #e2e8f0';
-          let cursor: React.CSSProperties['cursor'] = 'pointer';
+          let state = '';
           if (selected !== null) {
-            cursor = 'default';
-            if (idx === q.c) { bg = '#10b981'; color = 'white'; border = '2px solid #059669'; }
-            else if (idx === selected) { bg = '#ef4444'; color = 'white'; border = '2px solid #dc2626'; }
-            else { bg = '#f8fafc'; color = '#94a3b8'; border = '2px solid #e2e8f0'; }
+            state = ' is-locked';
+            if (idx === q.c) state += ' is-correct';
+            else if (idx === selected) state += ' is-wrong';
+            else state += ' is-dim';
           }
           return (
-            <button key={idx} onClick={() => handleAnswer(idx)}
-              style={{ background: bg, color, border, borderRadius: '0.75rem', padding: '0.9rem 1.2rem', textAlign: 'left', fontSize: '0.92rem', fontWeight: 500, cursor, transition: 'all 0.2s ease' }}
-              onMouseEnter={e => { if (selected === null) (e.currentTarget as HTMLButtonElement).style.borderColor = accentColor; }}
-              onMouseLeave={e => { if (selected === null) (e.currentTarget as HTMLButtonElement).style.borderColor = '#e2e8f0'; }}
-            >
-              <span style={{ display: 'inline-block', width: '1.5rem', height: '1.5rem', borderRadius: '50%', background: selected !== null ? 'rgba(255,255,255,0.2)' : '#f1f5f9', color: selected !== null && (idx === q.c || idx === selected) ? 'inherit' : '#64748b', textAlign: 'center', lineHeight: '1.5rem', fontSize: '0.8rem', fontWeight: 700, marginRight: '0.75rem' }}>
+            <button key={idx} className={`sq-answer${state}`} onClick={() => handleAnswer(idx)}>
+              <span className="sq-letter">
                 {String.fromCharCode(65 + idx)}
               </span>
               {answer}
@@ -240,15 +219,15 @@ export default function BrevetQuiz() {
       </div>
 
       {selected !== null && (
-        <div style={{ marginTop: '1rem', padding: '0.85rem 1rem', background: isCorrect ? '#f0fdf4' : '#fef2f2', border: `1px solid ${isCorrect ? '#bbf7d0' : '#fecaca'}`, borderRadius: '0.625rem', fontSize: '0.88rem', color: isCorrect ? '#166534' : '#991b1b', lineHeight: 1.5 }}>
-          <strong>{isCorrect ? '✅ Bonne réponse !' : '❌ Pas tout à fait…'}</strong>
+        <div className={`bq-explain ${isCorrect ? 'is-ok' : 'is-ko'}`}>
+          <strong><Icon name={isCorrect ? 'check-circle' : 'x-circle'} /> {isCorrect ? 'Bonne réponse !' : 'Pas tout à fait…'}</strong>
           {' '}{q.explanation}
         </div>
       )}
 
       {selected !== null && (
-        <div style={{ marginTop: '1rem', textAlign: 'right' }}>
-          <button onClick={handleNext} style={{ padding: '0.65rem 1.5rem', background: `linear-gradient(135deg, ${accentColor} 0%, #ef4444 100%)`, color: 'white', border: 'none', borderRadius: '2rem', fontSize: '0.95rem', fontWeight: 700, cursor: 'pointer' }}>
+        <div className="sq-next">
+          <button className="sq-btn sq-btn-primary" onClick={handleNext}>
             {current + 1 >= BREVET_QUESTIONS.length ? 'Voir mon score →' : 'Suivant →'}
           </button>
         </div>

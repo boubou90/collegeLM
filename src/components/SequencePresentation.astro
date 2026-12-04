@@ -8,6 +8,37 @@ interface Props {
 
 const { title, description, activities, question } = Astro.props;
 
+// ── LOT B (restylé par la refonte « Atelier lumineux ») : cartouche (données existantes uniquement, rien n'est saisi à la main) ──
+// Niveau et numéro : URL de la page (/4eme/sequence-4/) ; thème : sequenceDescriptions (titres repris
+// des pages) ; activités : la même liste que l'ActivityLinks de la page ; quiz : quizData / extraQuizData.
+import { quizData, extraQuizData } from '../data/quizData';
+import { getQuizScope } from '../data/quizScope';
+import { sequenceDescriptions } from '../data/sequenceDescriptions';
+
+const LEVEL_LABELS: Record<string, string> = { '5eme': '5ème', '4eme': '4ème', '3eme': '3ème' };
+const seqMatch = Astro.url.pathname.match(/^\/(5eme|4eme|3eme)\/sequence-(\d+)\/?$/);
+const seq = seqMatch ? (() => {
+  const level = seqMatch[1];
+  const n = Number(seqMatch[2]);
+  const q1 = quizData[level]?.[n]?.questions.length;
+  const q2 = extraQuizData[level]?.[n]?.questions.length;
+  const scope = getQuizScope(level, n);
+  let quiz = 'Aucun';
+  let quizSub = '';
+  if (q1 && q2) { quiz = '2 quiz'; quizSub = `${q1} + ${q2} questions`; }
+  else if (q1) { quiz = `${q1} questions`; quizSub = scope?.kind === 'revision' ? 'révision générale' : ''; }
+  return {
+    level,
+    levelLabel: LEVEL_LABELS[level],
+    n,
+    ref: String(n).padStart(2, '0'),
+    theme: sequenceDescriptions[level]?.[n - 1]?.title ?? '',
+    activities: activities?.length ?? 0,
+    quiz,
+    quizSub,
+  };
+})() : null;
+
 // Process description to add bold to important words
 const enhancedDescription = description
   .replace(/réseaux/g, '<strong>réseaux</strong>')
@@ -16,18 +47,47 @@ const enhancedDescription = description
   .replace(/circulation des informations/g, '<strong>circulation des informations</strong>');
 ---
 
-<section class="sequence-presentation" data-aos="fade-up">
+<section class="sequence-presentation" data-level={seq?.level}>
+  <!-- LOT B : cartouche et problématique forment un seul bloc d'en-tête. Sur mobile, la publicité
+       « après le premier bloc » (script de ClassLayout, inchangé) se place donc après la problématique,
+       jamais entre le cartouche et la problématique. -->
+  <div class="seq-head">
+  {seq && (
+    <dl class="cartouche" aria-label={`Fiche de la séquence ${seq.n}`}>
+      <div class="cart-cell cart-level">
+        <dt>Niveau</dt>
+        <dd>{seq.levelLabel}</dd>
+      </div>
+      <div class="cart-cell cart-ref">
+        <dt>Séquence</dt>
+        <dd><span aria-hidden="true">{seq.ref}</span><span class="cart-sr">{seq.n}</span></dd>
+      </div>
+      <div class="cart-cell cart-theme">
+        <dt>Thème</dt>
+        <dd>{seq.theme}</dd>
+      </div>
+      <div class="cart-cell">
+        <dt>Activités</dt>
+        <dd>{seq.activities}</dd>
+      </div>
+      <div class="cart-cell">
+        <dt>Quiz</dt>
+        <dd>{seq.quiz}{seq.quizSub && <span class="cart-sub">{seq.quizSub}</span>}</dd>
+      </div>
+    </dl>
+  )}
   {question && (
     <div class="problematique">
       <span class="problematique-label">Problématique</span>
       <h2 class="problematique-text">{question}</h2>
     </div>
   )}
+  </div>
   <p class="description" set:html={enhancedDescription} />
   <h3 class="seq-title">{title}</h3>
 
   {activities && activities.length > 0 && (
-    <div class="activities" data-aos="fade-up" data-aos-delay="100">
+    <div class="activities">
       <h3>Activités</h3>
       <ol>
         {activities.map(activity => (
@@ -39,59 +99,176 @@ const enhancedDescription = description
 </section>
 
 <style>
+  /* ═══ Refonte « Atelier lumineux » : fiche de séquence en tuiles posée sur le bandeau du titre,
+     problématique dans un encadré ambre (repère visuel du site en ligne), activités numérotées. ═══
+     Le bandeau du h1 est défini dans ClassLayout ; ici, il reçoit seulement un fond plus haut
+     pour que la fiche le chevauche. */
   .sequence-presentation {
-    background: var(--card-bg);
-    border-radius: 1rem;
-    padding: 2rem;
-    margin-top: 2rem;
-    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
-    border: 1px solid rgba(37, 99, 235, 0.1);
+    margin-top: 0;
+  }
+
+  :global(main[data-level] > .content-wrapper > h1:has(+ .sequence-presentation)) {
+    padding-bottom: calc(var(--sp-8) + var(--sp-5));
+    margin-bottom: 0;
+  }
+
+  /* ── Fiche de séquence : niveau, numéro, thème, activités, quiz ── */
+  .cartouche {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr) auto auto;
+    margin: calc(-1 * var(--sp-8)) var(--sp-5) var(--sp-6);
+    padding: var(--sp-2);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .cart-cell {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    padding: var(--sp-3) var(--sp-4);
+    margin: 0;
+    border-radius: var(--radius);
+  }
+
+  .cart-cell + .cart-cell { border-left: 1px solid var(--rule); border-radius: 0; }
+
+  .cart-cell dt {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .cart-cell dd {
+    margin: 0;
+    font-size: var(--fs-body);
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+
+  .cart-level {
+    background: var(--level-soft);
+  }
+  .cart-level + .cart-cell { border-left: 0; }
+
+  .cart-level dt { color: var(--level-ink); }
+
+  .cart-level dd {
+    font-size: 1.375rem;
+    font-weight: 800;
+    color: var(--level-ink);
+  }
+
+  .cart-ref dd {
+    font-size: 1.375rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cart-sub {
+    display: block;
+    margin-top: 2px;
+    font-size: var(--fs-small);
+    font-weight: 400;
+    color: var(--graphite);
+  }
+
+  .cart-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  @media (max-width: 760px) {
+    .cartouche {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--sp-1);
+      margin-left: var(--sp-3);
+      margin-right: var(--sp-3);
+    }
+    .cart-cell + .cart-cell { border-left: 0; }
+    .cart-cell { background: var(--surface-2); border-radius: var(--radius) !important; }
+    .cart-level { background: var(--level-soft); }
+    .cart-theme { grid-column: 1 / -1; grid-row: 2; }
   }
 
   .seq-title {
-    color: var(--primary-dark);
-    margin-top: 1.5rem;
-    margin-bottom: 1.5rem;
-    font-size: 1.4rem;
-    background: linear-gradient(90deg, var(--primary-dark), var(--primary));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: var(--title);
+    margin-top: var(--sp-6);
+    margin-bottom: var(--sp-4);
+    font-size: var(--fs-h2);
+    font-weight: 800;
   }
 
   .description {
     color: var(--text);
-    line-height: 1.8;
-    margin-bottom: 1rem;
+    font-size: var(--fs-lead);
+    line-height: 1.7;
+    margin-bottom: var(--sp-4);
   }
 
+  /* ── Activités : carte, numéros dans des pastilles à la couleur du niveau ── */
   .activities {
     background: var(--card-bg);
-    padding: 1.5rem;
-    border-radius: 0.75rem;
-    border: 1px solid rgba(37, 99, 235, 0.1);
+    padding: var(--card-pad-lg);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--rule);
+    box-shadow: var(--shadow-sm);
   }
 
   h3 {
-    color: var(--primary);
-    margin-bottom: 1rem;
-    font-size: 1.4rem;
-    background: linear-gradient(90deg, var(--primary), var(--primary-dark));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: var(--title);
+    margin-bottom: var(--sp-4);
+    font-size: var(--fs-h3);
+    font-weight: 800;
   }
 
   ol {
-    list-style-position: inside;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    counter-reset: act;
     color: var(--text);
   }
 
   li {
-    margin-bottom: 1rem;
-    line-height: 1.6;
+    counter-increment: act;
+    position: relative;
+    margin: 0;
+    padding: var(--sp-3) 0 var(--sp-3) 52px;
+    line-height: 1.55;
+    border-top: 1px solid var(--rule);
   }
 
-  li:last-child {
-    margin-bottom: 0;
+  li:first-child { border-top: 0; }
+
+  li::before {
+    content: counter(act);
+    position: absolute;
+    left: 0;
+    top: calc(var(--sp-3) + 0.775em - 18px);
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    background: var(--level-grad);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 0.9375rem;
   }
 
   :global(strong) {
@@ -99,47 +276,53 @@ const enhancedDescription = description
     font-weight: 600;
   }
 
+  /* ── Problématique : encadré ambre (identité du site en ligne) ── */
   .problematique {
-    background: linear-gradient(135deg, #fff7ed, #ffedd5);
-    border-left: 4px solid #f97316;
-    border-radius: 0.75rem;
-    padding: 1.25rem 1.5rem;
-    margin-bottom: 1.25rem;
+    position: relative;
+    overflow: hidden;
+    background: #FFFBEB;
+    border: 1px solid #FDE68A;
+    border-radius: var(--radius-lg);
+    padding: var(--sp-5) var(--sp-6) var(--sp-5) calc(var(--sp-6) + 6px);
+    margin-bottom: var(--sp-5);
+  }
+
+  .problematique::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 6px;
+    background: linear-gradient(180deg, #F59E0B, #EA580C);
   }
 
   .problematique-label {
     display: inline-block;
-    background: #f97316;
-    color: white;
+    padding: 3px 12px;
+    border-radius: var(--radius-pill);
+    background: #B45309; /* blanc : 5,0:1 */
+    color: #ffffff;
     font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.05em;
+    font-weight: 800;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    padding: 0.2rem 0.6rem;
-    border-radius: 0.25rem;
-    margin-bottom: 0.6rem;
+    margin-bottom: var(--sp-3);
   }
 
-  /* Override gradient inherited from h3/seq-title for the question heading */
   .problematique h2.problematique-text {
-    background: none;
-    -webkit-background-clip: unset;
-    -webkit-text-fill-color: #9a3412;
-    color: #9a3412;
-    font-size: 1.05rem;
-    font-style: italic;
-    font-weight: 600;
-    line-height: 1.6;
+    color: #78350F; /* 9,9:1 */
+    font-size: clamp(1.1875rem, 1rem + 0.8vw, 1.4375rem);
+    font-style: normal;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
     margin: 0;
   }
 
-  :global([data-theme="dark"]) .problematique {
-    background: linear-gradient(135deg, #431407, #7c2d12);
-    border-left-color: #fb923c;
-  }
+  :global([data-theme='dark']) .problematique { background: rgba(245, 158, 11, 0.1); border-color: rgba(245, 158, 11, 0.35); }
+  :global([data-theme='dark']) .problematique-label { background: #F59E0B; color: #1C1917; }
+  :global([data-theme='dark']) .problematique h2.problematique-text { color: #FCD34D; }
 
-  :global([data-theme="dark"]) .problematique h2.problematique-text {
-    -webkit-text-fill-color: #fed7aa;
-    color: #fed7aa;
+  @media (max-width: 640px) {
+    .problematique { padding: var(--card-pad) var(--card-pad) var(--card-pad) calc(var(--card-pad) + 6px); }
   }
 </style>

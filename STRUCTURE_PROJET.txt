@@ -98,12 +98,7 @@ src/pages/
 │   ├── revisions/               Révisions
 │   └── sequence-1/
 └── actualites/                  Actualités
-    ├── concours-technologie.astro
-    ├── ia-education.astro
-    ├── innovation-durable.astro
-    ├── metavers-education.astro
-    ├── projet-robotique-2024.astro
-    └── robotique-collaborative.astro
+    └── projet-robotique-2024.astro
 
 ## 🗂️ Données (src/data/)
 src/data/
@@ -166,12 +161,7 @@ public/
 │   ├── la-chaine-d-information.png
 │   ├── organigramme-exemple.png
 │   ├── sources-energie.png
-│   ├── concours-techno.jpg
-│   ├── ia-education.jpg
-│   ├── innovation-durable.jpg
-│   ├── metaverse-education.jpg
-│   ├── projet-robotique.jpg
-│   └── robotique-avancee.jpg
+│   └── projet-robotique.jpg
 └── videos/                      🎥 Ressources vidéo
     ├── projet-robotique-2024.mp4
     └── souris_ergonomique.mp4

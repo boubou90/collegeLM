@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro'; // LOT F, phase 4 : icônes SVG de l'interface
 // Configuration
 const delaySeconds = 45; // Afficher après 45 secondes
 const daysBeforeReshow = 7; // Ne pas réafficher pendant 7 jours si fermé
@@ -15,21 +16,21 @@ const daysBeforeReshow = 7; // Ne pas réafficher pendant 7 jours si fermé
     </button>
 
     <div class="newsletter-content">
-      <div class="newsletter-icon">
-        📧
+      <div class="newsletter-icon" aria-hidden="true">
+        <Icon name="mail" />
       </div>
 
-      <h2 class="newsletter-title">📩 Reçois les révisions Brevet par email — gratuit</h2>
+      <h2 class="newsletter-title"><Icon name="mail" /> Reçois les révisions Brevet par email — gratuit</h2>
 
       <p class="newsletter-description">
         Le planning de révision Brevet + les 5 sujets les plus tombés (PDF gratuit)
       </p>
 
       <ul class="newsletter-benefits">
-        <li>✅ Planning de révision semaine par semaine</li>
-        <li>✅ Les 5 sujets Brevet les plus tombés (PDF)</li>
-        <li>✅ Fiches de cours synthétiques</li>
-        <li>✅ 1 email par semaine — désinscription en 1 clic</li>
+        <li><Icon name="check-circle" /> Planning de révision semaine par semaine</li>
+        <li><Icon name="check-circle" /> Les 5 sujets Brevet les plus tombés (PDF)</li>
+        <li><Icon name="check-circle" /> Fiches de cours synthétiques</li>
+        <li><Icon name="check-circle" /> 1 email par semaine — désinscription en 1 clic</li>
       </ul>
 
       <form id="newsletter-form" class="newsletter-form">
@@ -47,11 +48,11 @@ const daysBeforeReshow = 7; // Ne pas réafficher pendant 7 jours si fermé
       </form>
 
       <p class="newsletter-privacy">
-        🔒 1 email par semaine. Désinscription en 1 clic. Vos données sont protégées.
+        <Icon name="lock" /> 1 email par semaine. Désinscription en 1 clic. Vos données sont protégées.
       </p>
 
       <div id="newsletter-success" class="newsletter-success" style="display: none;">
-        🎉 <strong>Merci !</strong> Vérifiez votre boîte mail pour confirmer votre inscription.
+        <Icon name="sparkles" /> <strong>Merci !</strong> Vérifiez votre boîte mail pour confirmer votre inscription.
       </div>
     </div>
   </div>
@@ -87,7 +88,7 @@ const daysBeforeReshow = 7; // Ne pas réafficher pendant 7 jours si fermé
     animation: slideUp 0.4s ease-out;
   }
 
-  [data-theme="dark"] .newsletter-modal {
+  :global([data-theme="dark"]) .newsletter-modal {
     background: #1e293b;
     border: 1px solid rgba(148, 163, 184, 0.2);
   }
@@ -109,7 +110,7 @@ const daysBeforeReshow = 7; // Ne pas réafficher pendant 7 jours si fermé
     z-index: 1;
   }
 
-  [data-theme="dark"] .close-button {
+  :global([data-theme="dark"]) .close-button {
     background: rgba(255, 255, 255, 0.1);
   }
 
@@ -118,7 +119,7 @@ const daysBeforeReshow = 7; // Ne pas réafficher pendant 7 jours si fermé
     transform: rotate(90deg);
   }
 
-  [data-theme="dark"] .close-button:hover {
+  :global([data-theme="dark"]) .close-button:hover {
     background: rgba(255, 255, 255, 0.2);
   }
 
@@ -128,7 +129,7 @@ const daysBeforeReshow = 7; // Ne pas réafficher pendant 7 jours si fermé
     color: #64748b;
   }
 
-  [data-theme="dark"] .close-button svg {
+  :global([data-theme="dark"]) .close-button svg {
     color: #cbd5e1;
   }
 
@@ -151,7 +152,7 @@ const daysBeforeReshow = 7; // Ne pas réafficher pendant 7 jours si fermé
     line-height: 1.2;
   }
 
-  [data-theme="dark"] .newsletter-title {
+  :global([data-theme="dark"]) .newsletter-title {
     color: #f1f5f9;
   }
 
@@ -162,7 +163,7 @@ const daysBeforeReshow = 7; // Ne pas réafficher pendant 7 jours si fermé
     line-height: 1.5;
   }
 
-  [data-theme="dark"] .newsletter-description {
+  :global([data-theme="dark"]) .newsletter-description {
     color: #cbd5e1;
   }
 
@@ -182,7 +183,7 @@ const daysBeforeReshow = 7; // Ne pas réafficher pendant 7 jours si fermé
     font-weight: 500;
   }
 
-  [data-theme="dark"] .newsletter-benefits li {
+  :global([data-theme="dark"]) .newsletter-benefits li {
     background: rgba(51, 65, 85, 0.5);
     color: #f1f5f9;
   }
@@ -204,7 +205,7 @@ const daysBeforeReshow = 7; // Ne pas réafficher pendant 7 jours si fermé
     color: #1e293b;
   }
 
-  [data-theme="dark"] .newsletter-input {
+  :global([data-theme="dark"]) .newsletter-input {
     background: rgba(51, 65, 85, 0.5);
     border-color: rgba(148, 163, 184, 0.2);
     color: #f1f5f9;
@@ -216,9 +217,10 @@ const daysBeforeReshow = 7; // Ne pas réafficher pendant 7 jours si fermé
     box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
   }
 
+  /* LOT F, phase 3 : bouton en couleur unie (blanc sur #2563eb : 5,2:1), sans dégradé ni ombre décorative */
   .newsletter-submit {
     padding: 1rem 2rem;
-    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    background: #2563eb;
     color: white;
     border: none;
     border-radius: 0.75rem;
@@ -226,12 +228,11 @@ const daysBeforeReshow = 7; // Ne pas réafficher pendant 7 jours si fermé
     font-weight: 700;
     cursor: pointer;
     transition: all 0.3s ease;
-    box-shadow: 0 4px 14px rgba(59, 130, 246, 0.4);
   }
 
   .newsletter-submit:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(59, 130, 246, 0.5);
+    background: #1d4ed8; /* blanc 6,7:1 */
   }
 
   .newsletter-submit:active {
@@ -244,7 +245,7 @@ const daysBeforeReshow = 7; // Ne pas réafficher pendant 7 jours si fermé
     line-height: 1.5;
   }
 
-  [data-theme="dark"] .newsletter-privacy {
+  :global([data-theme="dark"]) .newsletter-privacy {
     color: #94a3b8;
   }
 
@@ -310,6 +311,11 @@ const daysBeforeReshow = 7; // Ne pas réafficher pendant 7 jours si fermé
     .newsletter-icon {
       font-size: 3rem;
     }
+  }
+
+  /* LOT F, phase 4 : coches SVG des avantages en vert (tokens), icônes de l'interface */
+  .newsletter-benefits li :global(.ico) {
+    color: var(--success);
   }
 </style>
 

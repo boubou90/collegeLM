@@ -1,0 +1,189 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { actualites, formatDateFr } from '../../data/actualites';
+
+const recents = actualites.filter((a) => !a.archive);
+const archives = actualites.filter((a) => a.archive);
+---
+
+<Layout title="Actualités" description="Articles publiés sur le site de technologie du Collège Louise Michel, avec leur date de publication.">
+  <main class="news-index">
+    <header class="news-hero">
+      <h1>Actualités</h1>
+      <p class="news-lead">
+        Les articles publiés sur le site, du plus récent au plus ancien. La date indiquée est la date de publication de chaque article.
+      </p>
+    </header>
+
+    <section aria-labelledby="recents-title">
+      <h2 id="recents-title">Articles récents</h2>
+      <ul class="news-list" role="list">
+        {recents.map((a) => (
+          <li>
+            <a href={a.url}>
+              <time datetime={a.datePublished}>{formatDateFr(a.datePublished)}</time>
+              <strong>{a.headline}</strong>
+              <span>{a.summary}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="archives-title">
+      <h2 id="archives-title">Archives</h2>
+      <p class="news-note">
+        Cet article est conservé pour son intérêt pédagogique. Publié en 2024, certaines de ses informations
+        (événements, dates, échéances) ne sont plus d'actualité.
+      </p>
+      <ul class="news-list" role="list">
+        {archives.map((a) => (
+          <li>
+            <a href={a.url}>
+              <time datetime={a.datePublished}>{formatDateFr(a.datePublished)}</time>
+              <strong>{a.headline}</strong>
+              <span>{a.summary}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  /* R2 (Actualités) : bandeau compact au dégradé de l'accueil (décision de l'auteur), contenu aligné sur le
+     fil d'Ariane, cartes au style des actualités de l'accueil (date, titre, résumé). Textes et liens inchangés. */
+  .news-index {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--sp-5) var(--gutter) var(--sp-8);
+  }
+
+  /* ── Bandeau compact ── */
+  .news-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: clamp(22px, 3vw, 36px) clamp(20px, 4vw, 44px);
+    border-radius: var(--radius-xl);
+    background:
+      radial-gradient(circle at 18% 22%, rgba(96, 165, 250, 0.22) 0%, transparent 48%),
+      var(--brand-grad);
+    box-shadow: var(--shadow-brand);
+    color: #ffffff;
+  }
+  .news-hero::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    right: -70px;
+    bottom: -110px;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    border: 30px solid rgba(255, 255, 255, 0.07);
+    pointer-events: none;
+  }
+
+  h1 {
+    margin: 0 0 var(--sp-2);
+    color: #ffffff;
+    font-size: clamp(1.625rem, 1.1rem + 1.8vw, 2.25rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+  }
+
+  .news-lead {
+    max-width: 68ch;
+    color: #E0E7FF; /* ≥ 6:1 sur le dégradé */
+    line-height: 1.6;
+  }
+
+  /* ── Sections ── */
+  section { margin-top: var(--sp-7); }
+
+  h2 {
+    margin: 0 0 var(--sp-4);
+    color: var(--title);
+    font-size: var(--fs-h2);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .news-note {
+    max-width: 72ch;
+    margin: calc(-1 * var(--sp-2)) 0 var(--sp-4);
+    color: var(--graphite);
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  /* ── Cartes : 2 colonnes (≥ 900 px), une carte seule occupe toute la largeur ── */
+  .news-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-4);
+  }
+
+  .news-list li:only-child,
+  .news-list li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+  .news-list a {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+    height: 100%;
+    padding: var(--card-pad);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    color: var(--ink);
+    text-decoration: none;
+    transition: transform var(--t-open) var(--ease-out), box-shadow var(--t-open), border-color var(--t-open);
+  }
+
+  .news-list a:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+    border-color: color-mix(in srgb, var(--c-5eme) 40%, var(--rule));
+  }
+
+  .news-list a:hover strong { color: var(--c-5eme-ink); }
+
+  .news-list time {
+    color: var(--muted);
+    font-size: var(--fs-meta);
+    font-weight: 700;
+  }
+
+  .news-list strong {
+    color: var(--title);
+    font-size: 1.125rem;
+    font-weight: 800;
+    line-height: 1.35;
+    transition: color var(--t-fast);
+  }
+
+  .news-list span {
+    color: var(--graphite);
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 899px) {
+    .news-list { grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); }
+  }
+
+  @media (max-width: 640px) {
+    .news-hero { border-radius: var(--radius-lg); }
+    .news-hero::after { width: 160px; height: 160px; right: -50px; bottom: -80px; border-width: 22px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .news-list a { transition: none; }
+  }
+</style>

@@ -4,13 +4,19 @@ interface Props {
   format?: 'auto' | 'horizontal' | 'vertical' | 'rectangle';
   className?: string;
   lazy?: boolean;
+  /** Emplacement réservé à un type d'écran (seuil 768 px). L'autre est retiré du DOM au chargement. */
+  hideOn?: 'mobile' | 'desktop';
+  /** Placement repositionné côté client sur mobile (voir ClassLayout). */
+  placement?: 'after-first-block';
 }
 
 const {
   slot = '5227967907',
   format = 'auto',
   className = '',
-  lazy = true
+  lazy = true,
+  hideOn,
+  placement,
 } = Astro.props;
 
 // Define ad sizes based on format
@@ -22,7 +28,12 @@ const adStyle = {
 }[format];
 ---
 
-<div class={`ad-container ${className}`} data-ad-lazy={lazy}>
+<div
+  class={`ad-container ${className} ${hideOn ? `ad-hide-${hideOn}` : ''}`}
+  data-ad-lazy={lazy}
+  data-ad-hide-on={hideOn}
+  data-ad-placement={placement}
+>
   <ins
     class="adsbygoogle"
     style={adStyle}
@@ -45,7 +56,9 @@ const adStyle = {
     min-height: 90px;
     min-width: 250px;
     width: 100%;
-    background: #f8fafc;
+    /* LOT 5 : fond transparent — l'emplacement réservé ne forme plus un bloc gris sur le fond papier
+       (position, taille réservée et comportement AdSense inchangés). */
+    background: transparent;
     border-radius: 0.5rem;
     overflow: hidden;
     position: relative;
@@ -53,9 +66,8 @@ const adStyle = {
   }
 
   /* Support du dark mode */
-  [data-theme="dark"] .ad-container {
-    background: rgba(30, 41, 59, 0.5);
-    border: 1px solid rgba(148, 163, 184, 0.1);
+  :global([data-theme="dark"]) .ad-container {
+    background: transparent;
   }
 
   .ad-fallback {
@@ -74,7 +86,7 @@ const adStyle = {
     justify-content: center;
   }
 
-  [data-theme="dark"] .ad-fallback {
+  :global([data-theme="dark"]) .ad-fallback {
     background: rgba(30, 41, 59, 0.8);
     color: #94a3b8;
   }
@@ -82,6 +94,30 @@ const adStyle = {
   .ad-container ins {
     display: block;
     margin: 0 auto;
+    /* Sans largeur, un <ins> « auto » dans ce conteneur flex mesurait 0 px sur ordinateur :
+       AdSense répondait « No slot size for availableWidth=0 » et ne demandait aucune annonce.
+       Les formats fixes (rectangle 300 px, horizontal 728 px) gardent leur largeur inline. */
+    width: 100%;
+  }
+
+  /* Emplacement sans annonce : AdSense pose data-ad-status="unfilled" sur <ins>
+     mais lui laisse sa hauteur (jusqu'à 390 px en mobile avec full-width-responsive).
+     Méthode recommandée par Google : masquer l'emplacement non rempli.
+     Aucun impact sur les revenus (il n'y a pas d'annonce à afficher). */
+  .ad-container ins.adsbygoogle[data-ad-status="unfilled"] {
+    display: none !important;
+  }
+
+  .ad-container:has(ins.adsbygoogle[data-ad-status="unfilled"]) {
+    display: none;
+  }
+
+  /* Emplacements propres à un type d'écran (même seuil que le script) */
+  @media (max-width: 768px) {
+    .ad-hide-mobile { display: none !important; }
+  }
+  @media (min-width: 769px) {
+    .ad-hide-desktop { display: none !important; }
   }
 
   /* Animation de chargement */
@@ -105,8 +141,20 @@ const adStyle = {
 </style>
 
 <script is:inline>
+  // adsbygoogle.push({}) remplit le PREMIER <ins class="adsbygoogle"> sans statut du document,
+  // pas forcément celui qu'on vise : un emplacement masqué (réservé à l'autre type d'écran)
+  // « volerait » l'annonce. On retire donc du DOM les emplacements non affichés, avant tout push.
+  document.querySelectorAll('.ad-container[data-ad-hide-on]').forEach(function (c) {
+    if (!c.getClientRects().length) c.remove();
+  });
+
   // Fonction pour charger une publicité
   function loadAd(adContainer) {
+    if (!adContainer.isConnected || !adContainer.getClientRects().length) return;
+    // Chaque instance du composant crée son observateur : sans ce drapeau, un même
+    // emplacement pouvait être demandé plusieurs fois (« All 'ins' elements … already have ads »).
+    if (adContainer.dataset.adRequested) return;
+    adContainer.dataset.adRequested = '1';
     const adElement = adContainer.querySelector('.adsbygoogle');
     if (adElement && !adElement.dataset.adsbygoogleStatus) {
       try {

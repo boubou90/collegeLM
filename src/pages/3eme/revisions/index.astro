@@ -78,7 +78,7 @@ const revisionSheets = [
 ---
 
 <ClassLayout title="Fiches de révision - 3ème" level="3eme">
-  <BackButton href="/3eme" />
+  <BackButton href="/3eme/" />
   <h1>Fiches de révision</h1>
 
   <div class="revision-sheets">
@@ -93,17 +93,133 @@ const revisionSheets = [
 </ClassLayout>
 
 <style>
-  h1 {
-    text-align: center;
-    color: var(--primary-dark);
-    margin: 2rem 0;
-    font-size: 2rem;
+  /* R2 (Révisions) : présentation propre à cette page. Le composant partagé KnowledgeSheet n'est PAS
+     modifié : les règles ci-dessous ne ciblent ses éléments qu'à l'intérieur de .revision-sheets, donc
+     uniquement sur cette page (les 5 pages Ressources / Évaluation restent inchangées).
+     - Titre : bandeau de la 3ème fourni par ClassLayout (aucune règle locale).
+     - 14 fiches en cartes R1.1 : 2 colonnes (7 rangées complètes) sur grand écran, 1 en dessous.
+     - Numérotation décorative « 01… » remplacée par une tuile d'icône (les fiches ne forment pas une suite).
+     - Bouton « Visualiser » en pilule à la couleur de la 3ème (même traitement que « Corrigé » du Brevet).
+     Textes, liens (PDF) et noms accessibles inchangés. */
+  .revision-sheets {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-4);
+    margin-top: var(--sp-2);
   }
 
-  .revision-sheets {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    margin-top: 2rem;
+  .revision-sheets > :global(.knowledge-sheet) {
+    display: grid;
+    grid-template-columns: var(--tile) minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: var(--sp-4);
+    padding: var(--card-pad);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    transition: border-color var(--t-open), box-shadow var(--t-open);
+  }
+
+  .revision-sheets > :global(.knowledge-sheet:hover) {
+    border-color: color-mix(in srgb, var(--level) 45%, var(--rule));
+    box-shadow: var(--shadow-md);
+  }
+
+  /* Tuile d'icône : pictogramme « fiche » du jeu d'icônes du site (masque CSS, couleur du niveau) */
+  .revision-sheets > :global(.knowledge-sheet)::before {
+    content: '';
+    grid-column: 1;
+    grid-row: 1;
+    width: var(--tile);
+    height: var(--tile);
+    border-radius: var(--tile-radius);
+    background: var(--level-soft);
+  }
+  .revision-sheets > :global(.knowledge-sheet)::after {
+    content: '';
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: center;
+    width: 24px;
+    height: 24px;
+    background-color: var(--level-ink);
+    -webkit-mask: var(--ks-icon) center / contain no-repeat;
+    mask: var(--ks-icon) center / contain no-repeat;
+    --ks-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='4.5' width='14' height='16.5' rx='1'/%3E%3Cpath d='M9 3h6v3H9Z'/%3E%3Cpath d='M9 11h6M9 15h4'/%3E%3C/svg%3E");
+  }
+
+  .revision-sheets > :global(.knowledge-sheet) :global(.content) {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+  }
+
+  .revision-sheets > :global(.knowledge-sheet) :global(h3) {
+    margin-bottom: var(--sp-1);
+    color: var(--title);
+    font-size: 1.125rem;
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+
+  .revision-sheets > :global(.knowledge-sheet) :global(p) {
+    color: var(--graphite);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+
+  /* Bouton en pilule, couleur de la 3ème (blanc 5,2:1 en clair ; texte sombre 7,9:1 en sombre) */
+  .revision-sheets > :global(.knowledge-sheet) :global(.view-btn) {
+    grid-column: 3;
+    grid-row: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--sp-2);
+    min-height: 44px;
+    padding: 0 var(--sp-5);
+    border-radius: var(--radius-pill);
+    background: var(--c-3eme-ink);
+    color: #ffffff;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+    transition: background-color var(--t-fast), transform var(--t-fast) var(--ease-out);
+  }
+
+  .revision-sheets > :global(.knowledge-sheet) :global(.view-btn:hover) {
+    background: #9a3412;
+    transform: translateY(-1px);
+  }
+
+  :global([data-theme="dark"]) .revision-sheets > :global(.knowledge-sheet) :global(.view-btn) { color: var(--paper); }
+  :global([data-theme="dark"]) .revision-sheets > :global(.knowledge-sheet) :global(.view-btn:hover) { background: #fdba74; }
+
+  /* Moins de 1 100 px : une colonne (cartes horizontales) */
+  @media (max-width: 1099px) {
+    .revision-sheets { grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); }
+  }
+
+  /* Mobile : bouton sous le texte, pleine largeur */
+  @media (max-width: 640px) {
+    .revision-sheets > :global(.knowledge-sheet) {
+      grid-template-columns: var(--tile) minmax(0, 1fr);
+      row-gap: var(--sp-3);
+      align-items: start;
+    }
+    /* tuile calée en haut : l'icône est centrée dans la tuile */
+    .revision-sheets > :global(.knowledge-sheet)::after { align-self: start; margin-top: calc((var(--tile) - 24px) / 2); }
+    .revision-sheets > :global(.knowledge-sheet) :global(.view-btn) {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      width: 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .revision-sheets > :global(.knowledge-sheet) :global(.view-btn) { transition: none; }
   }
 </style>

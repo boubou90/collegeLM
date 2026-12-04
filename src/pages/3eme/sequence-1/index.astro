@@ -1,4 +1,5 @@
 ---
+import Icon from '../../../components/Icon.astro'; // LOT F, phase 4 : icônes SVG de l'interface
 import ClassLayout from '../../../layouts/ClassLayout.astro';
 import SequencePresentation from '../../../components/SequencePresentation.astro';
 import ActivityLinks from '../../../components/ActivityLinks.astro';
@@ -29,7 +30,7 @@ const level = "3eme";
 ---
 
 <ClassLayout title="Séquence 1 - 3ème" level={level}>
-  <BackButton href={`/${level}`} />
+  <BackButton href={`/${level}/`} />
   <h1>Séquence 1 - Chaînes d'énergie et d'information</h1>
   
   <SequencePresentation
@@ -41,8 +42,8 @@ const level = "3eme";
 
   <ActivityLinks sequenceNumber={1} activities={activities} level={level} />
 
-  <a href={`/${level}/sequence-1/resources`} class="resources-link" data-aos="fade-up">
-    <div class="resources-icon">📁</div>
+  <a href={`/${level}/sequence-1/resources/`} class="resources-link">
+    <div class="resources-icon" aria-hidden="true"><Icon name="folder" /></div>
     <div class="resources-content">
       <h3>Ressources</h3>
       <p>Documents et ressources complémentaires</p>
@@ -57,7 +58,7 @@ const level = "3eme";
 <style>
   h1 {
     text-align: center;
-    color: #1e3a8a;
+    color: var(--heading);
     margin-bottom: 2rem;
   }
 
@@ -72,12 +73,12 @@ const level = "3eme";
     text-decoration: none;
     color: inherit;
     transition: all 0.3s ease;
-    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+    border: 1px solid var(--rule); /* LOT F, phase 3 : filet au lieu de l'ombre décorative */
   }
 
   .resources-link:hover {
     transform: translateX(10px);
-    background: var(--primary);
+    background: var(--primary-solid);
     color: white;
   }
 
@@ -87,7 +88,7 @@ const level = "3eme";
     justify-content: center;
     width: 3rem;
     height: 3rem;
-    background: var(--primary);
+    background: var(--primary-solid);
     color: white;
     border-radius: 0.75rem;
     font-size: 1.4rem;
@@ -109,7 +110,7 @@ const level = "3eme";
   }
 
   .resources-content p {
-    color: #64748b;
+    color: var(--graphite); /* LOT 5 : lisible en sombre */
     font-size: 0.9rem;
     line-height: 1.4;
   }

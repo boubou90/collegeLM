@@ -1,7 +1,10 @@
 ---
+// LOT 5, phase 3 : plus de lien « Retour à la séquence N » ici — le fil d'Ariane (… / Séquence N / Quiz) le fournit.
 import Layout from '../../../layouts/Layout.astro';
 import SequenceQuiz from '../../../components/SequenceQuiz';
 import { quizData } from '../../../data/quizData';
+import { quizMeta } from '../../../data/seoMeta';
+import { getQuizScope } from '../../../data/quizScope';
 
 export function getStaticPaths() {
   return Object.keys(quizData['5eme']).map(n => ({ params: { n } }));
@@ -10,21 +13,157 @@ export function getStaticPaths() {
 const { n } = Astro.params;
 const seqNum = parseInt(n);
 const quiz = quizData['5eme'][seqNum];
+const meta = quizMeta('5eme', seqNum, quiz.questions.length);
+// Exemples de questions réellement posées dans le quiz (sans les réponses), rendus en HTML
+// pour que le sujet soit compréhensible sans JavaScript.
+const sample = quiz.questions.slice(0, 3).map(q => q.q);
+// Portée réelle du quiz (révision générale, ou couverture partielle de la séquence)
+const scope = getQuizScope('5eme', seqNum);
 ---
 
-<Layout title={`Quiz Séquence ${seqNum} – 5ème`} description={`Teste tes connaissances sur : ${quiz.title}`}>
-  <main style="max-width: 800px; margin: 0 auto; padding: 2rem 1rem;">
-    <nav style="margin-bottom: 1.5rem;">
-      <a href={`/5eme/sequence-${seqNum}`} style="color: #3B82F6; text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 0.4rem;">
-        ← Retour à la séquence {seqNum}
-      </a>
-    </nav>
+<Layout title={meta.title} description={meta.description}>
+  <main data-level="5eme" style="max-width: 800px; margin: 0 auto; padding: 2rem 1rem;">
+    <header class="quiz-intro">
+      <p class="quiz-eyebrow">Technologie 5ème · Séquence {seqNum}</p>
+      <h1>Quiz : {quiz.title}{scope?.shared ? ` — séquence ${seqNum}` : ''}</h1>
+      <p>
+        {quiz.questions.length} questions à choix multiples pour vérifier ce que tu as retenu.
+        Chaque question propose quatre réponses ; ton score s'affiche à la fin.
+      </p>
+      {scope && (
+        <div class="quiz-scope" role="note">
+          <p>{scope.note}</p>
+          {scope.notions && (
+            <p><strong>Notions abordées :</strong> {scope.notions.join(' ; ')}.</p>
+          )}
+          {scope.notCovered && (
+            <p><strong>Non abordé dans ce quiz :</strong> {scope.notCovered}.</p>
+          )}
+        </div>
+      )}
+      <details class="quiz-sample">
+        <summary>Exemples de questions</summary>
+        <ul>
+          {sample.map(q => <li>{q}</li>)}
+        </ul>
+      </details>
+      <details class="quiz-sample quiz-all">
+        <summary>Voir les {quiz.questions.length} questions du quiz</summary>
+        <!-- Énoncés réels du quiz (src/data/quizData.ts), sans les réponses ni la correction -->
+        <ol>
+          {quiz.questions.map(q => <li>{q.q}</li>)}
+        </ol>
+      </details>
+    </header>
     <SequenceQuiz
       client:load
       questions={quiz.questions}
       sequenceTitle={quiz.title}
       level="5eme"
       sequenceNumber={seqNum}
+      scopeLabel={scope?.scopeLabel}
     />
   </main>
 </Layout>
+
+<style>
+  /* LOT D : en-tête de page de quiz (« Bureau d'études ») — repère mono, titre à l'encre, encadré de portée
+     et détails sur les tokens (clair et sombre), couleur du niveau via data-level. Textes inchangés. */
+  /* Refonte « Atelier lumineux » : en-tête en carte, repère du niveau en pastille. */
+  .quiz-intro {
+    margin-bottom: var(--sp-5);
+    padding: var(--card-pad) var(--card-pad-lg);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .quiz-eyebrow {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: var(--radius-pill);
+    background: var(--level-soft);
+    font-size: var(--fs-meta);
+    font-weight: 800;
+    color: var(--level-ink);
+    margin-bottom: var(--sp-3);
+  }
+
+  /* Refonte : police du système, sans fichier à charger — plus de changement de nombre de lignes au
+     chargement (cause du décalage CLS des lots A1 et D), le titre peut grandir légèrement. */
+  .quiz-intro h1 {
+    font-size: clamp(1.375rem, 1.1rem + 1.2vw, 1.75rem);
+    font-weight: 800;
+    line-height: var(--lh-title);
+    letter-spacing: -0.025em;
+    color: var(--title);
+    margin-bottom: var(--sp-3);
+  }
+
+  .quiz-intro p {
+    color: var(--graphite);
+    line-height: 1.6;
+  }
+
+  .quiz-sample {
+    margin-top: var(--sp-2);
+    color: var(--ink);
+    border-top: var(--rule-w) solid var(--rule);
+    padding-top: var(--sp-2);
+  }
+
+  .quiz-sample + .quiz-sample {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .quiz-sample summary {
+    cursor: pointer;
+    font-weight: 600;
+    padding: var(--sp-1) 0;
+  }
+
+  .quiz-sample summary:hover {
+    color: var(--level-ink);
+  }
+
+  .quiz-sample ul {
+    margin: 0.5rem 0 0 1.25rem;
+    line-height: 1.6;
+  }
+
+  .quiz-all ol {
+    margin: 0.5rem 0 0 1.5rem;
+    line-height: 1.6;
+  }
+
+  .quiz-all li + li {
+    margin-top: 0.25rem;
+  }
+
+  .quiz-sample summary:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+    border-radius: var(--radius);
+  }
+
+  .quiz-scope {
+    margin-top: var(--sp-3);
+    padding: var(--sp-3) var(--sp-4);
+    background: var(--level-soft);
+    border: 0;
+    border-radius: var(--radius);
+    color: var(--ink);
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+
+  .quiz-intro .quiz-scope p {
+    color: var(--ink);
+  }
+
+  .quiz-scope p + p {
+    margin-top: 0.4rem;
+  }
+</style>

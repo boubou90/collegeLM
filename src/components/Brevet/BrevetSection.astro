@@ -7,30 +7,40 @@ interface Props {
 const { title, description } = Astro.props;
 ---
 
-<section class="brevet-section" data-aos="fade-up">
+<section class="brevet-section">
   <h2>{title}</h2>
   <p>{description}</p>
   <slot />
 </section>
 
 <style>
+  /* R2 : section posée directement dans la page (plus de carte englobante, pas de carte dans la carte) ;
+     titre au style des titres de section R1.1 (trait au dégradé du niveau). */
   .brevet-section {
-    background: white;
-    border-radius: 1rem;
-    padding: 2rem;
-    margin-bottom: 2rem;
-    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+    margin: 0;
   }
 
   h2 {
-    color: var(--primary-dark);
-    margin-bottom: 1rem;
-    font-size: 1.6rem;
+    color: var(--title);
+    font-size: var(--fs-h2);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: var(--sp-2);
+  }
+  h2::after {
+    content: '';
+    display: inline-block;
+    width: 48px;
+    height: 6px;
+    margin-left: var(--sp-3);
+    vertical-align: 0.2em;
+    border-radius: var(--radius-pill);
+    background: var(--level-grad);
   }
 
   p {
-    color: #64748b;
+    color: var(--graphite);
     line-height: 1.6;
-    margin-bottom: 1.5rem;
+    margin-bottom: var(--sp-5);
   }
 </style>

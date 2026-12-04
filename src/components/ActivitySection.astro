@@ -23,6 +23,38 @@ interface Props {
 }
 
 const { title, description, documents = [], activityNumber, totalActivities, sequenceHref, sequenceLabel, retenir } = Astro.props;
+
+import { seoMeta } from '../data/seoMeta';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+
+// ── Navigation entre activités (bas de page) ─────────────────────────────
+// Calculée à partir des fichiers de pages réellement présents : aucun lien vers une page absente.
+// Vérification sur le disque au moment du build (site statique). Ne pas utiliser import.meta.glob
+// sur les pages : Vite rattacherait alors le CSS des autres pages à chaque activité.
+const m = Astro.url.pathname.match(/^\/([345]eme)\/sequence-(\d+)\/activite-(\d+)\/?$/);
+const exists = (file: string) => existsSync(join(process.cwd(), file));
+// Ressources dont tous les documents sont introuvables : pas de lien tant qu'ils ne sont pas fournis.
+const RESOURCES_EXCLUDED = new Set(['/4eme/sequence-2/resources/']);
+const shortTitle = (url: string, fallback: string) =>
+  (seoMeta[url]?.title ?? fallback).replace(/\s+–\s+[345]ème$/, '');
+
+let activityNav: { prev?: { href: string; label: string }; next?: { href: string; label: string }; seq?: string; resources?: string } | null = null;
+if (m && sequenceHref) {
+  const [, lvl, seq, num] = m;
+  const n = parseInt(num, 10);
+  const base = `/${lvl}/sequence-${seq}`;
+  const file = (k: number) => `src/pages/${lvl}/sequence-${seq}/activite-${k}.astro`;
+  const prevUrl = `${base}/activite-${n - 1}/`;
+  const nextUrl = `${base}/activite-${n + 1}/`;
+  const resUrl = `${base}/resources/`;
+  activityNav = {
+    prev: n > 1 && exists(file(n - 1)) ? { href: prevUrl, label: shortTitle(prevUrl, `Activité ${n - 1}`) } : undefined,
+    next: exists(file(n + 1)) ? { href: nextUrl, label: shortTitle(nextUrl, `Activité ${n + 1}`) } : undefined,
+    seq: sequenceHref.endsWith('/') ? sequenceHref : `${sequenceHref}/`,
+    resources: exists(`src/pages/${lvl}/sequence-${seq}/resources.astro`) && !RESOURCES_EXCLUDED.has(resUrl) ? resUrl : undefined,
+  };
+}
 ---
 
 {sequenceHref && activityNumber && totalActivities && (
@@ -44,7 +76,7 @@ const { title, description, documents = [], activityNumber, totalActivities, seq
   </nav>
 )}
 
-<section class="activity-section" data-aos="fade-up">
+<section class="activity-section">
   <h2>{title}</h2>
   <p class="description">{description}</p>
 
@@ -92,7 +124,7 @@ const { title, description, documents = [], activityNumber, totalActivities, seq
           <dl>
             {retenir.definitions.map(({ term, def }) => (
               <>
-                <dt>{term}</dt>
+                <dt><mark class="surligne">{term}</mark></dt>
                 <dd>{def}</dd>
               </>
             ))}
@@ -113,6 +145,31 @@ const { title, description, documents = [], activityNumber, totalActivities, seq
     </div>
   )}
 </section>
+
+{activityNav && (
+  <nav class="activity-pager" aria-label="Navigation entre les activités">
+    <div class="pager-cell pager-prev">
+      {activityNav.prev && (
+        <a href={activityNav.prev.href} rel="prev">
+          <span class="pager-kicker">← Activité précédente</span>
+          <span class="pager-title">{activityNav.prev.label}</span>
+        </a>
+      )}
+    </div>
+    <div class="pager-cell pager-center">
+      <a href={activityNav.seq} class="pager-seq">{sequenceLabel ?? 'Retour à la séquence'}</a>
+      {activityNav.resources && <a href={activityNav.resources} class="pager-res">Ressources de la séquence</a>}
+    </div>
+    <div class="pager-cell pager-next">
+      {activityNav.next && (
+        <a href={activityNav.next.href} rel="next">
+          <span class="pager-kicker">Activité suivante →</span>
+          <span class="pager-title">{activityNav.next.label}</span>
+        </a>
+      )}
+    </div>
+  </nav>
+)}
 
 <style>
   /* Breadcrumb */
@@ -137,12 +194,15 @@ const { title, description, documents = [], activityNumber, totalActivities, seq
     font-size: 0.9rem;
     font-weight: 500;
     text-decoration: none;
-    white-space: nowrap;
+    /* nowrap faisait déborder les longs titres de séquence (51 pages à 320 px) */
+    white-space: normal;
+    min-width: 0;
+    overflow-wrap: anywhere;
     transition: color 0.2s;
   }
 
   .breadcrumb-back:hover {
-    color: var(--primary-dark, #1e3a8a);
+    color: var(--primary-dark, var(--heading));
     text-decoration: underline;
   }
 
@@ -192,6 +252,8 @@ const { title, description, documents = [], activityNumber, totalActivities, seq
 
   /* Activity section */
   .activity-section {
+    /* coupe uniquement les « mots » plus larges que l'écran (formules, URL) */
+    overflow-wrap: break-word;
     background: var(--card-bg);
     border-radius: 1rem;
     padding: 2rem;
@@ -246,7 +308,7 @@ const { title, description, documents = [], activityNumber, totalActivities, seq
     align-items: center;
     gap: 0.5rem;
     padding: 0.75rem 1.5rem;
-    background: var(--primary);
+    background: var(--primary-solid);
     color: white;
     text-decoration: none;
     border-radius: 0.5rem;
@@ -255,7 +317,7 @@ const { title, description, documents = [], activityNumber, totalActivities, seq
   }
 
   .download-button:hover {
-    background: var(--primary-dark);
+    background: var(--primary-solid-hover);
     transform: translateY(-2px);
   }
 
@@ -264,73 +326,64 @@ const { title, description, documents = [], activityNumber, totalActivities, seq
     height: 1.2em;
   }
 
-  /* Ce que je dois retenir */
+  /* Ce que je dois retenir — LOT 5, phase 3 : encadré « Bureau d'études » (cadre encre, filet de niveau,
+     tokens clair/sombre). Les termes des « Définitions clés » portent le surligneur pédagogique :
+     ce sont les notions désignées par l'auteur, une seule par définition. */
   .retenir-section {
     margin-top: 2rem;
-    border-radius: 0.75rem;
+    border: 1.5px solid var(--rule-strong);
+    border-radius: var(--radius);
     overflow: hidden;
-    border: 1px solid #e2e8f0;
+    background: var(--surface);
   }
 
   .retenir-header {
     display: flex;
     align-items: center;
     gap: 0.6rem;
-    background: #1e3a8a;
-    color: white;
-    font-weight: 700;
+    background: var(--ink);
+    color: var(--paper);
+    font-weight: 600;
     font-size: 1rem;
     padding: 0.85rem 1.25rem;
   }
 
   .retenir-block {
     padding: 1.25rem 1.5rem;
+    border-left: 4px solid var(--level);
   }
 
   .retenir-block-title {
-    font-size: 0.85rem;
-    font-weight: 700;
+    font-family: var(--font-mono);
+    font-size: var(--fs-meta);
+    font-weight: 500;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.08em;
+    color: var(--graphite);
     margin-bottom: 0.75rem;
   }
 
-  /* Definitions — bleu */
   .retenir-definitions {
-    background: #eff6ff;
-    border-bottom: 1px solid #bfdbfe;
-  }
-
-  .retenir-definitions .retenir-block-title {
-    color: #1e40af;
+    border-bottom: 1px solid var(--rule);
   }
 
   .retenir-definitions dl {
     display: grid;
     grid-template-columns: auto 1fr;
-    gap: 0.35rem 1rem;
+    gap: 0.5rem 1rem;
     margin: 0;
   }
 
   .retenir-definitions dt {
-    font-weight: 700;
-    color: #1e40af;
+    font-weight: 600;
+    color: var(--ink);
     white-space: nowrap;
   }
 
   .retenir-definitions dd {
-    color: #1e293b;
+    color: var(--ink);
     margin: 0;
     line-height: 1.6;
-  }
-
-  /* Points essentiels — vert */
-  .retenir-points {
-    background: #f0fdf4;
-  }
-
-  .retenir-points .retenir-block-title {
-    color: #14532d;
   }
 
   .retenir-points ul {
@@ -346,13 +399,13 @@ const { title, description, documents = [], activityNumber, totalActivities, seq
     display: flex;
     align-items: flex-start;
     gap: 0.5rem;
-    color: #1e293b;
+    color: var(--ink);
     line-height: 1.6;
   }
 
   .retenir-points li::before {
     content: "✓";
-    color: #16a34a;
+    color: var(--level-ink);
     font-weight: 700;
     flex-shrink: 0;
     margin-top: 0.05rem;
@@ -366,7 +419,7 @@ const { title, description, documents = [], activityNumber, totalActivities, seq
   }
 
   :global(.activity-content h3) {
-    color: #1e3a8a;
+    color: var(--heading);
     font-size: 1.1rem;
     font-weight: 700;
     margin-top: 1.5rem;
@@ -406,6 +459,10 @@ const { title, description, documents = [], activityNumber, totalActivities, seq
   }
 
   /* Dark mode */
+  :global([data-theme="dark"]) .progress-label {
+    color: #94a3b8; /* 5,71:1 sur #1e293b (#64748b = 3,07:1) */
+  }
+
   :global([data-theme="dark"]) .breadcrumb {
     background: #1e293b;
     border-color: rgba(99, 102, 241, 0.2);
@@ -417,34 +474,12 @@ const { title, description, documents = [], activityNumber, totalActivities, seq
     border-color: #475569;
   }
 
-  :global([data-theme="dark"]) .retenir-definitions {
-    background: #1e3a5f;
-    border-bottom-color: #1e40af;
-  }
 
-  :global([data-theme="dark"]) .retenir-definitions dt {
-    color: #93c5fd;
-  }
 
-  :global([data-theme="dark"]) .retenir-definitions dd {
-    color: #e2e8f0;
-  }
 
-  :global([data-theme="dark"]) .retenir-definitions .retenir-block-title {
-    color: #93c5fd;
-  }
 
-  :global([data-theme="dark"]) .retenir-points {
-    background: #14291f;
-  }
 
-  :global([data-theme="dark"]) .retenir-points li {
-    color: #e2e8f0;
-  }
 
-  :global([data-theme="dark"]) .retenir-points .retenir-block-title {
-    color: #4ade80;
-  }
 
   @media (max-width: 768px) {
     .activity-section {
@@ -473,7 +508,7 @@ const { title, description, documents = [], activityNumber, totalActivities, seq
     align-items: center;
     gap: 0.45rem;
     padding: 0.7rem 1.1rem;
-    background: var(--primary);
+    background: var(--primary-solid);
     color: white;
     border: none;
     border-radius: 0.5rem;
@@ -483,7 +518,7 @@ const { title, description, documents = [], activityNumber, totalActivities, seq
     transition: all 0.2s;
   }
   .download-button:hover {
-    background: var(--primary-dark);
+    background: var(--primary-solid-hover);
     transform: translateY(-1px);
   }
   .download-button .icon {
@@ -491,4 +526,86 @@ const { title, description, documents = [], activityNumber, totalActivities, seq
     height: 1em;
   }
 
+
+  /* ── Navigation entre activités ── */
+  .activity-pager {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 1rem;
+    align-items: stretch;
+    margin-top: 2rem;
+  }
+
+  .pager-cell { display: flex; }
+  .pager-next { justify-content: flex-end; text-align: right; }
+  .pager-center {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    text-align: center;
+  }
+
+  .pager-prev a,
+  .pager-next a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    width: 100%;
+    padding: 0.9rem 1.1rem;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 0.75rem;
+    text-decoration: none;
+    color: var(--text);
+    transition: border-color 0.2s ease;
+  }
+
+  .pager-prev a:hover,
+  .pager-next a:hover {
+    border-color: var(--primary);
+  }
+
+  .pager-kicker {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--primary-solid);
+  }
+
+  :global([data-theme="dark"]) .pager-kicker {
+    color: var(--primary);
+  }
+
+  .pager-title {
+    font-weight: 600;
+    line-height: 1.35;
+    overflow-wrap: break-word;
+  }
+
+  .pager-seq,
+  .pager-res {
+    color: var(--primary-solid);
+    font-weight: 600;
+    font-size: 0.92rem;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    padding: 0.35rem 0;
+  }
+
+  :global([data-theme="dark"]) .pager-seq,
+  :global([data-theme="dark"]) .pager-res {
+    color: var(--primary);
+  }
+
+  @media (max-width: 768px) {
+    .activity-pager {
+      grid-template-columns: 1fr;
+    }
+    .pager-next { justify-content: stretch; text-align: left; }
+    .pager-center { order: 3; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pager-prev a, .pager-next a { transition: none; }
+  }
 </style>

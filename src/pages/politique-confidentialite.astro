@@ -61,17 +61,30 @@ import Layout from '../layouts/Layout.astro';
     margin-bottom: 0.75rem;
   }
 
+  :global([data-theme="dark"]) p,
+  :global([data-theme="dark"]) li {
+    color: #cbd5e1; /* #4b5563 sur fond sombre = 2,36:1 */
+  }
+
   ul {
     padding-left: 1.5rem;
     margin-bottom: 1rem;
   }
 
+  /* LOT A2 : liens du texte soulignés (identifiables sans la couleur — WCAG 1.4.1, axe link-in-text-block) */
   a {
     color: var(--primary);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  a:hover {
+    text-decoration-thickness: 2px;
   }
 
   em {
-    color: #64748b;
+    color: var(--muted); /* LOT 5 : #64748b = 4,3:1 sur le papier */
     font-size: 0.9rem;
   }
 </style>

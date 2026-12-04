@@ -1,4 +1,6 @@
 import { useState, useEffect } from 'react';
+// LOT F, phase 4 : pictogrammes de l'interface en icônes SVG au lieu d'emojis.
+import Icon from './Icon';
 
 const BREVET_DATE = new Date('2026-06-26T08:00:00');
 
@@ -20,22 +22,22 @@ export default function BrevetCountdown() {
 
   return (
     <div style={{
-      background: 'linear-gradient(135deg, #f97316 0%, #ea580c 100%)',
+      // LOT F, phase 3 : encre de la 3ème en couleur unie (plus de dégradé ni d'ombre) — texte blanc 5,2:1
+      background: '#C2410C',
       color: 'white',
       padding: '1rem 1.5rem',
       textAlign: 'center',
       borderRadius: '0.75rem',
       marginBottom: '2rem',
-      boxShadow: '0 4px 14px rgba(249,115,22,0.35)',
     }}>
       <p style={{ fontSize: '1.2rem', fontWeight: '800', margin: 0 }}>
-        ⏳ Brevet dans{' '}
+        <Icon name="hourglass" /> Brevet dans{' '}
         <span style={{ fontSize: '1.8rem' }}>
           {days > 0 ? days : "0 — C'est aujourd'hui !"}
         </span>
         {days > 0 ? ' jours' : ''}
       </p>
-      <p style={{ fontSize: '0.85rem', marginTop: '0.35rem', opacity: 0.9 }}>
+      <p style={{ fontSize: '0.85rem', marginTop: '0.35rem' }}>
         Commence à réviser maintenant — chaque jour compte !
       </p>
       <a
@@ -44,7 +46,7 @@ export default function BrevetCountdown() {
           display: 'inline-block',
           marginTop: '0.75rem',
           background: 'white',
-          color: '#ea580c',
+          color: '#C2410C', // 5,18:1 sur blanc (#ea580c = 3,55:1)
           padding: '0.4rem 1rem',
           borderRadius: '0.5rem',
           textDecoration: 'none',
@@ -52,7 +54,7 @@ export default function BrevetCountdown() {
           fontWeight: '700',
         }}
       >
-        📚 Accéder aux sujets corrigés →
+        <Icon name="book" /> Accéder aux sujets corrigés →
       </a>
     </div>
   );

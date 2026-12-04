@@ -28,7 +28,7 @@ const objectives = [
 ---
 
 <ClassLayout title="Activité 3 - Séquence 1 - 5ème" level="5eme">
-  <BackButton href="/5eme/sequence-1" />
+  <BackButton href="/5eme/sequence-1/" />
   <h1>Activité 3 - Fonctionnement d'un réseau</h1>
   
   <ActivitySection
@@ -37,7 +37,7 @@ const objectives = [
     documents={documents}
     activityNumber={3}
     totalActivities={5}
-    sequenceHref="/5eme/sequence-1"
+    sequenceHref="/5eme/sequence-1/"
     sequenceLabel="Séquence 1 — Les réseaux informatiques"
     retenir={{
       definitions: [
@@ -72,7 +72,7 @@ const objectives = [
     </div>
   </ActivitySection>
 
-  <section class="objectives" data-aos="fade-up">
+  <section class="objectives">
     <h2>Objectifs de l'activité</h2>
     <ul>
       {objectives.map(objective => (
@@ -90,7 +90,7 @@ const objectives = [
 <style>
   h1 {
     text-align: center;
-    color: #1e3a8a;
+    color: var(--heading);
     margin-bottom: 2rem;
   }
 
@@ -126,4 +126,10 @@ const objectives = [
     position: absolute;
     left: 0;
   }
+
+  /* LOT 5, phase 3 : équivalents sombres des fonds clairs et textes foncés figés de cette page
+     (le fond restait clair en mode sombre alors que le texte devenait clair). Couleurs claires inchangées. */
+  :global([data-theme="dark"]) .objectives { background: var(--surface); }
+  :global([data-theme="dark"]) li { color: var(--ink); }
+
 </style>

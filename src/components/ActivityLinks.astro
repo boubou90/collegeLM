@@ -12,35 +12,40 @@ interface Props {
 
 const { sequenceNumber, activities, level } = Astro.props;
 
-// Couleur d'accent du badge : réutilise la palette de niveau déjà en place
-// sur le site (ClassLayout, SequenceButtons, Quiz) — pas de nouvelle palette.
-const LEVEL_BADGE_COLORS: Record<string, string> = {
-  '5eme': '#3B82F6',
-  '4eme': '#10B981',
-  '3eme': '#F97316',
-};
-const badgeColor = LEVEL_BADGE_COLORS[level] ?? '#2563eb';
+import { quizData, extraQuizData } from '../data/quizData';
+import Icon from './Icon.astro';
+import { getQuizScope } from '../data/quizScope';
 
-const TYPE_BADGES: Record<string, string> = {
-  ressource: '📚 Ressource',
-  evaluation: '🧪 Évaluation',
-  cours: '📘 Cours',
+// Présentation du quiz fidèle aux données : nombre réel de questions et portée réelle.
+const quiz = quizData[level]?.[sequenceNumber];
+const quizScope = getQuizScope(level, sequenceNumber);
+const quizText = quiz
+  ? `${quiz.questions.length} questions pour vérifier ce que tu as retenu ${quizScope?.scopeLabel ?? 'sur cette séquence'}`
+  : '';
+// Second quiz éventuel de la séquence (LOT 3 ter)
+const quiz2 = extraQuizData[level]?.[sequenceNumber];
+
+// Couleur du niveau : tokens --level / --level-ink via data-level (LOT 5, phase 3).
+
+// LOT F, phase 4 : pictogrammes des étiquettes en icônes SVG (libellés inchangés)
+const TYPE_BADGES: Record<string, { icon: string; label: string }> = {
+  ressource: { icon: 'book', label: 'Ressource' },
+  evaluation: { icon: 'flask', label: 'Évaluation' },
+  cours: { icon: 'book-open', label: 'Cours' },
 };
 ---
 
-<nav class="activity-links">
+<nav class="activity-links" data-level={level} aria-label="Activités de la séquence">
   {activities.map((activity, index) => (
     <a 
-      href={`/${level}/sequence-${sequenceNumber}/activite-${index + 1}`}
+      href={`/${level}/sequence-${sequenceNumber}/activite-${index + 1}/`}
       class="activity-link"
-      data-aos="fade-up"
-      data-aos-delay={index * 100}
     >
       <div class="activity-number">{index + 1}</div>
       <div class="activity-content">
         {activity.type && activity.type !== 'activite' && (
-          <span class="activity-type-badge" style={`--badge-color: ${badgeColor}`}>
-            {TYPE_BADGES[activity.type]}
+          <span class="activity-type-badge">
+            <Icon name={TYPE_BADGES[activity.type].icon} /> {TYPE_BADGES[activity.type].label}
           </span>
         )}
         <h3>{activity.title}</h3>
@@ -54,185 +59,211 @@ const TYPE_BADGES: Record<string, string> = {
           </div>
         )}
       </div>
-      <svg xmlns="http://www.w3.org/2000/svg" class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <svg xmlns="http://www.w3.org/2000/svg" class="arrow-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <path d="M5 12h14"></path>
         <path d="m12 5 7 7-7 7"></path>
       </svg>
     </a>
   ))}
 
-  <a
-    href={`/${level}/sequence-${sequenceNumber}/quiz`}
+  {quiz && <a
+    href={`/${level}/sequence-${sequenceNumber}/quiz/`}
     class="quiz-link"
-    data-aos="fade-up"
-    data-aos-delay={activities.length * 100}
   >
-    <div class="quiz-icon">🎯</div>
+    <div class="quiz-icon" aria-hidden="true"><Icon name="target" /></div>
     <div class="quiz-content">
       <h3>Teste tes connaissances</h3>
-      <p>20 questions pour vérifier ce que tu as retenu sur cette séquence</p>
+      <p>{quizText}</p>
     </div>
     <svg xmlns="http://www.w3.org/2000/svg" class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
       <path d="M5 12h14"></path>
       <path d="m12 5 7 7-7 7"></path>
     </svg>
-  </a>
+  </a>}
+
+  {quiz2 && <a
+    href={`/${level}/sequence-${sequenceNumber}/quiz-2/`}
+    class="quiz-link"
+  >
+    <div class="quiz-icon" aria-hidden="true"><Icon name="puzzle" /></div>
+    <div class="quiz-content">
+      <h3>Quiz 2 : {quiz2.title}</h3>
+      <p>{quiz2.questions.length} questions pour vérifier ce que tu as retenu sur ce thème</p>
+    </div>
+    <svg xmlns="http://www.w3.org/2000/svg" class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M5 12h14"></path>
+      <path d="m12 5 7 7-7 7"></path>
+    </svg>
+  </a>}
 </nav>
 
 
 <style>
+  /* Refonte « Atelier lumineux » : chaque activité est une carte cliquable (numéro dans une pastille
+     au dégradé du niveau) ; le quiz est une carte mise en avant, teintée du niveau.
+     Textes en tokens, lisibles en clair et en sombre, y compris au survol. */
   .activity-links {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
-    margin-top: 2rem;
+    gap: var(--sp-3);
+    margin-top: var(--sp-6);
   }
 
   .activity-link {
-    display: flex;
+    display: grid;
+    grid-template-columns: var(--tile) minmax(0, 1fr) 24px;
     align-items: center;
-    gap: 1.5rem;
-    padding: 1.5rem;
-    background: var(--card-bg);
-    border-radius: 1rem;
+    gap: var(--sp-4);
+    padding: var(--sp-4) var(--card-pad) var(--sp-4) var(--sp-4);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
     text-decoration: none;
-    color: inherit;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+    color: var(--ink);
+    transition: transform var(--t-open) var(--ease-out), box-shadow var(--t-open), border-color var(--t-open);
   }
 
   .activity-link:hover {
-    transform: translateX(10px);
-    background: var(--primary);
-    color: white;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    border-color: color-mix(in srgb, var(--level) 45%, var(--rule));
   }
 
   .activity-number {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 3rem;
-    height: 3rem;
-    background: var(--primary);
-    color: white;
-    border-radius: 0.75rem;
-    font-weight: bold;
-    font-size: 1.2rem;
-  }
-
-  .activity-link:hover .activity-number {
-    background: white;
-    color: var(--primary);
+    display: grid;
+    place-items: center;
+    width: var(--tile);
+    height: var(--tile);
+    border-radius: var(--tile-radius);
+    background: var(--level-grad);
+    color: #ffffff;
+    font-size: 1.375rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    box-shadow: 0 8px 16px -8px color-mix(in srgb, var(--level) 80%, transparent);
   }
 
   .activity-content {
-    flex: 1;
+    min-width: 0;
   }
 
   .activity-type-badge {
-    display: block;
-    font-size: 0.7rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 10px;
+    border-radius: var(--radius-pill);
+    background: var(--level-soft);
+    font-size: var(--fs-meta);
     font-weight: 700;
-    letter-spacing: 0.03em;
-    color: var(--badge-color, var(--primary));
-    margin-bottom: 0.3rem;
-  }
-
-  .activity-link:hover .activity-type-badge {
-    color: white;
+    color: var(--level-ink);
+    margin-bottom: var(--sp-1);
   }
 
   h3 {
-    font-size: 1.2rem;
-    margin-bottom: 0.25rem;
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.35;
+    margin-bottom: var(--sp-1);
+    color: var(--title);
   }
+
+  .activity-link:hover h3 { color: var(--level-ink); }
 
   p {
-    color: #64748b;
-    font-size: 0.9rem;
-    line-height: 1.4;
+    color: var(--graphite);
+    font-size: 0.9375rem;
+    line-height: 1.5;
   }
 
-  .activity-link:hover p {
-    color: rgba(255, 255, 255, 0.9);
+  .video-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
+    margin-top: var(--sp-2);
+    padding: 2px 10px;
+    border-radius: var(--radius-pill);
+    background: var(--hover);
+    font-size: var(--fs-small);
+    font-weight: 600;
+    color: var(--graphite);
   }
 
   .arrow-icon {
-    width: 1.5rem;
-    height: 1.5rem;
-    transition: transform 0.3s ease;
+    width: 1.25rem;
+    height: 1.25rem;
+    color: var(--level-ink);
+    transition: transform var(--t-fast) var(--ease-out);
   }
 
-  .activity-link:hover .arrow-icon {
-    transform: translateX(5px);
+  .activity-link:hover .arrow-icon,
+  .quiz-link:hover .arrow-icon {
+    transform: translateX(4px);
   }
 
+  /* Contrôle des acquis (quiz) : carte teintée du niveau */
   .quiz-link {
-    display: flex;
+    display: grid;
+    grid-template-columns: var(--tile) minmax(0, 1fr) 24px;
     align-items: center;
-    gap: 1.5rem;
-    padding: 1.5rem;
-    background: linear-gradient(135deg, #1e40af 0%, #7c3aed 100%);
-    border-radius: 1rem;
+    gap: var(--sp-4);
+    padding: var(--sp-5) var(--card-pad) var(--sp-5) var(--sp-4);
+    margin-top: var(--sp-3);
+    background: var(--level-soft);
+    border: 1px solid color-mix(in srgb, var(--level) 35%, transparent);
+    border-radius: var(--radius-lg);
     text-decoration: none;
-    color: white;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
-    margin-top: 0.5rem;
+    color: var(--ink);
+    transition: transform var(--t-open) var(--ease-out), box-shadow var(--t-open);
+  }
+
+  .quiz-link + .quiz-link {
+    margin-top: 0;
   }
 
   .quiz-link:hover {
-    transform: translateX(10px);
-    box-shadow: 0 8px 25px rgba(99, 102, 241, 0.5);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
   }
 
   .quiz-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 3rem;
-    height: 3rem;
-    background: rgba(255, 255, 255, 0.2);
-    border-radius: 0.75rem;
-    font-size: 1.4rem;
-    flex-shrink: 0;
-  }
-
-  .quiz-content {
-    flex: 1;
+    display: grid;
+    place-items: center;
+    width: var(--tile);
+    height: var(--tile);
+    border-radius: 50%;
+    background: var(--surface);
+    color: var(--level-ink);
+    font-size: 1.625rem;
+    line-height: 1;
+    box-shadow: var(--shadow-sm);
   }
 
   .quiz-content h3 {
-    font-size: 1.1rem;
-    margin-bottom: 0.25rem;
-    color: white;
+    font-size: 1.1875rem;
+    font-weight: 800;
+    margin-bottom: var(--sp-1);
+    color: var(--level-ink);
   }
 
   .quiz-content p {
-    color: rgba(255, 255, 255, 0.85);
-    font-size: 0.9rem;
-    line-height: 1.4;
-  }
-
-  .quiz-link .arrow-icon {
-    stroke: white;
+    color: var(--ink);
+    font-size: 0.9375rem;
+    line-height: 1.5;
   }
 
   @media (max-width: 768px) {
-    .activity-link {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 1rem;
-    }
-
+    /* Textes sur plusieurs lignes : numéro et flèche alignés sur le titre, en haut */
+    .activity-link,
     .quiz-link {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 1rem;
+      grid-template-columns: var(--tile) minmax(0, 1fr) 20px;
+      align-items: start;
+      gap: var(--sp-3);
+      padding: var(--sp-4) var(--sp-3);
     }
-
-    .arrow-icon {
-      align-self: flex-end;
-    }
+    .arrow-icon { margin-top: 12px; }
+    .activity-number,
+    .quiz-icon { font-size: 1.25rem; }
   }
 </style>

@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useCallback } from 'react';
+import { useState, useMemo, useCallback } from 'react';
 
 interface Lycee {
   name: string;
@@ -143,7 +143,7 @@ export default function LyceeSearch({ lycees }: Props) {
 
           .filters {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
             gap: 2rem;
             margin-bottom: 2rem;
           }
@@ -183,7 +183,7 @@ export default function LyceeSearch({ lycees }: Props) {
 
           .lycees-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
             gap: 1.5rem;
           }
 
@@ -201,7 +201,7 @@ export default function LyceeSearch({ lycees }: Props) {
           }
 
           .success-rate {
-            color: #16a34a;
+            color: #15803d;
             font-weight: 600;
             margin-bottom: 1rem;
           }
@@ -239,7 +239,7 @@ export default function LyceeSearch({ lycees }: Props) {
           .website-link {
             display: inline-block;
             padding: 0.5rem 1rem;
-            background: var(--primary);
+            background: var(--primary-solid);
             color: white;
             text-decoration: none;
             border-radius: 0.5rem;
@@ -248,7 +248,7 @@ export default function LyceeSearch({ lycees }: Props) {
           }
 
           .website-link:hover {
-            background: var(--primary-dark);
+            background: var(--primary-solid-hover);
             transform: translateY(-2px);
           }
 
@@ -261,6 +261,21 @@ export default function LyceeSearch({ lycees }: Props) {
               grid-template-columns: 1fr;
             }
           }
+
+          /* ── Mode sombre (cartes et filtres restaient clairs avec un texte clair) ──
+             :has(.filters) distingue ce composant de la barre de recherche, qui partage la classe .search-container */
+          [data-theme="dark"] .search-container:has(.filters) { background: var(--card-bg); }
+          [data-theme="dark"] .search-container:has(.filters) .filter-option,
+          [data-theme="dark"] .search-container:has(.filters) .lycee-card,
+          [data-theme="dark"] .search-container:has(.filters) .mini-stage {
+            background: var(--background);
+            border-color: var(--border-color);
+          }
+          [data-theme="dark"] .search-container:has(.filters) .filter-option:hover { background: #273449; }
+          [data-theme="dark"] .search-container:has(.filters) h4,
+          [data-theme="dark"] .search-container:has(.filters) li,
+          [data-theme="dark"] .search-container:has(.filters) .formation-desc { color: #cbd5e1; }
+          [data-theme="dark"] .search-container:has(.filters) .success-rate { color: #4ade80; }
         `}
       </style>
     </div>

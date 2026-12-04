@@ -7,10 +7,10 @@ import { lycees } from '../../../data/lycees';
 
 <ClassLayout title="Recherche de Lycées" level="3eme">
   <div class="search-container">
-    <BackButton href="/3eme/orientation" />
+    <BackButton href="/3eme/orientation/" />
     <h1>Recherche de Lycées</h1>
     
-    <div class="introduction" data-aos="fade-up">
+    <div class="introduction">
       <p>
         Utilisez les filtres ci-dessous pour trouver les lycées qui correspondent 
         à votre projet d'orientation. Vous pouvez sélectionner plusieurs spécialités 
@@ -36,16 +36,18 @@ import { lycees } from '../../../data/lycees';
     font-size: 2rem;
   }
 
+  /* LOT F, phase 2 : introduction sur les tokens (le fond blanc figé restait clair en mode sombre),
+     sans ombre, arrondi de 2 px. Texte inchangé. */
   .introduction {
-    background: white;
+    background: var(--surface);
+    border: var(--rule-w) solid var(--rule);
     padding: 2rem;
-    border-radius: 1rem;
+    border-radius: var(--radius);
     margin-bottom: 2rem;
-    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
   }
 
   .introduction p {
-    color: #64748b;
+    color: var(--graphite);
     line-height: 1.6;
   }
 </style>

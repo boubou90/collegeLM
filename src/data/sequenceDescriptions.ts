@@ -1,14 +1,16 @@
 export type SeqInfo = { emoji: string; title: string; desc: string };
 
 export const sequenceDescriptions: Record<string, SeqInfo[]> = {
+  // Chaque entrée correspond à la page /5eme/sequence-N/ (N = position + 1).
+  // Titres et descriptions repris du contenu réel des pages (h1, problématique). Vérifié LOT 3.
   '5eme': [
-    { emoji: '🌐', title: 'Le réseau informatique',      desc: 'Exploiter le réseau du collège pour travailler et communiquer efficacement.' },
+    { emoji: '🌐', title: 'Le réseau informatique',      desc: "Comment les ordinateurs d'un réseau local communiquent-ils entre eux pour partager des informations ?" },
     { emoji: '💻', title: 'Faire bon usage des outils numériques', desc: 'Organiser ses fichiers, choisir le bon format, agir face aux usages dangereux du numérique et protéger ses données personnelles.' },
     { emoji: '⚙️', title: 'Comprendre l’évolution des outils d’écriture', desc: 'Comprendre l’évolution des outils d’écriture en étudiant leurs fonctions, leurs principes techniques, leurs familles et leurs lignées.' },
-    { emoji: '🖱️', title: 'La souris',                  desc: "Analyser les interactions d'un objet technique avec son environnement." },
-    { emoji: '💡', title: 'Choisir un OST — Lampes',     desc: 'Comparer et choisir un objet technique selon des critères définis.' },
-    { emoji: '⚡', title: 'Défi énergétique',             desc: "Alimenter un habitat en énergie dans une zone isolée : un défi technique réel." },
-    { emoji: '🌡️', title: 'Station météo connectée',    desc: "Étudier le fonctionnement d'une station météo et ses capteurs connectés." },
+    { emoji: '🖱️', title: 'La souris informatique',     desc: "Comment l'environnement et l'utilisateur influencent-ils la conception d'une souris : interactions, contraintes et ergonomie." },
+    { emoji: '🌱', title: 'Choisir un objet technique durable', desc: "Choisir un objet technique performant et respectueux de l'environnement, à partir de l'étude de lampes de bureau." },
+    { emoji: '💡', title: 'Choisir un OST — Lampes',     desc: "Comparer des objets techniques selon des critères de performance et d'impact environnemental pour faire le meilleur choix." },
+    { emoji: '⚡', title: 'Énergie et habitat',           desc: "Identifier et analyser les conversions d'énergie dans une chaîne d'énergie pour alimenter un habitat en énergie." },
   ],
   '4eme': [
     { emoji: '🤖', title: "L'Intelligence Artificielle", desc: "Utiliser l'IA générative comme assistant personnel pour travailler plus efficacement." },
@@ -22,17 +24,17 @@ export const sequenceDescriptions: Record<string, SeqInfo[]> = {
     { emoji: '👾', title: 'Rétro gaming — Jeu vidéo',   desc: 'Explorer le rétro gaming en créant et programmant son propre jeu vidéo.' },
     { emoji: '🦾', title: 'Robot et missions',           desc: 'Modifier et programmer un robot pour lui faire réaliser des missions précises.' },
   ],
+  // Chaque entrée correspond à la page /3eme/sequence-N/ (N = position + 1). Vérifié LOT 3.
   '3eme': [
-    { emoji: '🧭', title: 'Le système de navigation',                                         desc: "Comprendre comment l'IA a transformé les objets de navigation et comment la société encadre leurs effets." },
-    { emoji: '📱', title: 'Le smartphone, entre innovation et responsabilité',             desc: "Comprendre comment les innovations du smartphone et de l'intelligence artificielle transforment les objets de communication et interrogent leur responsabilité dans la société." },
-    { emoji: '🧭', title: 'Le système de navigation',                                         desc: "Comprendre comment l'IA a transformé les objets de navigation et comment la société encadre leurs effets." },
-    { emoji: '🌐', title: "Comprendre l'impact du numérique sur la société et les métiers", desc: "Analyser comment le numérique transforme la société et les métiers d'aujourd'hui et de demain." },
-    { emoji: '💾', title: 'Datas : Le poids caché de nos vies numériques',                desc: 'Concevoir et modéliser des solutions techniques innovantes.' },
-    { emoji: '🍓', title: "L'OST idéal : L'ordinateur Raspberry Pi",                     desc: "Comprendre l'impact des innovations technologiques sur notre société." },
-    { emoji: '🛴', title: "L'OST idéal : Trottinette électrique et VAE",                 desc: 'Approfondir la programmation pour contrôler des systèmes automatisés.' },
-    { emoji: '🤖', title: 'Les secrets du mBot',                                          desc: 'Analyser les enjeux énergétiques et explorer les solutions durables.' },
-    { emoji: '📊', title: 'La vie du VAE en données',                                     desc: "Exploiter les données d'un VAE connecté : descripteurs, représentation binaire et ASCII, nettoyage, tri et calculs dans un tableur, avec une réflexion sur la qualité des données et la vie privée." },
-    { emoji: '🔗', title: 'Les chemins de l\'information',                                desc: 'Concevoir et programmer des systèmes robotisés et automatisés.' },
-    { emoji: '🪟', title: "Le volet à lames orientables à l'ère de l'IA",                desc: "Consolider toutes les notions pour réussir l'épreuve de technologie." },
+    { emoji: '🔗', title: "Chaînes d'énergie et d'information",                              desc: "Comment un système technique transforme-t-il l'énergie et l'information pour rendre service à l'utilisateur ?" },
+    { emoji: '📱', title: 'Le smartphone, entre innovation et responsabilité',             desc: "Comment les innovations technologiques transforment-elles les objets de communication et quelles conséquences ont-elles sur la société ?" },
+    { emoji: '🧭', title: 'Le système de navigation',                                         desc: "Comment un système de navigation utilise-t-il le numérique pour rendre service tout en respectant les règles de la société ?" },
+    { emoji: '🌐', title: "Comprendre l'impact du numérique sur la société et les métiers", desc: "Comment l'informatique et Internet ont-ils transformé le métier de chauffeur-livreur ?" },
+    { emoji: '💾', title: 'Datas : Le poids caché de nos vies numériques',                desc: 'Comment des fichiers qui ne pèsent (presque) rien dans nos téléphones peuvent-ils avoir un poids énorme pour la société ?' },
+    { emoji: '🍓', title: "L'OST idéal : L'ordinateur Raspberry Pi",                     desc: "Identifier les interacteurs d'un objet technique et choisir le modèle le mieux adapté à un besoin : le Raspberry Pi." },
+    { emoji: '🛴', title: "L'OST idéal : Trottinette électrique et VAE",                 desc: "Identifier les interacteurs d'une trottinette électrique et d'un VAE, puis choisir le modèle le mieux adapté à un besoin." },
+    { emoji: '🤖', title: 'Les secrets du mBot',                                          desc: "Comment fonctionne le robot mBot et comment limiter l'accumulation des déchets ?" },
+    { emoji: '📊', title: 'La vie du VAE racontée par ses données',                      desc: "Comment un VAE collecte-t-il, représente-t-il et traite-t-il ses données pour rendre compte de son fonctionnement ?" },
+    { emoji: '🎓', title: 'Révisions Brevet',                                             desc: "Consolider l'ensemble du programme de technologie pour réussir l'épreuve du Brevet des collèges." },
   ],
 };

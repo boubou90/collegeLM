@@ -346,31 +346,8 @@ export const quizData: Record<string, Record<number, SequenceQuiz>> = {
         { q: "Qu'est-ce qu'un câble RJ45 droit ?", a: ["Un câble pour relier deux ordinateurs directement", "Un câble standard pour connecter un ordinateur à un switch ou un routeur", "Un câble croisé pour deux PC", "Un câble téléphonique"], c: 1 },
       ],
     },
-    8: {
-      title: "L'IA générative et la sécurité des données",
-      questions: [
-        { q: "Qu'est-ce que la sécurité des données personnelles ?", a: ["L'esthétique des données", "L'ensemble des mesures pour protéger les données contre les accès non autorisés, la perte ou la modification", "La vitesse d'accès aux données", "La quantité de données stockées"], c: 1 },
-        { q: "Qu'est-ce que le chiffrement des données ?", a: ["La mise en couleur des données", "La transformation des données en un code illisible sans la clé de déchiffrement", "La compression des données", "La duplication des données"], c: 1 },
-        { q: "Qu'est-ce que l'authentification à deux facteurs (2FA) ?", a: ["Utiliser deux ordinateurs différents", "Vérifier l'identité avec deux éléments distincts (ex. : mot de passe + code SMS)", "Avoir deux mots de passe identiques", "Se connecter depuis deux endroits"], c: 1 },
-        { q: "Qu'est-ce qu'une donnée personnelle selon le RGPD ?", a: ["Toute information écrite", "Toute information permettant d'identifier directement ou indirectement une personne physique", "Uniquement les photos", "Uniquement les données bancaires"], c: 1 },
-        { q: "Quel est le risque principal de l'utilisation d'une IA générative sans précaution ?", a: ["L'ordinateur chauffe trop", "Partager des données personnelles ou confidentielles qui pourraient être utilisées pour entraîner le modèle", "Le logiciel est trop lent", "L'IA devient autonome"], c: 1 },
-        { q: "Qu'est-ce qu'une attaque par force brute ?", a: ["Une attaque physique sur un serveur", "Une méthode qui essaie toutes les combinaisons possibles de mots de passe jusqu'à trouver le bon", "Un virus qui détruit les données", "Un piratage de wifi"], c: 1 },
-        { q: "Qu'est-ce que le principe du moindre privilège en sécurité informatique ?", a: ["Donner tous les droits à tous les utilisateurs", "Accorder à chaque utilisateur uniquement les droits nécessaires à son activité", "Supprimer tous les mots de passe", "Partager les accès administrateur"], c: 1 },
-        { q: "Qu'est-ce qu'un VPN (Virtual Private Network) ?", a: ["Un réseau WiFi public", "Un tunnel chiffré qui sécurise la connexion internet et masque l'adresse IP", "Un type d'antivirus", "Un réseau local sans fil"], c: 1 },
-        { q: "Pourquoi ne faut-il pas entrer de données personnelles dans une IA publique ?", a: ["Par timidité", "Ces données peuvent être stockées et utilisées pour entraîner le modèle sans consentement explicite", "L'IA ne comprend pas les données personnelles", "Cela ralentit l'IA"], c: 1 },
-        { q: "Qu'est-ce qu'une faille de sécurité dans un logiciel ?", a: ["Une erreur d'orthographe", "Une vulnérabilité dans le code pouvant être exploitée par un attaquant pour accéder au système", "Un bug graphique", "Une erreur de couleur"], c: 1 },
-        { q: "Comment une IA peut-elle être utilisée pour améliorer la sécurité informatique ?", a: ["Elle ne peut pas améliorer la sécurité", "Pour détecter des anomalies, analyser des comportements suspects et identifier des menaces en temps réel", "En remplaçant les mots de passe", "En supprimant les données sensibles"], c: 1 },
-        { q: "Qu'est-ce qu'un mot de passe fort ?", a: ["Son prénom en majuscules", "Une combinaison d'au moins 12 caractères incluant majuscules, minuscules, chiffres et symboles", "Le mot « Azerty »", "Sa date de naissance"], c: 1 },
-        { q: "Qu'est-ce qu'un gestionnaire de mots de passe ?", a: ["Un carnet papier", "Un logiciel sécurisé qui stocke et génère des mots de passe complexes", "Un navigateur internet", "Un antivirus"], c: 1 },
-        { q: "Qu'est-ce que l'ingénierie sociale en cybersécurité ?", a: ["La construction de réseaux informatiques", "La manipulation psychologique des personnes pour obtenir des informations confidentielles", "La programmation d'algorithmes sociaux", "L'utilisation des réseaux sociaux légalement"], c: 1 },
-        { q: "Qu'est-ce qu'un certificat numérique (SSL/TLS) ?", a: ["Un diplôme informatique", "Un fichier cryptographique garantissant l'identité d'un site web et chiffrant les échanges", "Un type de cookie", "Une mise à jour de sécurité"], c: 1 },
-        { q: "Qu'est-ce que la pseudonymisation des données ?", a: ["Donner un faux nom à une entreprise", "Remplacer les données identifiantes par des pseudonymes pour réduire les risques en cas de fuite", "Chiffrer intégralement les données", "Supprimer les données personnelles"], c: 1 },
-        { q: "Quel organisme français est chargé de la protection des données personnelles ?", a: ["La police nationale", "La CNIL (Commission Nationale de l'Informatique et des Libertés)", "Le ministère de l'Éducation", "La CAF"], c: 1 },
-        { q: "Qu'est-ce qu'un audit de sécurité informatique ?", a: ["Un examen médical des informaticiens", "Une évaluation systématique des systèmes pour identifier les vulnérabilités et améliorer la sécurité", "Un test de performance matérielle", "Une mise à jour des logiciels"], c: 1 },
-        { q: "Pourquoi former les utilisateurs à la cybersécurité est-il important ?", a: ["Par obligation légale uniquement", "Car la plupart des incidents de sécurité impliquent une erreur humaine (phishing, mauvais mot de passe...)", "Pour décorer les formations", "Car les antivirus ne suffisent pas à la formation"], c: 1 },
-        { q: "Qu'est-ce que la sauvegarde chiffrée des données ?", a: ["Une sauvegarde en couleur", "Une copie des données transformée en code illisible pour la protéger en cas de vol ou de perte", "Une sauvegarde très rapide", "Une sauvegarde dans le cloud uniquement"], c: 1 },
-      ],
-    },
+    // Séquence 8 (Toy Rescue) : son ancien quiz « L'IA générative et la sécurité des données » est devenu
+    // le second quiz de la séquence 1 (extraQuizData, LOT 3 ter). Pas de quiz Toy Rescue pour l'instant.
     9: {
       title: 'Programmation et systèmes automatiques',
       questions: [
@@ -381,17 +358,9 @@ export const quizData: Record<string, Record<number, SequenceQuiz>> = {
         { q: "Qu'est-ce qu'une condition (if/else) en programmation ?", a: ["Une multiplication", "Une structure qui exécute des instructions différentes selon qu'une condition est vraie ou fausse", "Une boucle infinie", "Un commentaire dans le code"], c: 1 },
         { q: "Qu'est-ce qu'une fonction en programmation ?", a: ["Un opérateur mathématique", "Un bloc de code nommé et réutilisable qui effectue une tâche spécifique", "Un type de variable", "Un commentaire"], c: 1 },
         { q: "Quel langage de programmation est souvent utilisé en 4ème ?", a: ["C++", "JavaScript", "Python", "Java"], c: 2 },
-        { q: "Qu'est-ce qu'un système automatique ?", a: ["Un système qui fonctionne uniquement manuellement", "Un système qui réalise des actions sans intervention humaine directe, selon des règles préprogrammées", "Un système très rapide", "Un système très coloré"], c: 1 },
-        { q: "Qu'est-ce qu'un microcontrôleur (ex. : Arduino, Micro:bit) ?", a: ["Un très petit écran", "Un petit ordinateur programmable sur une puce, utilisé pour contrôler des systèmes électroniques", "Un capteur de température", "Un type de batterie"], c: 1 },
-        { q: "Qu'est-ce qu'un capteur numérique ?", a: ["Un capteur couleur uniquement", "Un capteur qui produit une valeur discrète (0 ou 1, vrai ou faux)", "Un capteur analogique très précis", "Un capteur WiFi"], c: 1 },
-        { q: "Qu'est-ce qu'un signal analogique ?", a: ["Un signal qui ne prend que deux valeurs (0 et 1)", "Un signal qui varie de façon continue sur une plage de valeurs", "Un signal numérique converti", "Un signal sans fil"], c: 1 },
-        { q: "Qu'est-ce qu'un convertisseur analogique-numérique (CAN/ADC) ?", a: ["Un câble de conversion", "Un composant qui convertit un signal analogique en données numériques exploitables par un microcontrôleur", "Un type de batterie", "Un amplificateur de signal"], c: 1 },
         { q: "Qu'est-ce que Scratch en programmation ?", a: ["Un jeu vidéo pour ados", "Un environnement de programmation visuel par blocs, souvent utilisé pour apprendre la logique de programmation", "Un langage texte professionnel", "Un antivirus"], c: 1 },
         { q: "Qu'est-ce qu'un débogage (debugging) ?", a: ["L'installation d'un logiciel", "La recherche et la correction des erreurs dans un programme", "La mise à jour d'un programme", "L'écriture de commentaires"], c: 1 },
-        { q: "Qu'est-ce qu'une entrée/sortie (I/O) sur un microcontrôleur ?", a: ["Des boutons physiques uniquement", "Les broches permettant d'interfacer le microcontrôleur avec des capteurs (entrées) et actionneurs (sorties)", "Le câble d'alimentation", "L'écran du microcontrôleur"], c: 1 },
         { q: "Qu'est-ce que la logique booléenne ?", a: ["Un type de calcul financier", "Une logique à deux valeurs (vrai/faux, 0/1) utilisée en informatique et électronique", "Un langage de programmation", "Un type de circuit électrique"], c: 1 },
-        { q: "Qu'est-ce qu'un servo-moteur ?", a: ["Un moteur très puissant", "Un moteur à position contrôlable précisément, utilisé pour orienter des mécanismes à un angle donné", "Un générateur électrique", "Un moteur sans fil"], c: 1 },
-        { q: "Qu'est-ce que la PWM (modulation de largeur d'impulsion) ?", a: ["Un protocole WiFi", "Une technique pour contrôler la puissance fournie à un composant (LED, moteur) en variant le rapport cyclique", "Un type de batterie", "Un capteur de lumière"], c: 1 },
         { q: "Qu'est-ce qu'un commentaire dans un programme ?", a: ["Une erreur à corriger", "Une ligne de texte explicative ignorée par le compilateur, destinée aux développeurs", "Une variable spéciale", "Un opérateur mathématique"], c: 1 },
         { q: "Pourquoi décomposer un problème avant de programmer ?", a: ["Pour perdre du temps", "Pour identifier les étapes logiques à programmer et structurer le code de façon claire et efficace", "Pour décorer le code", "Pour respecter une obligation scolaire"], c: 1 },
       ],
@@ -449,7 +418,7 @@ export const quizData: Record<string, Record<number, SequenceQuiz>> = {
       ],
     },
     2: {
-      title: "Objets connectés et domotique",
+      title: "Révisions générales de technologie de 3ème",
       questions: [
         { q: "Qu'est-ce qu'une chaîne d'énergie ?", a: ["Un câble électrique seul", "La suite des éléments permettant à l'énergie de circuler de la source jusqu'à l'effet utile", "Un générateur seul", "Un fusible seul"], c: 1 },
         { q: "Quelles sont les quatre fonctions de la chaîne d'énergie ?", a: ["Peindre, colorier, décorer, finir", "Alimenter, distribuer, convertir, transmettre", "Capter, traiter, communiquer, agir", "Calculer, stocker, afficher, effacer"], c: 1 },
@@ -474,7 +443,7 @@ export const quizData: Record<string, Record<number, SequenceQuiz>> = {
       ],
     },
     3: {
-      title: "Programmation et algorithmique",
+      title: "Révisions générales de technologie de 3ème",
       questions: [
         { q: "Qu'est-ce qu'une chaîne d'énergie ?", a: ["Un câble électrique seul", "La suite des éléments permettant à l'énergie de circuler de la source jusqu'à l'effet utile", "Un générateur seul", "Un fusible seul"], c: 1 },
         { q: "Quelles sont les quatre fonctions de la chaîne d'énergie ?", a: ["Peindre, colorier, décorer, finir", "Alimenter, distribuer, convertir, transmettre", "Capter, traiter, communiquer, agir", "Calculer, stocker, afficher, effacer"], c: 1 },
@@ -499,7 +468,7 @@ export const quizData: Record<string, Record<number, SequenceQuiz>> = {
       ],
     },
     4: {
-      title: "Projet technique – conception",
+      title: "Révisions générales de technologie de 3ème",
       questions: [
         { q: "Qu'est-ce qu'une chaîne d'énergie ?", a: ["Un câble électrique seul", "La suite des éléments permettant à l'énergie de circuler de la source jusqu'à l'effet utile", "Un générateur seul", "Un fusible seul"], c: 1 },
         { q: "Quelles sont les quatre fonctions de la chaîne d'énergie ?", a: ["Peindre, colorier, décorer, finir", "Alimenter, distribuer, convertir, transmettre", "Capter, traiter, communiquer, agir", "Calculer, stocker, afficher, effacer"], c: 1 },
@@ -524,7 +493,7 @@ export const quizData: Record<string, Record<number, SequenceQuiz>> = {
       ],
     },
     5: {
-      title: "Robotique et systèmes automatisés",
+      title: "Révisions générales de technologie de 3ème",
       questions: [
         { q: "Qu'est-ce qu'une chaîne d'énergie ?", a: ["Un câble électrique seul", "La suite des éléments permettant à l'énergie de circuler de la source jusqu'à l'effet utile", "Un générateur seul", "Un fusible seul"], c: 1 },
         { q: "Quelles sont les quatre fonctions de la chaîne d'énergie ?", a: ["Peindre, colorier, décorer, finir", "Alimenter, distribuer, convertir, transmettre", "Capter, traiter, communiquer, agir", "Calculer, stocker, afficher, effacer"], c: 1 },
@@ -549,7 +518,7 @@ export const quizData: Record<string, Record<number, SequenceQuiz>> = {
       ],
     },
     6: {
-      title: "Développement durable et éco-conception",
+      title: "Révisions générales de technologie de 3ème",
       questions: [
         { q: "Qu'est-ce qu'une chaîne d'énergie ?", a: ["Un câble électrique seul", "La suite des éléments permettant à l'énergie de circuler de la source jusqu'à l'effet utile", "Un générateur seul", "Un fusible seul"], c: 1 },
         { q: "Quelles sont les quatre fonctions de la chaîne d'énergie ?", a: ["Peindre, colorier, décorer, finir", "Alimenter, distribuer, convertir, transmettre", "Capter, traiter, communiquer, agir", "Calculer, stocker, afficher, effacer"], c: 1 },
@@ -574,7 +543,7 @@ export const quizData: Record<string, Record<number, SequenceQuiz>> = {
       ],
     },
     7: {
-      title: "Innovation et évolution des objets",
+      title: "Révisions générales de technologie de 3ème",
       questions: [
         { q: "Qu'est-ce qu'une chaîne d'énergie ?", a: ["Un câble électrique seul", "La suite des éléments permettant à l'énergie de circuler de la source jusqu'à l'effet utile", "Un générateur seul", "Un fusible seul"], c: 1 },
         { q: "Quelles sont les quatre fonctions de la chaîne d'énergie ?", a: ["Peindre, colorier, décorer, finir", "Alimenter, distribuer, convertir, transmettre", "Capter, traiter, communiquer, agir", "Calculer, stocker, afficher, effacer"], c: 1 },
@@ -599,7 +568,7 @@ export const quizData: Record<string, Record<number, SequenceQuiz>> = {
       ],
     },
     8: {
-      title: "Réseaux et communication numérique",
+      title: "Révisions générales de technologie de 3ème",
       questions: [
         { q: "Qu'est-ce qu'une chaîne d'énergie ?", a: ["Un câble électrique seul", "La suite des éléments permettant à l'énergie de circuler de la source jusqu'à l'effet utile", "Un générateur seul", "Un fusible seul"], c: 1 },
         { q: "Quelles sont les quatre fonctions de la chaîne d'énergie ?", a: ["Peindre, colorier, décorer, finir", "Alimenter, distribuer, convertir, transmettre", "Capter, traiter, communiquer, agir", "Calculer, stocker, afficher, effacer"], c: 1 },
@@ -624,7 +593,7 @@ export const quizData: Record<string, Record<number, SequenceQuiz>> = {
       ],
     },
     9: {
-      title: "Prototypage et fabrication",
+      title: "Révisions générales de technologie de 3ème",
       questions: [
         { q: "Qu'est-ce qu'une chaîne d'énergie ?", a: ["Un câble électrique seul", "La suite des éléments permettant à l'énergie de circuler de la source jusqu'à l'effet utile", "Un générateur seul", "Un fusible seul"], c: 1 },
         { q: "Quelles sont les quatre fonctions de la chaîne d'énergie ?", a: ["Peindre, colorier, décorer, finir", "Alimenter, distribuer, convertir, transmettre", "Capter, traiter, communiquer, agir", "Calculer, stocker, afficher, effacer"], c: 1 },
@@ -649,7 +618,7 @@ export const quizData: Record<string, Record<number, SequenceQuiz>> = {
       ],
     },
     10: {
-      title: "Révisions et préparation au Brevet",
+      title: "Révisions générales pour le Brevet",
       questions: [
         { q: "Qu'est-ce qu'une chaîne d'énergie ?", a: ["Un câble électrique seul", "La suite des éléments permettant à l'énergie de circuler de la source jusqu'à l'effet utile", "Un générateur seul", "Un fusible seul"], c: 1 },
         { q: "Quelles sont les quatre fonctions de la chaîne d'énergie ?", a: ["Peindre, colorier, décorer, finir", "Alimenter, distribuer, convertir, transmettre", "Capter, traiter, communiquer, agir", "Calculer, stocker, afficher, effacer"], c: 1 },
@@ -671,6 +640,55 @@ export const quizData: Record<string, Record<number, SequenceQuiz>> = {
         { q: "Qu'est-ce que l'innovation technologique ?", a: ["Copier un objet existant", "Améliorer ou créer un produit répondant mieux aux besoins", "Détruire un ancien produit", "Vendre un produit à l'étranger"], c: 1 },
         { q: "Qu'est-ce qu'un système automatique ?", a: ["Un système très rapide", "Un système qui réalise des actions sans intervention humaine directe", "Un système très coloré", "Un système manuel amélioré"], c: 1 },
         { q: "Qu'est-ce que l'adressage IP ?", a: ["Le nom d'un ordinateur", "L'attribution d'une adresse numérique unique à chaque équipement d'un réseau", "La vitesse de connexion", "La marque d'un routeur"], c: 1 },
+      ],
+    },
+  },
+};
+
+/**
+ * Seconds quiz de séquence, servis sur /<niveau>/sequence-N/quiz-2/ (LOT 3 ter).
+ * Questions DÉPLACÉES depuis d'autres quiz (non dupliquées, énoncés et réponses inchangés) :
+ * - 4ème S1 : les 20 questions de l'ancien quiz de 4ème S8 ;
+ * - 4ème S10 : les questions 8, 9, 10, 11, 12, 15, 17 et 18 de l'ancien quiz de 4ème S9.
+ */
+export const extraQuizData: Record<string, Record<number, SequenceQuiz>> = {
+  '4eme': {
+    1: {
+      title: 'Usages numériques et intelligence artificielle',
+      questions: [
+        { q: "Qu'est-ce que la sécurité des données personnelles ?", a: ["L'esthétique des données", "L'ensemble des mesures pour protéger les données contre les accès non autorisés, la perte ou la modification", "La vitesse d'accès aux données", "La quantité de données stockées"], c: 1 },
+        { q: "Qu'est-ce que le chiffrement des données ?", a: ["La mise en couleur des données", "La transformation des données en un code illisible sans la clé de déchiffrement", "La compression des données", "La duplication des données"], c: 1 },
+        { q: "Qu'est-ce que l'authentification à deux facteurs (2FA) ?", a: ["Utiliser deux ordinateurs différents", "Vérifier l'identité avec deux éléments distincts (ex. : mot de passe + code SMS)", "Avoir deux mots de passe identiques", "Se connecter depuis deux endroits"], c: 1 },
+        { q: "Qu'est-ce qu'une donnée personnelle selon le RGPD ?", a: ["Toute information écrite", "Toute information permettant d'identifier directement ou indirectement une personne physique", "Uniquement les photos", "Uniquement les données bancaires"], c: 1 },
+        { q: "Quel est le risque principal de l'utilisation d'une IA générative sans précaution ?", a: ["L'ordinateur chauffe trop", "Partager des données personnelles ou confidentielles qui pourraient être utilisées pour entraîner le modèle", "Le logiciel est trop lent", "L'IA devient autonome"], c: 1 },
+        { q: "Qu'est-ce qu'une attaque par force brute ?", a: ["Une attaque physique sur un serveur", "Une méthode qui essaie toutes les combinaisons possibles de mots de passe jusqu'à trouver le bon", "Un virus qui détruit les données", "Un piratage de wifi"], c: 1 },
+        { q: "Qu'est-ce que le principe du moindre privilège en sécurité informatique ?", a: ["Donner tous les droits à tous les utilisateurs", "Accorder à chaque utilisateur uniquement les droits nécessaires à son activité", "Supprimer tous les mots de passe", "Partager les accès administrateur"], c: 1 },
+        { q: "Qu'est-ce qu'un VPN (Virtual Private Network) ?", a: ["Un réseau WiFi public", "Un tunnel chiffré qui sécurise la connexion internet et masque l'adresse IP", "Un type d'antivirus", "Un réseau local sans fil"], c: 1 },
+        { q: "Pourquoi ne faut-il pas entrer de données personnelles dans une IA publique ?", a: ["Par timidité", "Ces données peuvent être stockées et utilisées pour entraîner le modèle sans consentement explicite", "L'IA ne comprend pas les données personnelles", "Cela ralentit l'IA"], c: 1 },
+        { q: "Qu'est-ce qu'une faille de sécurité dans un logiciel ?", a: ["Une erreur d'orthographe", "Une vulnérabilité dans le code pouvant être exploitée par un attaquant pour accéder au système", "Un bug graphique", "Une erreur de couleur"], c: 1 },
+        { q: "Comment une IA peut-elle être utilisée pour améliorer la sécurité informatique ?", a: ["Elle ne peut pas améliorer la sécurité", "Pour détecter des anomalies, analyser des comportements suspects et identifier des menaces en temps réel", "En remplaçant les mots de passe", "En supprimant les données sensibles"], c: 1 },
+        { q: "Qu'est-ce qu'un mot de passe fort ?", a: ["Son prénom en majuscules", "Une combinaison d'au moins 12 caractères incluant majuscules, minuscules, chiffres et symboles", "Le mot « Azerty »", "Sa date de naissance"], c: 1 },
+        { q: "Qu'est-ce qu'un gestionnaire de mots de passe ?", a: ["Un carnet papier", "Un logiciel sécurisé qui stocke et génère des mots de passe complexes", "Un navigateur internet", "Un antivirus"], c: 1 },
+        { q: "Qu'est-ce que l'ingénierie sociale en cybersécurité ?", a: ["La construction de réseaux informatiques", "La manipulation psychologique des personnes pour obtenir des informations confidentielles", "La programmation d'algorithmes sociaux", "L'utilisation des réseaux sociaux légalement"], c: 1 },
+        { q: "Qu'est-ce qu'un certificat numérique (SSL/TLS) ?", a: ["Un diplôme informatique", "Un fichier cryptographique garantissant l'identité d'un site web et chiffrant les échanges", "Un type de cookie", "Une mise à jour de sécurité"], c: 1 },
+        { q: "Qu'est-ce que la pseudonymisation des données ?", a: ["Donner un faux nom à une entreprise", "Remplacer les données identifiantes par des pseudonymes pour réduire les risques en cas de fuite", "Chiffrer intégralement les données", "Supprimer les données personnelles"], c: 1 },
+        { q: "Quel organisme français est chargé de la protection des données personnelles ?", a: ["La police nationale", "La CNIL (Commission Nationale de l'Informatique et des Libertés)", "Le ministère de l'Éducation", "La CAF"], c: 1 },
+        { q: "Qu'est-ce qu'un audit de sécurité informatique ?", a: ["Un examen médical des informaticiens", "Une évaluation systématique des systèmes pour identifier les vulnérabilités et améliorer la sécurité", "Un test de performance matérielle", "Une mise à jour des logiciels"], c: 1 },
+        { q: "Pourquoi former les utilisateurs à la cybersécurité est-il important ?", a: ["Par obligation légale uniquement", "Car la plupart des incidents de sécurité impliquent une erreur humaine (phishing, mauvais mot de passe...)", "Pour décorer les formations", "Car les antivirus ne suffisent pas à la formation"], c: 1 },
+        { q: "Qu'est-ce que la sauvegarde chiffrée des données ?", a: ["Une sauvegarde en couleur", "Une copie des données transformée en code illisible pour la protéger en cas de vol ou de perte", "Une sauvegarde très rapide", "Une sauvegarde dans le cloud uniquement"], c: 1 },
+      ],
+    },
+    10: {
+      title: 'Électronique et microcontrôleurs du robot',
+      questions: [
+        { q: "Qu'est-ce qu'un système automatique ?", a: ["Un système qui fonctionne uniquement manuellement", "Un système qui réalise des actions sans intervention humaine directe, selon des règles préprogrammées", "Un système très rapide", "Un système très coloré"], c: 1 },
+        { q: "Qu'est-ce qu'un microcontrôleur (ex. : Arduino, Micro:bit) ?", a: ["Un très petit écran", "Un petit ordinateur programmable sur une puce, utilisé pour contrôler des systèmes électroniques", "Un capteur de température", "Un type de batterie"], c: 1 },
+        { q: "Qu'est-ce qu'un capteur numérique ?", a: ["Un capteur couleur uniquement", "Un capteur qui produit une valeur discrète (0 ou 1, vrai ou faux)", "Un capteur analogique très précis", "Un capteur WiFi"], c: 1 },
+        { q: "Qu'est-ce qu'un signal analogique ?", a: ["Un signal qui ne prend que deux valeurs (0 et 1)", "Un signal qui varie de façon continue sur une plage de valeurs", "Un signal numérique converti", "Un signal sans fil"], c: 1 },
+        { q: "Qu'est-ce qu'un convertisseur analogique-numérique (CAN/ADC) ?", a: ["Un câble de conversion", "Un composant qui convertit un signal analogique en données numériques exploitables par un microcontrôleur", "Un type de batterie", "Un amplificateur de signal"], c: 1 },
+        { q: "Qu'est-ce qu'une entrée/sortie (I/O) sur un microcontrôleur ?", a: ["Des boutons physiques uniquement", "Les broches permettant d'interfacer le microcontrôleur avec des capteurs (entrées) et actionneurs (sorties)", "Le câble d'alimentation", "L'écran du microcontrôleur"], c: 1 },
+        { q: "Qu'est-ce qu'un servo-moteur ?", a: ["Un moteur très puissant", "Un moteur à position contrôlable précisément, utilisé pour orienter des mécanismes à un angle donné", "Un générateur électrique", "Un moteur sans fil"], c: 1 },
+        { q: "Qu'est-ce que la PWM (modulation de largeur d'impulsion) ?", a: ["Un protocole WiFi", "Une technique pour contrôler la puissance fournie à un composant (LED, moteur) en variant le rapport cyclique", "Un type de batterie", "Un capteur de lumière"], c: 1 },
       ],
     },
   },

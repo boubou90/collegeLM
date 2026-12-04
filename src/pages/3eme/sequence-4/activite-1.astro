@@ -17,7 +17,7 @@ const documents = [
 ---
 
 <ClassLayout title="Activité 1 - Séquence 4 - 3ème" level={level}>
-  <BackButton href={`/${level}/sequence-4`} />
+  <BackButton href={`/${level}/sequence-4/`} />
   <h1>Séquence 4 – Comprendre l'impact du numérique sur la société et les métiers · Activité 1</h1>
 
   <ActivitySection
@@ -26,7 +26,7 @@ const documents = [
     documents={documents}
     activityNumber={1}
     totalActivities={1}
-    sequenceHref="/3eme/sequence-4"
+    sequenceHref="/3eme/sequence-4/"
     sequenceLabel="Séquence 4 – Comprendre l'impact du numérique sur la société et les métiers"
     retenir={{
       definitions: [
@@ -241,9 +241,11 @@ const documents = [
 </ClassLayout>
 
 <style>
+  /* LOT C : « Bureau d'études » — arrondis de 2 px, sans ombre ni dégradé ; panneaux lisibles en mode sombre.
+     Contenus, couleurs pédagogiques des cartes et liens inchangés. */
   h1 {
     text-align: center;
-    color: #1e3a8a;
+    color: var(--heading);
     margin-bottom: 2rem;
   }
 
@@ -256,7 +258,7 @@ const documents = [
     margin-bottom: 1.75rem;
     padding: 0.75rem 1rem;
     background: #f0f4ff;
-    border-radius: 0.5rem;
+    border-radius: var(--radius);
     border: 1px solid #c7d7f9;
   }
 
@@ -269,7 +271,7 @@ const documents = [
   .competences-titre {
     font-size: 0.75rem;
     font-weight: 700;
-    color: #64748b;
+    color: var(--graphite); /* LOT 5 : #64748b = 4,4:1 sur #f0f4ff */
     text-transform: uppercase;
     letter-spacing: 0.05em;
     width: 100%;
@@ -282,7 +284,7 @@ const documents = [
   .competence-tag {
     font-size: 0.78rem;
     font-weight: 600;
-    color: #1e3a8a;
+    color: var(--heading);
     background: #dbeafe;
     border-radius: 999px;
     padding: 0.2rem 0.65rem;
@@ -311,7 +313,7 @@ const documents = [
   .section-bloc h3 {
     font-size: 1.05rem;
     font-weight: 800;
-    color: #1e3a8a;
+    color: var(--heading);
     margin-bottom: 0.75rem;
     padding-bottom: 0.35rem;
     border-bottom: 2px solid #dbeafe;
@@ -333,10 +335,10 @@ const documents = [
     margin-top: 0.75rem;
     padding: 0.6rem 0.9rem;
     background: #f1f5fb;
-    border-left: 3px solid #1e3a8a;
-    border-radius: 0 0.4rem 0.4rem 0;
+    border-left: 3px solid var(--heading);
+    border-radius: 0 var(--radius) var(--radius) 0;
     font-size: 0.88rem;
-    color: #1e3a8a;
+    color: var(--heading);
     line-height: 1.6;
   }
 
@@ -350,7 +352,7 @@ const documents = [
   .objectif {
     background: #f8faff;
     border: 1px solid #dbeafe;
-    border-radius: 0.6rem;
+    border-radius: var(--radius);
     padding: 1rem 1.25rem;
   }
 
@@ -363,9 +365,9 @@ const documents = [
   .problematique-box {
     margin-top: 0.75rem;
     padding: 0.75rem 1rem;
-    background: #1e3a8a;
+    background: var(--surface-strong);
     color: #fff;
-    border-radius: 0.5rem;
+    border-radius: var(--radius);
     font-size: 0.9rem;
     line-height: 1.6;
   }
@@ -383,7 +385,7 @@ const documents = [
   }
 
   .comparaison-colonne {
-    border-radius: 0.5rem;
+    border-radius: var(--radius);
     padding: 1rem;
   }
 
@@ -429,7 +431,7 @@ const documents = [
   .outil-carte {
     background: #f8fafc;
     border: 1px solid #e2e8f0;
-    border-radius: 0.5rem;
+    border-radius: var(--radius);
     padding: 0.9rem;
     text-align: center;
   }
@@ -439,7 +441,7 @@ const documents = [
   .outil-nom {
     font-weight: 800;
     font-size: 0.88rem;
-    color: #1e3a8a;
+    color: var(--heading);
     margin-bottom: 0.4rem;
   }
 
@@ -460,7 +462,7 @@ const documents = [
     margin: 1rem 0;
     padding: 1rem;
     background: #f8fafc;
-    border-radius: 0.5rem;
+    border-radius: var(--radius);
     border: 1px solid #e2e8f0;
   }
 
@@ -476,7 +478,7 @@ const documents = [
 
   .chaine-fleche {
     font-size: 1.2rem;
-    color: #1e3a8a;
+    color: var(--heading);
     font-weight: 700;
   }
 
@@ -493,9 +495,9 @@ const documents = [
     gap: 0.75rem;
     align-items: flex-start;
     background: #f8fafc;
-    border-radius: 0.4rem;
+    border-radius: var(--radius);
     padding: 0.65rem 0.9rem;
-    border-left: 3px solid #1e3a8a;
+    border-left: 3px solid var(--heading);
     font-size: 0.875rem;
     line-height: 1.55;
   }
@@ -517,16 +519,16 @@ const documents = [
     align-items: flex-start;
     gap: 0.5rem;
     background: #eff6ff;
-    border-radius: 0.4rem;
+    border-radius: var(--radius);
     padding: 0.6rem 0.8rem;
     font-size: 0.82rem;
     line-height: 1.4;
     max-width: 160px;
-    color: #1e3a8a;
+    color: var(--ink-on-light);
   }
 
   .robot-num {
-    background: #1e3a8a;
+    background: var(--surface-strong);
     color: #fff;
     font-weight: 800;
     font-size: 0.75rem;
@@ -541,7 +543,7 @@ const documents = [
 
   .robot-fleche {
     font-size: 1.2rem;
-    color: #1e3a8a;
+    color: var(--heading);
     font-weight: 700;
     padding-top: 0.5rem;
   }
@@ -551,7 +553,7 @@ const documents = [
     padding: 0.7rem 1rem;
     background: #f0fdf4;
     border-left: 3px solid #16a34a;
-    border-radius: 0 0.4rem 0.4rem 0;
+    border-radius: 0 var(--radius) var(--radius) 0;
     font-size: 0.875rem;
     color: #14532d;
     line-height: 1.6;
@@ -569,7 +571,7 @@ const documents = [
     padding: 0.55rem 0.9rem;
     background: #f0fdf4;
     border-left: 3px solid #16a34a;
-    border-radius: 0 0.4rem 0.4rem 0;
+    border-radius: 0 var(--radius) var(--radius) 0;
     font-size: 0.875rem;
     color: #14532d;
     line-height: 1.5;
@@ -582,4 +584,29 @@ const documents = [
     padding-left: 1.25rem;
     color: #334155;
   }
+
+  /* LOT 5, phase 3 : équivalents sombres des fonds clairs et textes foncés figés de cette page
+     (le fond restait clair en mode sombre alors que le texte devenait clair). Couleurs claires inchangées. */
+  :global([data-theme="dark"]) /* ── Compétences ── */
+  .competences-box { background: var(--surface); }
+  :global([data-theme="dark"]) .section-bloc h4 { color: var(--ink); }
+  :global([data-theme="dark"]) /* ── Objectif ── */
+  .objectif { background: var(--surface); }
+  :global([data-theme="dark"]) .comparaison-colonne.hier { background: var(--surface); }
+  :global([data-theme="dark"]) .comparaison-colonne.maintenant { background: var(--surface); }
+  :global([data-theme="dark"]) .comparaison-titre { color: var(--ink); }
+  :global([data-theme="dark"]) .comparaison-note { color: var(--ink); }
+  :global([data-theme="dark"]) .outil-carte { background: var(--surface); }
+  :global([data-theme="dark"]) .outil-def { color: var(--ink); }
+  :global([data-theme="dark"]) /* ── Chaîne données ── */
+  .donnees-chaine { background: var(--surface); }
+  :global([data-theme="dark"]) .chaine-etape { color: var(--ink); }
+  :global([data-theme="dark"]) .chaine-etape span { color: var(--ink); }
+  :global([data-theme="dark"]) .capteur-item { background: var(--surface); }
+  :global([data-theme="dark"]) .robot-etape { background: var(--surface); color: var(--ink); }
+  :global([data-theme="dark"]) .exemple-box { background: var(--surface); color: var(--ink); }
+  :global([data-theme="dark"]) .avantage-item { background: var(--surface); color: var(--ink); }
+  :global([data-theme="dark"]) /* ── Impacts métiers ── */
+  .impacts-liste { color: var(--ink); }
+
 </style>

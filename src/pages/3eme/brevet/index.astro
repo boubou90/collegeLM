@@ -1,7 +1,7 @@
 ---
+import Icon from '../../../components/Icon.astro'; // LOT F, phase 4 : icônes SVG de l'interface
 import ClassLayout from '../../../layouts/ClassLayout.astro';
 import BrevetSection from '../../../components/Brevet/BrevetSection.astro';
-import EpreuveCard from '../../../components/Brevet/EpreuveCard.astro';
 import BrevetQuiz from '../../../components/BrevetQuiz';
 
 const epreuves = [
@@ -60,15 +60,15 @@ const brevetSubjects: Subject[] = [
     </header>
 
     <!-- ── Intro SEO ── -->
-    <section class="brevet-intro" data-aos="fade-up">
+    <section class="brevet-intro">
       <h2>L'épreuve de technologie au Brevet</h2>
       <div class="intro-grid">
         <div class="intro-block">
-          <h3>📋 Structure de l'épreuve</h3>
+          <h3><Icon name="clipboard" /> Structure de l'épreuve</h3>
           <p>L'épreuve écrite de technologie dure <strong>1h30</strong> et est notée sur <strong>50 points</strong> (coefficient 1). Elle comporte deux à trois dossiers portant chacun sur un objet ou système technique. Chaque dossier mêle analyse fonctionnelle, chaînes d'énergie et/ou programmation.</p>
         </div>
         <div class="intro-block">
-          <h3>🎯 Thèmes les plus fréquents</h3>
+          <h3><Icon name="target" /> Thèmes les plus fréquents</h3>
           <ul>
             <li><strong>Programmation</strong> — présente dans 76&nbsp;% des sujets</li>
             <li><strong>Analyse fonctionnelle</strong> — présente dans 71&nbsp;% des sujets</li>
@@ -77,7 +77,7 @@ const brevetSubjects: Subject[] = [
           </ul>
         </div>
         <div class="intro-block">
-          <h3>✅ Méthode en 4 étapes</h3>
+          <h3><Icon name="check-circle" /> Méthode en 4 étapes</h3>
           <ol>
             <li>Lire le <strong>dossier technique</strong> en entier avant de répondre</li>
             <li>Identifier le <strong>thème principal</strong> (énergie, programmation…)</li>
@@ -86,7 +86,7 @@ const brevetSubjects: Subject[] = [
           </ol>
         </div>
         <div class="intro-block">
-          <h3>❓ FAQ</h3>
+          <h3><Icon name="help" /> FAQ</h3>
           <ul>
             <li><strong>Calculatrice autorisée ?</strong> Non, sauf indication contraire.</li>
             <li><strong>Faut-il connaître tous les thèmes ?</strong> Oui — un sujet peut mêler 2 ou 3 domaines.</li>
@@ -101,16 +101,34 @@ const brevetSubjects: Subject[] = [
       title="Épreuves du DNB"
       description="Le Diplôme National du Brevet (DNB) évalue les connaissances et compétences acquises à la fin du collège. Il combine contrôle continu et épreuves écrites finales."
     >
-      <div class="epreuves-grid">
-        {epreuves.map(e => (
-          <EpreuveCard {...e} />
-        ))}
+      <!-- R2 : tableau (5 épreuves × 3 valeurs) au lieu de 5 cartes, dont une orpheline ; données inchangées -->
+      <div class="epreuves-table-wrap" tabindex="0" role="region" aria-label="Épreuves du DNB (défilement horizontal possible)">
+        <table class="epreuves-table">
+          <thead>
+            <tr>
+              <td></td>
+              <th scope="col">Coefficient</th>
+              <th scope="col">Durée</th>
+              <th scope="col">Points</th>
+            </tr>
+          </thead>
+          <tbody>
+            {epreuves.map(e => (
+              <tr class={e.title.startsWith('Technologie') ? 'is-techno' : undefined}>
+                <th scope="row">{e.title}</th>
+                <td>{e.coefficient}</td>
+                <td>{e.duration}</td>
+                <td>{e.points}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
       <p class="techno-note">★ La technologie fait partie des épreuves écrites de spécialité — c'est la matière centrale de ce site !</p>
     </BrevetSection>
 
     <!-- ── 21 sujets en grille ── -->
-    <section class="sujets-section" data-aos="fade-up">
+    <section class="sujets-section">
       <h2>21 Sujets Corrigés — Technologie</h2>
       <p class="sujets-intro">Tous les sujets sont disponibles en lecture directe et en téléchargement. Filtre par thème grâce aux étiquettes colorées.</p>
 
@@ -142,6 +160,17 @@ const brevetSubjects: Subject[] = [
       </div>
     </section>
 
+    <!-- ── Analyses détaillées par session ── -->
+    <section class="sessions-section" aria-labelledby="sessions-title">
+      <h2 id="sessions-title">Analyses détaillées par session</h2>
+      <p class="sessions-intro">Pour trois sessions du Brevet, une page présente le sujet, les thèmes abordés, les points de cours à revoir et une méthode pour l'aborder.</p>
+      <ul class="sessions-list" role="list">
+        <li><a href="/3eme/brevet/sujet-2019/"><strong>Session 2019</strong><span>Maison connectée, domotique, chaîne d'énergie et programmation</span></a></li>
+        <li><a href="/3eme/brevet/sujet-2022/"><strong>Session 2022</strong><span>Robotique, capteurs, chaîne d'information et programmation Python</span></a></li>
+        <li><a href="/3eme/brevet/sujet-2023/"><strong>Session 2023</strong><span>Chaîne d'énergie, programmation et développement durable</span></a></li>
+      </ul>
+    </section>
+
     <!-- ── Quiz ── -->
     <BrevetSection
       title="🎯 Quiz type Brevet — Technologie"
@@ -154,158 +183,253 @@ const brevetSubjects: Subject[] = [
 </ClassLayout>
 
 <style>
+  /* R2 (Brevet) : direction R1.1 — bandeau de la 3ème (mêmes mesures que le bandeau des pages de
+     niveau), contenu aligné sur le fil d'Ariane, plus de carte englobante, cartes et boutons R1.1.
+     Textes, liens, données et emplacements publicitaires inchangés. */
   .brevet-container {
-    max-width: 1100px;
-    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-7);
   }
 
-  /* ── Hero ── */
+  /* ── Bandeau (mêmes valeurs que le h1 en bandeau de ClassLayout) ── */
   .brevet-hero {
-    text-align: center;
-    margin-bottom: 2rem;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: clamp(24px, 3.5vw, 44px) clamp(20px, 4vw, 48px);
+    border-radius: var(--radius-xl);
+    background:
+      radial-gradient(circle at 92% 12%, rgba(255, 255, 255, 0.08) 0%, transparent 38%),
+      var(--level-grad);
+    color: #ffffff;
+    box-shadow: 0 22px 44px -22px color-mix(in srgb, var(--level) 80%, transparent);
+  }
+  .brevet-hero::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    right: -70px;
+    bottom: -110px;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    border: 30px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 0 0 30px rgba(255, 255, 255, 0.04);
+    pointer-events: none;
   }
 
   h1 {
-    color: var(--primary-dark);
-    font-size: 2.2rem;
-    margin-bottom: 0.5rem;
+    color: #ffffff;
+    font-size: clamp(1.625rem, 1.1rem + 2vw, 2.5rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    margin-bottom: var(--sp-3);
   }
 
   .brevet-subtitle {
-    color: #f97316;
+    color: #ffffff;
+    font-size: var(--fs-small);
     font-weight: 700;
-    font-size: 1rem;
+    letter-spacing: 0.01em;
+    opacity: 0.95;
   }
 
-  /* ── Intro SEO ── */
-  .brevet-intro {
-    background: #fff7ed;
-    border-left: 4px solid #f97316;
-    border-radius: 0.75rem;
-    padding: 1.5rem 1.75rem;
-    margin-bottom: 2rem;
+  /* ── Titres de section : même style que les pages de niveau (trait au dégradé du niveau) ── */
+  .brevet-intro h2,
+  .sujets-section h2,
+  .sessions-section h2 {
+    color: var(--title);
+    font-size: var(--fs-h2);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: var(--sp-2);
+  }
+  /* trait rattaché au dernier mot : il suit le titre quand celui-ci passe à la ligne */
+  .brevet-intro h2::after,
+  .sujets-section h2::after,
+  .sessions-section h2::after {
+    content: '';
+    display: inline-block;
+    width: 48px;
+    height: 6px;
+    margin-left: var(--sp-3);
+    vertical-align: 0.2em;
+    border-radius: var(--radius-pill);
+    background: var(--level-grad);
   }
 
-  .brevet-intro h2 {
-    color: #c2410c;
-    font-size: 1.25rem;
-    margin-bottom: 1rem;
-  }
+  /* ── L'épreuve : 4 tuiles directement dans la page (plus de carte englobante) ── */
+  .brevet-intro h2 { margin-bottom: var(--sp-5); }
 
+  /* Sous-grille : dans une rangée de tuiles, les textes commencent à la même hauteur
+     même si un titre passe sur deux lignes */
   .intro-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 1.25rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0 var(--sp-4);
   }
+  /* 4 tuiles : 4 colonnes, sinon 2 × 2, sinon 1 (jamais 3 + 1) */
+  @media (max-width: 1099px) { .intro-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 599px)  { .intro-grid { grid-template-columns: minmax(0, 1fr); } }
 
   .intro-block {
-    background: white;
-    border-radius: 0.5rem;
-    padding: 1rem;
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+    margin-bottom: var(--sp-4);
+    padding: var(--card-pad);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
   }
 
   .intro-block h3 {
-    font-size: 0.95rem;
-    font-weight: 700;
-    color: #9a3412;
-    margin-bottom: 0.6rem;
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    font-size: 1.0625rem;
+    font-weight: 800;
+    color: var(--title);
+    margin-bottom: var(--sp-3);
+  }
+
+  .intro-block h3 :global(.ico) {
+    flex: none;
+    width: 32px;
+    height: 32px;
+    padding: 7px;
+    border-radius: 10px;
+    background: var(--level-soft);
+    color: var(--level-ink);
   }
 
   .intro-block p,
   .intro-block li {
-    font-size: 0.875rem;
-    color: #374151;
+    font-size: 0.9375rem;
+    color: var(--ink);
     line-height: 1.6;
   }
 
+  /* Listes : puces et numéros visibles (la méthode est une vraie suite d'étapes) */
   .intro-block ul,
   .intro-block ol {
-    padding-left: 1.1rem;
+    padding-left: 1.25rem;
+  }
+  .intro-block ul { list-style: disc; }
+  .intro-block ol { list-style: decimal; }
+  .intro-block li::marker { color: var(--level-ink); font-weight: 700; }
+
+  .intro-block li + li {
+    margin-top: var(--sp-2);
   }
 
-  .intro-block li {
-    margin-bottom: 0.25rem;
+  /* ── Épreuves du DNB : tableau ── */
+  .epreuves-table-wrap {
+    overflow-x: auto;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
   }
 
-  /* ── Épreuves ── */
-  .epreuves-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 1rem;
+  /* zone défilante atteignable au clavier : anneau de focus visible */
+  .epreuves-table-wrap:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+  .epreuves-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
   }
+
+  .epreuves-table th,
+  .epreuves-table td {
+    padding: var(--sp-3) var(--card-pad);
+    text-align: left;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .epreuves-table thead th {
+    font-size: var(--fs-small);
+    font-weight: 700;
+    color: var(--graphite);
+    background: var(--surface-2);
+  }
+  .epreuves-table thead td { background: var(--surface-2); }
+
+  .epreuves-table tbody th {
+    font-weight: 700;
+    color: var(--title);
+  }
+
+  .epreuves-table tbody td {
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .epreuves-table tbody tr:last-child > * { border-bottom: 0; }
+
+  /* Ligne de la technologie : teinte de la 3ème */
+  .epreuves-table tr.is-techno > * {
+    background: var(--level-soft);
+  }
+  .epreuves-table tr.is-techno th { color: var(--level-ink); }
 
   .techno-note {
-    margin-top: 0.75rem;
-    font-size: 0.85rem;
-    color: #f97316;
-    font-weight: 600;
+    margin-top: var(--sp-3);
+    font-size: var(--fs-small);
+    color: var(--c-3eme-ink); /* l'orange de base (#f97316) n'est pas lisible en texte : 2,8:1 */
+    font-weight: 700;
   }
 
-  /* ── Sujets grille ── */
-  .sujets-section {
-    margin: 2rem 0;
-  }
-
-  .sujets-section h2 {
-    color: var(--primary-dark);
-    font-size: 1.5rem;
-    margin-bottom: 0.5rem;
-  }
-
+  /* ── 21 sujets : 3 colonnes (7 rangées complètes), une seule sur mobile ── */
   .sujets-intro {
-    color: #64748b;
-    font-size: 0.9rem;
-    margin-bottom: 1.5rem;
+    color: var(--graphite);
+    font-size: 0.9375rem;
+    margin-bottom: var(--sp-5);
   }
 
   .sujets-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 1rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--sp-4);
   }
 
   .sujet-card {
-    background: white;
-    border-radius: 0.75rem;
-    padding: 1.1rem 1.2rem;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
     display: flex;
     flex-direction: column;
-    gap: 0.65rem;
-    border: 1px solid #e2e8f0;
-    transition: box-shadow 0.2s, transform 0.2s;
-  }
-
-  .sujet-card:hover {
-    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
-  }
-
-  :global([data-theme="dark"]) .sujet-card {
-    background: var(--card-bg);
-    border-color: var(--border-color);
+    gap: var(--sp-3);
+    padding: var(--card-pad);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
   }
 
   .sujet-name {
-    font-size: 0.95rem;
-    font-weight: 700;
-    color: var(--primary-dark);
+    font-size: 1.125rem;
+    font-weight: 800;
+    color: var(--title);
     margin: 0;
     line-height: 1.3;
   }
 
-  [data-theme="dark"] .sujet-name { color: #93c5fd; }
-
   .sujet-tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.35rem;
+    gap: 6px;
   }
 
   .tag {
-    font-size: 0.7rem;
-    font-weight: 600;
-    padding: 0.15rem 0.5rem;
-    border-radius: 999px;
+    display: inline-block;
+    padding: 0 10px;
+    border-radius: var(--radius-pill);
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 24px;
     white-space: nowrap;
   }
 
@@ -313,38 +437,117 @@ const brevetSubjects: Subject[] = [
   .tag-ce   { background: #dcfce7; color: #15803d; }
   .tag-prog { background: #fef3c7; color: #92400e; }
   .tag-net  { background: #f3e8ff; color: #7e22ce; }
+  /* Thème sombre : étiquettes teintées (texte clair ≥ 7:1 sur la carte) */
+  :global([data-theme="dark"]) .tag-af   { background: rgba(59, 130, 246, 0.18); color: #93c5fd; }
+  :global([data-theme="dark"]) .tag-ce   { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
+  :global([data-theme="dark"]) .tag-prog { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
+  :global([data-theme="dark"]) .tag-net  { background: rgba(168, 85, 247, 0.2); color: #d8b4fe; }
 
+  /* Boutons calés en bas de carte, même largeur, en pilule */
+  /* deux boutons côte à côte s'ils tiennent (≥ 110 px chacun), sinon l'un sous l'autre, même largeur */
   .sujet-actions {
-    display: flex;
-    gap: 0.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    gap: var(--sp-2);
     margin-top: auto;
+    padding-top: var(--sp-1);
   }
 
+  /* « Sujet » : contour ; « Corrigé » : plein à l'encre de la 3ème.
+     Clair : blanc sur #C2410C 5,2:1. Sombre : #0F172A sur #FB923C 7,9:1. */
   .btn-sujet,
   .btn-corrige {
-    flex: 1;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.35rem;
-    padding: 0.5rem 0.6rem;
-    border: none;
-    border-radius: 0.4rem;
-    font-size: 0.8rem;
+    gap: var(--sp-2);
+    min-height: 44px;
+    padding: 0 var(--sp-3);
+    border: 1px solid transparent;
+    border-radius: var(--radius-pill);
+    font-size: 0.9375rem;
     font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+    text-decoration: none;
     cursor: pointer;
-    transition: all 0.2s;
+    transition: background-color var(--t-fast), border-color var(--t-fast), transform var(--t-fast) var(--ease-out);
   }
 
-  .btn-sujet  { background: #ef4444; color: white; }
-  .btn-sujet:hover  { background: #dc2626; transform: translateY(-1px); }
+  .btn-sujet  { background: var(--surface); border-color: var(--rule-strong); color: var(--title); }
+  .btn-sujet:hover  { background: var(--level-soft); border-color: var(--level); transform: translateY(-1px); }
 
-  .btn-corrige { background: #22c55e; color: white; }
-  .btn-corrige:hover { background: #16a34a; transform: translateY(-1px); }
+  .btn-corrige { background: var(--c-3eme-ink); border-color: var(--c-3eme-ink); color: #ffffff; }
+  .btn-corrige:hover { background: #9a3412; border-color: #9a3412; transform: translateY(-1px); }
+  :global([data-theme="dark"]) .btn-corrige { color: var(--paper); }
+  :global([data-theme="dark"]) .btn-corrige:hover { background: #fdba74; border-color: #fdba74; }
 
+  /* ── Analyses par session : trois liens en cartes ── */
+  .sessions-intro {
+    color: var(--graphite);
+    line-height: 1.6;
+  }
+
+  .sessions-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--sp-4);
+    margin-top: var(--sp-5);
+  }
+
+  .sessions-list a {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+    height: 100%;
+    padding: var(--card-pad);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    color: var(--ink);
+    text-decoration: none;
+    transition: transform var(--t-open) var(--ease-out), box-shadow var(--t-open), border-color var(--t-open);
+  }
+
+  .sessions-list a:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+    border-color: color-mix(in srgb, var(--level) 45%, var(--rule));
+  }
+
+  .sessions-list strong {
+    color: var(--level-ink);
+    font-size: 1.125rem;
+    font-weight: 800;
+  }
+
+  .sessions-list span {
+    color: var(--graphite);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+
+  /* 21 sujets : 3 colonnes jusqu'à 600 px (7 rangées complètes), puis une seule colonne */
+  @media (max-width: 599px) {
+    .sujets-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  /* ── Mobile ── */
   @media (max-width: 640px) {
-    h1 { font-size: 1.6rem; }
-    .sujets-grid { grid-template-columns: 1fr; }
+    .brevet-container { gap: var(--sp-6); }
+    .brevet-hero { border-radius: var(--radius-lg); }
+    .brevet-hero::after { width: 160px; height: 160px; right: -50px; bottom: -80px; border-width: 22px; }
+    .sessions-list { grid-template-columns: minmax(0, 1fr); }
+    .epreuves-table th,
+    .epreuves-table td { padding: var(--sp-3) 10px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sessions-list a,
+    .btn-sujet,
+    .btn-corrige { transition: none; }
   }
 </style>
 
@@ -353,7 +556,6 @@ const brevetSubjects: Subject[] = [
     "@context": "https://schema.org",
     "@type": "FAQPage",
     "@id": "https://collegelouisemichel.net/3eme/brevet/#faq",
-    "dateModified": "2026-03-17",
     "mainEntity": [
       {
         "@type": "Question",

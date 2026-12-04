@@ -1,4 +1,5 @@
 ---
+import Icon from '../../components/Icon.astro'; // LOT F, phase 4 : icônes SVG de l'interface
 import ClassLayout from '../../layouts/ClassLayout.astro';
 import ProgramPresentation from '../../components/ProgramPresentation.astro';
 import SequenceButtons from '../../components/SequenceButtons.astro';
@@ -26,7 +27,7 @@ Séquence 7 : Le fonctionnement d’une station météo connectée`;
     description={programDescription}
   />
 
-  <h2 class="section-title">📚 Séquences</h2>
+  <h2 class="section-title"><Icon name="book" /> Séquences</h2>
   <SequenceButtons count={7} level={level} />
 
   <section class="mt-12 p-6 bg-blue-50 rounded-xl" id="programme">
@@ -39,7 +40,7 @@ Séquence 7 : Le fonctionnement d’une station météo connectée`;
     </p>
     <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
       <div class="bg-white rounded-lg p-4 border border-blue-100">
-        <h3 class="font-bold text-blue-700 mb-2">🌐 Réseaux informatiques</h3>
+        <h3 class="font-bold text-blue-700 mb-2"><Icon name="globe" /> Réseaux informatiques</h3>
         <p class="text-gray-600 text-sm leading-relaxed">
           Découverte du fonctionnement d'Internet, des protocoles de communication,
           de la sécurité numérique et des composants d'un réseau local (routeur, switch, serveur).
@@ -47,7 +48,7 @@ Séquence 7 : Le fonctionnement d’une station météo connectée`;
         </p>
       </div>
       <div class="bg-white rounded-lg p-4 border border-blue-100">
-        <h3 class="font-bold text-blue-700 mb-2">🔧 Objets et systèmes techniques</h3>
+        <h3 class="font-bold text-blue-700 mb-2"><Icon name="wrench" /> Objets et systèmes techniques</h3>
         <p class="text-gray-600 text-sm leading-relaxed">
           Analyse fonctionnelle des objets techniques : identification des fonctions, des solutions
           techniques et des matériaux. Comparaison de différents objets répondant au même besoin
@@ -55,20 +56,22 @@ Séquence 7 : Le fonctionnement d’une station météo connectée`;
         </p>
       </div>
       <div class="bg-white rounded-lg p-4 border border-blue-100">
-        <h3 class="font-bold text-blue-700 mb-2">📐 Modélisation 3D</h3>
+        <h3 class="font-bold text-blue-700 mb-2"><Icon name="ruler" /> Modélisation 3D</h3>
         <p class="text-gray-600 text-sm leading-relaxed">
           Initiation à la modélisation numérique avec des outils comme Onshape ou Tinkercad.
           Les élèves créent des objets en 3D, apprennent à lire des plans techniques et
           comprennent les principes de la conception assistée par ordinateur (CAO).
         </p>
+        <p class="theme-unavailable">Thème du programme : aucune ressource de ce site ne le couvre pour l'instant.</p>
       </div>
       <div class="bg-white rounded-lg p-4 border border-blue-100">
-        <h3 class="font-bold text-blue-700 mb-2">💡 Programmation et automatismes</h3>
+        <h3 class="font-bold text-blue-700 mb-2"><Icon name="bulb" /> Programmation et automatismes</h3>
         <p class="text-gray-600 text-sm leading-relaxed">
           Premiers pas en algorithmique avec Scratch ou Python. Les élèves programment
           des séquences simples, des boucles et des conditions pour contrôler des systèmes
           (robot, feu de signalisation, capteurs). Développement de la pensée logique.
         </p>
+        <p class="theme-unavailable">Thème du programme : aucune ressource de ce site ne le couvre pour l'instant.</p>
       </div>
     </div>
     <div class="mt-4 p-3 bg-blue-100 rounded-lg">
@@ -83,18 +86,82 @@ Séquence 7 : Le fonctionnement d’une station météo connectée`;
 <style>
   h1 {
     text-align: center;
-    color: #1e3a8a;
+    color: var(--heading);
     margin-bottom: 2rem;
   }
 
+  /* Refonte « Atelier lumineux » : titre de section bleu nuit, petit trait au dégradé du niveau */
   .section-title {
-    font-size: 1.4rem;
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    font-size: var(--fs-h2);
     font-weight: 800;
-    color: #1e293b;
-    margin-top: 2.5rem;
-    margin-bottom: 1rem;
-    padding-bottom: 0.4rem;
-    border-bottom: 3px solid #e2e8f0;
-    letter-spacing: 0.01em;
+    color: var(--title);
+    margin-top: var(--sp-7);
+    margin-bottom: var(--sp-2);
+    letter-spacing: -0.02em;
+  }
+  .section-title::after {
+    content: '';
+    flex: 0 0 48px;
+    height: 6px;
+    margin-left: var(--sp-2);
+    border-radius: var(--radius-pill);
+    background: var(--level-grad);
+  }
+
+  .theme-unavailable {
+    margin-top: 0.5rem;
+    font-size: 0.8rem;
+    font-style: italic;
+    color: #475569;
+  }
+
+  /* Les cartes du programme restent sur fond blanc dans les deux thèmes : #475569 = 7,6:1 */
+
+  /* ── LOT F, phase 2 : bloc « Programme officiel » (« Bureau d'études ») ──
+     Le balisage (classes Tailwind) et les textes sont inchangés ; ces règles, ciblées sur #programme,
+     remplacent les fonds pâles figés (qui restaient clairs en mode sombre) par les tokens du site.
+     Couleur du niveau : --level (filets) et --level-ink (titres, lisible en clair et en sombre). */
+  #programme {
+    background: var(--surface);
+    border: var(--rule-w) solid var(--rule);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+  }
+
+  #programme > h2 {
+    color: var(--title);
+    font-weight: 800;
+  }
+
+  #programme > p {
+    color: var(--ink);
+  }
+
+  #programme .grid > div {
+    background: var(--level-soft);
+    border: 0;
+    border-radius: var(--radius-lg);
+  }
+
+  #programme .grid h3 {
+    color: var(--level-ink);
+  }
+
+  #programme .grid p {
+    color: var(--graphite);
+  }
+
+  /* Encadré final (« 💡 … ») : fond papier et filet gauche du niveau au lieu du fond pâle */
+  #programme > div:last-child {
+    background: var(--surface-2);
+    border: var(--rule-w) solid var(--rule);
+    border-radius: var(--radius-lg);
+  }
+
+  #programme > div:last-child p {
+    color: var(--ink);
   }
 </style>

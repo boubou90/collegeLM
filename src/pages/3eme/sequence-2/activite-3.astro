@@ -13,7 +13,7 @@ const documents = [
 ---
 
 <ClassLayout title="Activité 3 - Séquence 2 - 3ème" level={level}>
-  <BackButton href={`/${level}/sequence-2`} />
+  <BackButton href={`/${level}/sequence-2/`} />
   <h1>Séquence 2 – Le smartphone, entre innovation et responsabilité · Activité 3</h1>
 
   <ActivitySection
@@ -22,7 +22,7 @@ const documents = [
     documents={documents}
     activityNumber={3}
     totalActivities={3}
-    sequenceHref="/3eme/sequence-2"
+    sequenceHref="/3eme/sequence-2/"
     sequenceLabel="Séquence 2 — Le smartphone, entre innovation et responsabilité"
     retenir={{
       definitions: [
@@ -117,7 +117,7 @@ const documents = [
 <style>
   h1 {
     text-align: center;
-    color: #1e3a8a;
+    color: var(--heading);
     margin-bottom: 2rem;
   }
 
@@ -133,14 +133,14 @@ const documents = [
   .resource-links li {
     padding: 0.75rem 1rem;
     background: #f1f5fb;
-    border-left: 3px solid #1e3a8a;
+    border-left: 3px solid var(--heading);
     border-radius: 0 0.4rem 0.4rem 0;
     font-size: 0.9rem;
     line-height: 1.6;
   }
 
   .resource-links a {
-    color: #1e3a8a;
+    color: var(--heading);
     font-weight: 500;
     text-decoration: underline;
     text-underline-offset: 2px;
@@ -149,4 +149,10 @@ const documents = [
   .resource-links a:hover {
     color: #2e56b4;
   }
+
+  /* LOT 5, phase 3 : équivalents sombres des fonds clairs et textes foncés figés de cette page
+     (le fond restait clair en mode sombre alors que le texte devenait clair). Couleurs claires inchangées. */
+  :global([data-theme="dark"]) .resource-links li { background: var(--surface); }
+  :global([data-theme="dark"]) .resource-links a:hover { color: var(--ink); }
+
 </style>
