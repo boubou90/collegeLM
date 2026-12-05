@@ -100,7 +100,7 @@ export default function CorrectionUnlock({ activityId }: CorrectionUnlockProps) 
         .correction-unlock-title {
           margin: 0 0 0.5rem;
           font-size: 1.1rem;
-          color: var(--primary-dark, #1e3a8a);
+          color: var(--primary-dark, var(--heading));
         }
 
         .correction-unlock-text {
@@ -137,7 +137,7 @@ export default function CorrectionUnlock({ activityId }: CorrectionUnlockProps) 
 
         .correction-unlock-button {
           padding: 0.6rem 1.1rem;
-          background: var(--primary, #2563eb);
+          background: var(--primary-solid, #2563eb);
           color: white;
           border: none;
           border-radius: 0.5rem;
@@ -148,7 +148,7 @@ export default function CorrectionUnlock({ activityId }: CorrectionUnlockProps) 
         }
 
         .correction-unlock-button:hover:not(:disabled) {
-          background: var(--primary-dark, #1e3a8a);
+          background: var(--primary-solid-hover, #1e3a8a);
         }
 
         .correction-unlock-button:disabled {
@@ -165,7 +165,7 @@ export default function CorrectionUnlock({ activityId }: CorrectionUnlockProps) 
         .correction-unlock-link {
           display: inline-block;
           padding: 0.6rem 1.1rem;
-          background: var(--primary, #2563eb);
+          background: var(--primary-solid, #2563eb);
           color: white;
           text-decoration: none;
           border-radius: 0.5rem;
@@ -174,7 +174,7 @@ export default function CorrectionUnlock({ activityId }: CorrectionUnlockProps) 
         }
 
         .correction-unlock-link:hover {
-          background: var(--primary-dark, #1e3a8a);
+          background: var(--primary-solid-hover, #1e3a8a);
         }
 
         @media (max-width: 480px) {

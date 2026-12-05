@@ -14,8 +14,8 @@ const documents = [
 ---
 
 <ClassLayout title="Activité 1 - Séquence 4 - 4ème" level={level}>
-  <BackButton href={`/${level}/sequence-4`} />
-  <h1>Activité 1 - Quel type de chauffage pour mon habitation domotisée ?</h1>
+  <BackButton href={`/${level}/sequence-4/`} />
+  <h1>Activité 1 - Lancement de séquence : quel type de chauffage pour mon habitation domotisée ?</h1>
   
   <ActivitySection
     title="Fiche de lancement de séquence "
@@ -23,7 +23,7 @@ const documents = [
     documents={documents}
     activityNumber={1}
     totalActivities={5}
-    sequenceHref="/4eme/sequence-4"
+    sequenceHref="/4eme/sequence-4/"
     sequenceLabel="Séquence 4 — Maison connectée — Chauffage"
     retenir={{
       definitions: [
@@ -68,7 +68,7 @@ const documents = [
 <style>
   h1 {
     text-align: center;
-    color: #1e3a8a;
+    color: var(--heading);
     margin-bottom: 2rem;
   }
 </style>

@@ -4,7 +4,7 @@ import BackButton from '../../../components/BackButton.astro';
 ---
 
 <Layout title="Cours : Chaînes d'Énergie et d'Information">
-  <main>
+  <main data-level="3eme">
     <h1 style="text-align: center; font-weight: bold;">Cours : Chaînes d'Énergie et d'Information</h1>
 
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2885775986633981"
@@ -116,123 +116,203 @@ import BackButton from '../../../components/BackButton.astro';
     </section>
 
     
-  <BackButton href="/3eme" />
+  <BackButton href="/3eme/" />
   </main>
 </Layout>
 
 <style>
-  /* Styles globaux */
+  /* R2 (Cours) : harmonisation R1.1 du gabarit de lecture du LOT C.
+     - Titre en bandeau de la 3ème (mêmes mesures que les pages de niveau et les sujets du Brevet).
+     - Colonne de lecture INCHANGÉE (736 px, 72 caractères, interligne et espacements identiques),
+       désormais alignée sur le fil d'Ariane au lieu d'être centrée.
+     - Intertitres à un seul repère ; encadrés teintés sans filet épais ; listes avec puces ;
+       schémas, légendes, tableaux et couleurs pédagogiques conservés.
+     Textes, schémas, liens et publicité intégrée inchangés (la colonne garde sa largeur). */
   main {
-    max-width: 800px;
+    max-width: 1200px;
     margin: 0 auto;
-    padding: 2rem;
+    padding: var(--sp-5) var(--gutter) var(--sp-8);
   }
 
-  h1 {
-    text-align: center;
-    color: var(--primary-dark);
-    margin-bottom: 2rem;
+  /* Colonne de lecture : même largeur qu'avant (800 px moins 2 × 32 px de marge) */
+  main > :not(h1) {
+    max-width: 736px;
   }
 
+  /* ── Bandeau de titre (le style écrit dans la balise h1 est seulement surchargé) ── */
+  h1,
+  h1[style] {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    margin: 0 0 var(--sp-6);
+    padding: clamp(24px, 3.5vw, 44px) clamp(20px, 4vw, 48px);
+    border-radius: var(--radius-xl);
+    background:
+      radial-gradient(circle at 92% 12%, rgba(255, 255, 255, 0.08) 0%, transparent 38%),
+      var(--level-grad);
+    color: #ffffff;
+    text-align: left !important;
+    font-size: clamp(1.625rem, 1.1rem + 2vw, 2.5rem);
+    font-weight: 800 !important;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    box-shadow: 0 22px 44px -22px color-mix(in srgb, var(--level) 80%, transparent);
+  }
+  h1::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    right: -70px;
+    bottom: -110px;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    border: 30px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 0 0 30px rgba(255, 255, 255, 0.04);
+    pointer-events: none;
+  }
+
+  /* ── Intertitres : un seul repère (trait au dégradé du niveau), plus de filet au-dessus ── */
   h2 {
-    color: var(--primary-dark);
-    margin-top: 2rem;
-    margin-bottom: 1rem;
+    max-width: var(--measure);
+    color: var(--title);
+    font-size: var(--fs-h2);
+    font-weight: 800;
+    line-height: var(--lh-title);
+    letter-spacing: -0.02em;
+    margin: var(--sp-7) 0 var(--sp-4);
   }
 
+  h2::before {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 6px;
+    margin-bottom: var(--sp-3);
+    border-radius: var(--radius-pill);
+    background: var(--level-grad);
+  }
+
+  /* Sous-titres : couleur pédagogique de la 3ème conservée */
   h3 {
-    color: var(--primary);
-    margin-top: 1.5rem;
-    margin-bottom: 1rem;
+    max-width: var(--measure);
+    color: var(--level-ink);
+    font-size: var(--fs-h3);
+    font-weight: 700;
+    line-height: var(--lh-title);
+    margin: var(--sp-6) 0 var(--sp-3);
   }
 
+  /* ── Texte courant : identique ── */
   p {
-    line-height: 1.6;
-    color: #1e293b;
+    max-width: var(--measure);
+    line-height: var(--lh-body);
+    color: var(--ink);
   }
 
-  ul {
+  ul, ol {
+    max-width: var(--measure);
     margin: 1rem 0;
     padding-left: 1.5rem;
   }
 
+  /* Puces et numéros visibles (la remise à zéro générale les masquait) */
+  ul { list-style: disc; }
+  ol { list-style: decimal; }
+  li::marker { color: var(--level-ink); }
+
   li {
     margin: 0.5rem 0;
+    line-height: var(--lh-body);
   }
 
+  /* ── Schémas : illustration sur fond clair, cadre arrondi, légende ── */
   .schema {
     text-align: center;
-    margin: 2rem 0;
+    margin: var(--sp-6) 0;
   }
 
   .schema-image {
     max-width: 100%;
     height: auto;
-    border-radius: 0.5rem;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
   }
 
   .caption {
+    max-width: none;
     font-style: italic;
-    color: #666;
-    margin-top: 0.5rem;
+    font-size: var(--fs-small);
+    color: var(--graphite);
+    margin-top: var(--sp-2);
   }
 
+  /* ── Encadré d'exemple : fond teinté du niveau, sans filet ni ombre ── */
+  .example {
+    max-width: var(--measure);
+    background: var(--level-soft);
+    border-radius: var(--radius);
+    padding: var(--sp-4) var(--sp-5);
+    margin: var(--sp-5) 0;
+  }
+
+  .example > p:first-child { color: var(--level-ink); }
+
+  .example ul { margin: var(--sp-2) 0 0; }
+
+  /* ── Résumé : seule carte de la page (bloc « à retenir ») ── */
   .summary {
-    background: #f0f4f8;
-    padding: 1.5rem;
-    border-radius: 0.5rem;
-    margin: 2rem 0;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    padding: var(--card-pad) var(--card-pad-lg);
+    margin: var(--sp-7) 0;
   }
 
   .summary h2 {
-    color: var(--primary-dark);
-    margin-bottom: 1rem;
+    margin-top: 0;
   }
 
-  .summary ul {
-    list-style: disc;
-    padding-left: 1.5rem;
+  /* ── Tableau ── */
+  .comparison-table {
+    margin: var(--sp-5) 0;
+    overflow-x: auto;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
   }
 
-  .summary li {
-    margin: 0.5rem 0;
+  table {
+    width: 100%;
+    border-collapse: collapse;
   }
 
-  .quiz {
-    background: #f9fafb;
-    padding: 1.5rem;
-    border-radius: 0.5rem;
-    margin: 2rem 0;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  th, td {
+    padding: var(--sp-3) var(--sp-4);
+    text-align: left;
+    border-bottom: 1px solid var(--rule);
   }
 
-  .quiz h3 {
-    color: var(--primary-dark);
-    margin-bottom: 1rem;
+  th {
+    background: var(--surface-2);
+    color: var(--title);
+    font-weight: 700;
   }
 
-  .quiz ul {
-    list-style: none;
-    padding: 0;
+  tbody tr:last-child td { border-bottom: 0; }
+
+  tbody tr:hover {
+    background: var(--hover);
   }
 
-  .quiz li {
-    margin: 0.5rem 0;
-  }
-
-  .submit-button {
-    display: inline-block;
-    padding: 0.75rem 1.5rem;
-    background: var(--primary);
-    color: white;
-    border: none;
-    border-radius: 0.5rem;
-    cursor: pointer;
-    transition: background 0.3s ease;
-  }
-
-  .submit-button:hover {
-    background: var(--primary-dark);
+  @media (max-width: 640px) {
+    main { padding: var(--sp-4) var(--gutter) var(--sp-7); }
+    h1, h1[style] { border-radius: var(--radius-lg); margin-bottom: var(--sp-5); }
+    h1::after { width: 160px; height: 160px; right: -50px; bottom: -80px; border-width: 22px; }
+    .summary { padding: var(--card-pad); }
   }
 </style>

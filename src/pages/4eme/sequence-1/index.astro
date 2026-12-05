@@ -3,6 +3,7 @@ import ClassLayout from '../../../layouts/ClassLayout.astro';
 import SequencePresentation from '../../../components/SequencePresentation.astro';
 import ActivityLinks from '../../../components/ActivityLinks.astro';
 import BackButton from '../../../components/BackButton.astro';
+import SequenceExtraLinks from '../../../components/SequenceExtraLinks.astro';
 
 const description = `Dans cette première séquence, les élèves découvrent l’Intelligence Artificielle générative (IAG) et apprennent à l’utiliser comme assistant personnel de façon efficace et critique. Ils développent un regard éclairé sur ses avantages, ses limites et ses biais :`;
 
@@ -25,7 +26,7 @@ const level = "4eme";
 ---
 
 <ClassLayout title="Séquence 1 — L’Intelligence Artificielle - 4ème" level={level}>
-  <BackButton href={`/${level}`} />
+  <BackButton href={`/${level}/`} />
   <h1>Séquence 1 — L’Intelligence Artificielle</h1>
 
   <SequencePresentation
@@ -36,12 +37,16 @@ const level = "4eme";
   />
 
   <ActivityLinks sequenceNumber={1} activities={activities} level={level} />
+
+  <SequenceExtraLinks links={[
+    { href: '/4eme/sequence-1/resources/', title: 'Ressources', description: 'Document de synthèse sur les intelligences artificielles génératives : prompts, avantages et biais' },
+  ]} />
 </ClassLayout>
 
 <style>
   h1 {
     text-align: center;
-    color: #1e3a8a;
+    color: var(--heading);
     margin-bottom: 2rem;
   }
 </style>

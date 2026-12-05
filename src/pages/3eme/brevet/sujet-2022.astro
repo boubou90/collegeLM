@@ -1,4 +1,5 @@
 ---
+import Icon from '../../../components/Icon.astro'; // LOT F, phase 4 : icônes SVG de l'interface
 import BrevetLayout from '../../../layouts/BrevetLayout.astro';
 ---
 
@@ -59,19 +60,19 @@ import BrevetLayout from '../../../layouts/BrevetLayout.astro';
       <p>Pour réussir un sujet similaire au Brevet 2022, maîtrise ces notions :</p>
       <div class="revision-links">
         <a href="/3eme/sequence-2/" class="revision-card">
-          <span class="revision-icon">🤖</span>
+          <span class="revision-icon"><Icon name="robot" /></span>
           <span>Systèmes automatiques et robots</span>
         </a>
         <a href="/3eme/sequence-1/" class="revision-card">
-          <span class="revision-icon">📡</span>
+          <span class="revision-icon"><Icon name="signal" /></span>
           <span>Chaîne d'information</span>
         </a>
         <a href="/3eme/sequence-5/" class="revision-card">
-          <span class="revision-icon">💻</span>
+          <span class="revision-icon"><Icon name="laptop" /></span>
           <span>Programmation Python</span>
         </a>
         <a href="/3eme/sequence-8/" class="revision-card">
-          <span class="revision-icon">🌐</span>
+          <span class="revision-icon"><Icon name="globe" /></span>
           <span>Impact sociétal des technologies</span>
         </a>
       </div>
@@ -144,120 +145,199 @@ import BrevetLayout from '../../../layouts/BrevetLayout.astro';
 </BrevetLayout>
 
 <style>
-  .brevet-article {
-    max-width: 800px;
-    margin: 0 auto;
+  /* R2 (Brevet) : titre en bandeau de la 3ème (mêmes mesures que les pages de niveau), colonne de lecture
+     alignée sur le fil d'Ariane, « Parties » en encadrés teintés, points de cours en grille 2 × 2,
+     FAQ à chevron. Textes et liens inchangés. Feuille identique sur les 3 pages de sujets. */
+  .brevet-article > :not(h1) {
+    max-width: var(--measure);
   }
 
   h1 {
-    color: #1e3a8a;
-    font-size: clamp(1.4rem, 3vw, 2rem);
-    margin-bottom: 2rem;
-    text-align: center;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    margin: 0 0 var(--sp-6);
+    padding: clamp(24px, 3.5vw, 44px) clamp(20px, 4vw, 48px);
+    border-radius: var(--radius-xl);
+    background:
+      radial-gradient(circle at 92% 12%, rgba(255, 255, 255, 0.08) 0%, transparent 38%),
+      var(--level-grad);
+    color: #ffffff;
+    font-size: clamp(1.625rem, 1.1rem + 2vw, 2.5rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    box-shadow: 0 22px 44px -22px color-mix(in srgb, var(--level) 80%, transparent);
+  }
+  h1::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    right: -70px;
+    bottom: -110px;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    border: 30px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 0 0 30px rgba(255, 255, 255, 0.04);
+    pointer-events: none;
   }
 
   h2 {
-    color: #1e3a8a;
-    font-size: 1.25rem;
-    margin: 2rem 0 1rem;
-    padding-bottom: 0.4rem;
-    border-bottom: 2px solid #e2e8f0;
+    color: var(--title);
+    font-size: var(--fs-h3);
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    margin: var(--sp-7) 0 var(--sp-4);
   }
 
-  .intro-section p, .methodo-section p {
-    color: #374151;
-    line-height: 1.8;
-    margin-bottom: 1rem;
+  .brevet-article > section:first-of-type h2 { margin-top: 0; }
+
+  .intro-section p,
+  .methodo-section p,
+  .revision-section > p {
+    color: var(--ink);
+    line-height: var(--lh-body);
+    margin-bottom: var(--sp-4);
   }
 
+  /* Parties du sujet : encadrés teintés de la 3ème, sans filet */
   .themes-list {
     list-style: none;
     padding: 0;
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
+    gap: var(--sp-3);
   }
 
   .themes-list li {
-    background: #f8fafc;
-    border-left: 3px solid #f97316;
-    padding: 0.75rem 1rem;
-    border-radius: 0 0.5rem 0.5rem 0;
-    color: #374151;
+    padding: var(--sp-4) var(--card-pad);
+    background: var(--level-soft);
+    border-radius: var(--radius);
+    color: var(--ink);
     line-height: 1.6;
   }
 
+  .themes-list li strong { color: var(--level-ink); }
+
+  /* Points de cours : 4 liens en grille 2 × 2 (1 colonne sur mobile) */
   .revision-links {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 0.75rem;
-    margin-top: 1rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-3);
   }
 
   .revision-card {
     display: flex;
     align-items: center;
-    gap: 0.6rem;
-    padding: 0.75rem 1rem;
-    background: #eff6ff;
-    border: 1px solid #bfdbfe;
-    border-radius: 0.5rem;
+    gap: var(--sp-3);
+    min-height: 64px;
+    padding: var(--sp-3) var(--sp-4);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
     text-decoration: none;
-    color: #1d4ed8;
-    font-weight: 600;
-    font-size: 0.9rem;
-    transition: background 0.2s ease;
+    color: var(--title);
+    font-weight: 700;
+    font-size: 0.9375rem;
+    line-height: 1.35;
+    transition: transform var(--t-open) var(--ease-out), box-shadow var(--t-open), border-color var(--t-open);
   }
 
   .revision-card:hover {
-    background: #dbeafe;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    border-color: color-mix(in srgb, var(--level) 45%, var(--rule));
   }
 
   .revision-icon {
-    font-size: 1.2rem;
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--level-soft);
+    color: var(--level-ink);
+    font-size: 1.25rem;
   }
 
   .methodo-list {
+    list-style: decimal;
     padding-left: 1.5rem;
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
+    gap: var(--sp-3);
   }
 
   .methodo-list li {
-    color: #374151;
-    line-height: 1.7;
+    color: var(--ink);
+    line-height: var(--lh-body);
   }
+
+  .methodo-list li::marker { color: var(--level-ink); font-weight: 800; }
 
   .faq-list {
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
+    gap: var(--sp-2);
   }
 
   .faq-item {
-    background: #f8fafc;
-    border-radius: 0.5rem;
-    border: 1px solid #e2e8f0;
+    background: var(--surface);
+    border-radius: var(--radius);
+    border: 1px solid var(--rule);
     overflow: hidden;
   }
 
   .faq-item summary {
-    padding: 0.9rem 1rem;
+    position: relative;
+    padding: var(--sp-4) calc(var(--card-pad) + 28px) var(--sp-4) var(--card-pad);
     cursor: pointer;
-    font-weight: 600;
-    color: #1e3a8a;
+    font-weight: 700;
+    color: var(--title);
+    line-height: 1.4;
     list-style: none;
   }
 
   .faq-item summary::-webkit-details-marker { display: none; }
-  .faq-item summary::before { content: '▶ '; font-size: 0.75rem; }
-  .faq-item[open] summary::before { content: '▼ '; }
+  /* Chevron dessiné en CSS (remplace les caractères ▶ ▼) */
+  .faq-item summary::after {
+    content: '';
+    position: absolute;
+    right: var(--card-pad);
+    top: 50%;
+    width: 9px;
+    height: 9px;
+    border-right: 2px solid var(--level-ink);
+    border-bottom: 2px solid var(--level-ink);
+    transform: translateY(-70%) rotate(45deg);
+    transition: transform var(--t-fast);
+  }
+  .faq-item[open] summary::after { transform: translateY(-30%) rotate(-135deg); }
+  .faq-item[open] { border-color: color-mix(in srgb, var(--level) 40%, var(--rule)); }
 
   .faq-item p {
-    padding: 0 1rem 1rem;
-    color: #374151;
-    line-height: 1.7;
+    padding: 0 var(--card-pad) var(--sp-4);
+    color: var(--ink);
+    line-height: var(--lh-body);
     margin: 0;
+  }
+
+  .faq-item summary:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: -3px;
+  }
+
+  @media (max-width: 640px) {
+    h1 { border-radius: var(--radius-lg); margin-bottom: var(--sp-5); }
+    h1::after { width: 160px; height: 160px; right: -50px; bottom: -80px; border-width: 22px; }
+    .revision-links { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .revision-card,
+    .faq-item summary::after { transition: none; }
   }
 </style>

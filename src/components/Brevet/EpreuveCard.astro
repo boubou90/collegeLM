@@ -9,7 +9,7 @@ interface Props {
 const { title, coefficient, duration, points } = Astro.props;
 ---
 
-<div class="epreuve-card" data-aos="fade-up">
+<div class="epreuve-card">
   <h3>{title}</h3>
   <div class="details">
     <div class="detail">
@@ -28,15 +28,16 @@ const { title, coefficient, duration, points } = Astro.props;
 </div>
 
 <style>
+  /* LOT 5, phase 3 : tokens clair/sombre (le fond #f8fafc restait clair en mode sombre) */
   .epreuve-card {
-    background: #f8fafc;
-    border-radius: 0.75rem;
+    background: var(--paper);
+    border-radius: var(--radius);
     padding: 1.5rem;
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--rule);
   }
 
   h3 {
-    color: var(--primary);
+    color: var(--ink);
     margin-bottom: 1rem;
     font-size: 1.2rem;
   }
@@ -55,12 +56,12 @@ const { title, coefficient, duration, points } = Astro.props;
 
   .label {
     font-size: 0.875rem;
-    color: #64748b;
+    color: var(--graphite);
   }
 
   .value {
     font-weight: 600;
-    color: #1e293b;
+    color: var(--ink);
   }
 
   @media (max-width: 640px) {

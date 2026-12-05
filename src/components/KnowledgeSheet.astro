@@ -8,7 +8,7 @@ interface Props {
 const { title, description, pdfUrl } = Astro.props;
 ---
 
-<div class="knowledge-sheet" data-aos="fade-up">
+<div class="knowledge-sheet">
   <div class="content">
     <h3>{title}</h3>
     <p>{description}</p>
@@ -30,11 +30,12 @@ const { title, description, pdfUrl } = Astro.props;
 </div>
 
 <style>
+  /* LOT 5, phase 3 : tokens « Bureau d'études » (texte secondaire lisible en sombre) */
   .knowledge-sheet {
-    background: var(--card-bg);
-    border-radius: 1rem;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
     padding: 1.5rem;
-    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -44,13 +45,13 @@ const { title, description, pdfUrl } = Astro.props;
   .content { flex: 1; }
 
   h3 {
-    color: var(--primary);
+    color: var(--ink);
     margin-bottom: 0.5rem;
     font-size: 1.2rem;
   }
 
   p {
-    color: #64748b;
+    color: var(--graphite);
     font-size: 0.9rem;
     line-height: 1.4;
   }
@@ -60,7 +61,7 @@ const { title, description, pdfUrl } = Astro.props;
     align-items: center;
     gap: 0.45rem;
     padding: 0.7rem 1.1rem;
-    background: var(--primary);
+    background: var(--primary-solid);
     color: white;
     border: none;
     border-radius: 0.5rem;
@@ -72,7 +73,7 @@ const { title, description, pdfUrl } = Astro.props;
     flex-shrink: 0;
   }
   .view-btn:hover {
-    background: var(--primary-dark);
+    background: var(--primary-solid-hover);
     transform: translateY(-1px);
   }
 

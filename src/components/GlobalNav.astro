@@ -1,539 +1,648 @@
 ---
-// GlobalNav — menu de navigation global sticky
+// En-tête unique du site (LOT 5, phase 2 — direction « Bureau d'études »).
+// Remplace la barre d'accès rapide (liens Collège / PCN / Académie → pied de page et menu mobile)
+// et le menu global d'origine. Conserve tous les accès : niveaux et séquences, Brevet, Révisions,
+// Glossaire, Matériel, raccourcis de 3ème, recherche, mode dyslexie (#dyslexic-toggle) et thème (#theme-toggle).
+import Search from './Search';
+import Icon from './Icon.astro';
+// Refonte « Atelier lumineux » : barre d'accès rapide du site en ligne rétablie au-dessus de l'en-tête
+// (mêmes destinations, mêmes noms accessibles que EXTERNAL_LINKS ; logos d'origine de public/images/).
+const QUICK = [
+  { logo: '/images/logo-college.svg', tone: 'college' },
+  { logo: '/images/logo-pcn.png', tone: 'pcn' },
+  { logo: '/images/logo-academie.svg', tone: 'academie' },
+];
+import { NAV_LEVELS, NAV_LINKS, NAV_LINKS_MOBILE, TOOLS_3EME, EXTERNAL_LINKS } from '../data/navigation';
+
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => path === href || (href !== '/' && path.startsWith(href));
+const seqs = (n: number) => Array.from({ length: n }, (_, i) => i + 1);
 ---
 
-<nav class="global-nav" id="global-nav" aria-label="Navigation principale">
-  <div class="gnav-inner">
+<div class="quick-bar">
+  <ul class="quick-bar-links" role="list">
+    {EXTERNAL_LINKS.map((e, i) => (
+      <li>
+        <a href={e.href} target="_blank" rel="noopener noreferrer" class={`quick-btn quick-btn--${QUICK[i].tone}`} aria-label={e.ariaLabel}>
+          <span class="quick-logo-wrap"><img src={QUICK[i].logo} alt="" class="quick-logo" width="40" height="16" /></span>
+          <span class="quick-btn-label">{e.label}</span> <span aria-hidden="true">↗</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</div>
 
-    <!-- Logo / Accueil -->
-    <a href="/" class="gnav-home" aria-label="Accueil">
-      <svg xmlns="http://www.w3.org/2000/svg" class="gnav-home-icon" viewBox="0 0 24 24" fill="none"
-        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-        <polyline points="9 22 9 12 15 12 15 22"></polyline>
-      </svg>
-      <span>Accueil</span>
+<header class="site-header" id="global-nav">
+  <div class="gnav-inner">
+    <a href="/" class="gnav-brand" aria-label="Accueil — La technologie au collège">
+      <span class="gnav-mark" aria-hidden="true"><Icon name="robot" /></span>
+      <span class="gnav-brand-full">La technologie au collège</span>
+      <span class="gnav-brand-short">Technologie</span>
     </a>
 
-    <!-- Liens desktop -->
-    <ul class="gnav-links" role="list">
+    <nav class="gnav-desktop" aria-label="Navigation principale">
+      <ul class="gnav-links" role="list">
+        {NAV_LEVELS.map((lv) => (
+          <li class="gnav-item gnav-has-dropdown" data-level={lv.slug}>
+            <a href={`/${lv.slug}/`} class="gnav-link" aria-current={isCurrent(`/${lv.slug}/`) ? 'page' : undefined}>
+              <span class="gnav-key" aria-hidden="true"></span>{lv.label}
+            </a>
+            <button class="gnav-sub-toggle" type="button" aria-expanded="false" aria-controls={`gnav-dd-${lv.slug}`}
+              aria-label={`Séquences de ${lv.label}`}>
+              <svg viewBox="0 0 10 6" width="10" height="6" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1l4 4 4-4" /></svg>
+            </button>
+            <ul class="gnav-dropdown" id={`gnav-dd-${lv.slug}`} role="list">
+              {seqs(lv.sequences).map((n) => (
+                <li><a href={`/${lv.slug}/sequence-${n}/`} class="gnav-drop-item"><span class="gnav-drop-ref">S{String(n).padStart(2, '0')}</span>Séquence {n}</a></li>
+              ))}
+              {lv.slug === '3eme' && TOOLS_3EME.map((t, i) => (
+                <li class={i === 0 ? 'gnav-drop-sep' : undefined}><a href={t.href} class="gnav-drop-item">{t.label}</a></li>
+              ))}
+            </ul>
+          </li>
+        ))}
+        {NAV_LINKS.map((l) => (
+          <li class="gnav-item">
+            <a href={l.href} class="gnav-link" aria-current={isCurrent(l.href) ? 'page' : undefined}>{l.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
 
-      <!-- 5ème dropdown -->
-      <li class="gnav-item gnav-has-dropdown">
-        <a href="/5eme" class="gnav-link">
-          5ème
-          <svg class="gnav-caret" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.5">
-            <path d="M1 1l4 4 4-4"/>
-          </svg>
-        </a>
-        <ul class="gnav-dropdown" role="list">
-          <li><a href="/5eme/sequence-1" class="gnav-drop-item">Séquence 1</a></li>
-          <li><a href="/5eme/sequence-2" class="gnav-drop-item">Séquence 2</a></li>
-          <li><a href="/5eme/sequence-3" class="gnav-drop-item">Séquence 3</a></li>
-          <li><a href="/5eme/sequence-4" class="gnav-drop-item">Séquence 4</a></li>
-          <li><a href="/5eme/sequence-5" class="gnav-drop-item">Séquence 5</a></li>
-          <li><a href="/5eme/sequence-6" class="gnav-drop-item">Séquence 6</a></li>
-          <li><a href="/5eme/sequence-7" class="gnav-drop-item">Séquence 7</a></li>
-        </ul>
-      </li>
+    <div class="gnav-search" id="gnav-search">
+      <Search client:idle />
+    </div>
 
-      <!-- 4ème dropdown -->
-      <li class="gnav-item gnav-has-dropdown">
-        <a href="/4eme" class="gnav-link">
-          4ème
-          <svg class="gnav-caret" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.5">
-            <path d="M1 1l4 4 4-4"/>
-          </svg>
-        </a>
-        <ul class="gnav-dropdown" role="list">
-          <li><a href="/4eme/sequence-1" class="gnav-drop-item">Séquence 1</a></li>
-          <li><a href="/4eme/sequence-2" class="gnav-drop-item">Séquence 2</a></li>
-          <li><a href="/4eme/sequence-3" class="gnav-drop-item">Séquence 3</a></li>
-          <li><a href="/4eme/sequence-4" class="gnav-drop-item">Séquence 4</a></li>
-          <li><a href="/4eme/sequence-5" class="gnav-drop-item">Séquence 5</a></li>
-          <li><a href="/4eme/sequence-6" class="gnav-drop-item">Séquence 6</a></li>
-          <li><a href="/4eme/sequence-7" class="gnav-drop-item">Séquence 7</a></li>
-          <li><a href="/4eme/sequence-8" class="gnav-drop-item">Séquence 8</a></li>
-          <li><a href="/4eme/sequence-9" class="gnav-drop-item">Séquence 9</a></li>
-          <li><a href="/4eme/sequence-10" class="gnav-drop-item">Séquence 10</a></li>
-        </ul>
-      </li>
-
-      <!-- 3ème dropdown -->
-      <li class="gnav-item gnav-has-dropdown">
-        <a href="/3eme" class="gnav-link">
-          3ème
-          <svg class="gnav-caret" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.5">
-            <path d="M1 1l4 4 4-4"/>
-          </svg>
-        </a>
-        <ul class="gnav-dropdown" role="list">
-          <li><a href="/3eme/sequence-1" class="gnav-drop-item">Séquence 1</a></li>
-          <li><a href="/3eme/sequence-2" class="gnav-drop-item">Séquence 2</a></li>
-          <li><a href="/3eme/sequence-3" class="gnav-drop-item">Séquence 3</a></li>
-          <li><a href="/3eme/sequence-4" class="gnav-drop-item">Séquence 4</a></li>
-          <li><a href="/3eme/sequence-5" class="gnav-drop-item">Séquence 5</a></li>
-          <li><a href="/3eme/sequence-6" class="gnav-drop-item">Séquence 6</a></li>
-          <li><a href="/3eme/sequence-7" class="gnav-drop-item">Séquence 7</a></li>
-          <li><a href="/3eme/sequence-8" class="gnav-drop-item">Séquence 8</a></li>
-          <li><a href="/3eme/sequence-9" class="gnav-drop-item">Séquence 9</a></li>
-          <li><a href="/3eme/sequence-10" class="gnav-drop-item">Séquence 10</a></li>
-        </ul>
-      </li>
-
-      <!-- Liens simples -->
-      <li class="gnav-item">
-        <a href="/3eme/brevet" class="gnav-link">Brevet</a>
-      </li>
-      <li class="gnav-item">
-        <a href="/3eme/revisions" class="gnav-link">Révisions</a>
-      </li>
-      <li class="gnav-item">
-        <a href="/glossaire" class="gnav-link">Glossaire</a>
-      </li>
-      <li class="gnav-item">
-        <a href="/materiel-recommande" class="gnav-link">Matériel</a>
-      </li>
-    </ul>
-
-    <!-- Actions (dyslexie + thème) -->
     <div class="gnav-actions">
-      <button
-        id="dyslexic-toggle"
-        class="gnav-dys-btn"
-        aria-label="Activer le mode dyslexique"
-        aria-pressed="false"
-        title="Mode Dyslexique"
-      >
-        <span>Aa</span><span class="gnav-dys-label"> Dyslexie</span>
+      <button class="gnav-btn gnav-search-btn" id="gnav-search-btn" type="button" aria-label="Rechercher"
+        aria-expanded="false" aria-controls="gnav-search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
       </button>
-
-      <button id="theme-toggle" class="gnav-theme-btn" aria-label="Basculer thème clair/sombre" title="Changer le thème">
-        <!-- soleil -->
-        <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
-          fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <button id="dyslexic-toggle" class="gnav-btn gnav-dys-btn" type="button" aria-label="Activer le mode dyslexique"
+        aria-pressed="false" title="Mode Dyslexique">
+        <span aria-hidden="true">Aa</span>
+      </button>
+      <button id="theme-toggle" class="gnav-btn gnav-theme-btn" type="button" aria-label="Basculer thème clair/sombre" title="Changer le thème">
+        <svg class="sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="5"></circle>
           <line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line>
           <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
           <line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line>
           <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
         </svg>
-        <!-- lune -->
-        <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
-          fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg class="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
         </svg>
       </button>
+      <button class="gnav-btn gnav-burger" id="gnav-burger" type="button" aria-label="Ouvrir le menu"
+        aria-expanded="false" aria-controls="gnav-mobile">
+        <span></span><span></span><span></span>
+      </button>
     </div>
-
-    <!-- Burger (mobile) -->
-    <button class="gnav-burger" id="gnav-burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="gnav-mobile">
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
   </div>
 
-  <!-- Menu mobile -->
-  <div class="gnav-mobile" id="gnav-mobile" aria-hidden="true">
+  <!-- Menu mobile et tablette (< 1100 px) -->
+  <nav class="gnav-mobile" id="gnav-mobile" aria-label="Menu" hidden>
     <ul role="list">
-      <li><a href="/" class="gnav-mobile-link">🏠 Accueil</a></li>
-
-      <li class="gnav-mobile-group">
-        <button class="gnav-mobile-toggle" aria-expanded="false">5ème <svg class="gnav-caret" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l4 4 4-4"/></svg></button>
-        <ul class="gnav-mobile-sub">
-          <li><a href="/5eme" class="gnav-mobile-sub-link">↳ Vue d'ensemble</a></li>
-          <li><a href="/5eme/sequence-1" class="gnav-mobile-sub-link">Séquence 1</a></li>
-          <li><a href="/5eme/sequence-2" class="gnav-mobile-sub-link">Séquence 2</a></li>
-          <li><a href="/5eme/sequence-3" class="gnav-mobile-sub-link">Séquence 3</a></li>
-          <li><a href="/5eme/sequence-4" class="gnav-mobile-sub-link">Séquence 4</a></li>
-          <li><a href="/5eme/sequence-5" class="gnav-mobile-sub-link">Séquence 5</a></li>
-          <li><a href="/5eme/sequence-6" class="gnav-mobile-sub-link">Séquence 6</a></li>
-          <li><a href="/5eme/sequence-7" class="gnav-mobile-sub-link">Séquence 7</a></li>
-        </ul>
-      </li>
-
-      <li class="gnav-mobile-group">
-        <button class="gnav-mobile-toggle" aria-expanded="false">4ème <svg class="gnav-caret" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l4 4 4-4"/></svg></button>
-        <ul class="gnav-mobile-sub">
-          <li><a href="/4eme" class="gnav-mobile-sub-link">↳ Vue d'ensemble</a></li>
-          <li><a href="/4eme/sequence-1" class="gnav-mobile-sub-link">Séquence 1</a></li>
-          <li><a href="/4eme/sequence-2" class="gnav-mobile-sub-link">Séquence 2</a></li>
-          <li><a href="/4eme/sequence-3" class="gnav-mobile-sub-link">Séquence 3</a></li>
-          <li><a href="/4eme/sequence-4" class="gnav-mobile-sub-link">Séquence 4</a></li>
-          <li><a href="/4eme/sequence-5" class="gnav-mobile-sub-link">Séquence 5</a></li>
-          <li><a href="/4eme/sequence-6" class="gnav-mobile-sub-link">Séquence 6</a></li>
-          <li><a href="/4eme/sequence-7" class="gnav-mobile-sub-link">Séquence 7</a></li>
-          <li><a href="/4eme/sequence-8" class="gnav-mobile-sub-link">Séquence 8</a></li>
-          <li><a href="/4eme/sequence-9" class="gnav-mobile-sub-link">Séquence 9</a></li>
-          <li><a href="/4eme/sequence-10" class="gnav-mobile-sub-link">Séquence 10</a></li>
-        </ul>
-      </li>
-
-      <li class="gnav-mobile-group">
-        <button class="gnav-mobile-toggle" aria-expanded="false">3ème <svg class="gnav-caret" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l4 4 4-4"/></svg></button>
-        <ul class="gnav-mobile-sub">
-          <li><a href="/3eme" class="gnav-mobile-sub-link">↳ Vue d'ensemble</a></li>
-          <li><a href="/3eme/sequence-1" class="gnav-mobile-sub-link">Séquence 1</a></li>
-          <li><a href="/3eme/sequence-2" class="gnav-mobile-sub-link">Séquence 2</a></li>
-          <li><a href="/3eme/sequence-3" class="gnav-mobile-sub-link">Séquence 3</a></li>
-          <li><a href="/3eme/sequence-4" class="gnav-mobile-sub-link">Séquence 4</a></li>
-          <li><a href="/3eme/sequence-5" class="gnav-mobile-sub-link">Séquence 5</a></li>
-          <li><a href="/3eme/sequence-6" class="gnav-mobile-sub-link">Séquence 6</a></li>
-          <li><a href="/3eme/sequence-7" class="gnav-mobile-sub-link">Séquence 7</a></li>
-          <li><a href="/3eme/sequence-8" class="gnav-mobile-sub-link">Séquence 8</a></li>
-          <li><a href="/3eme/sequence-9" class="gnav-mobile-sub-link">Séquence 9</a></li>
-          <li><a href="/3eme/sequence-10" class="gnav-mobile-sub-link">Séquence 10</a></li>
-        </ul>
-      </li>
-
-      <li><a href="/3eme/brevet" class="gnav-mobile-link">Brevet</a></li>
-      <li><a href="/3eme/revisions" class="gnav-mobile-link">Révisions</a></li>
-      <li><a href="/glossaire" class="gnav-mobile-link">Glossaire</a></li>
-      <li><a href="/materiel-recommande" class="gnav-mobile-link">Matériel</a></li>
+      <li><a href="/" class="gnav-mobile-link" aria-current={path === '/' ? 'page' : undefined}>Accueil</a></li>
+      {NAV_LEVELS.map((lv) => (
+        <li class="gnav-mobile-group" data-level={lv.slug}>
+          <button class="gnav-mobile-toggle" type="button" aria-expanded="false" aria-controls={`gnav-m-${lv.slug}`}>
+            <span class="gnav-key" aria-hidden="true"></span>{lv.label}
+            <svg class="gnav-caret" viewBox="0 0 10 6" width="10" height="6" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1l4 4 4-4" /></svg>
+          </button>
+          <ul class="gnav-mobile-sub" id={`gnav-m-${lv.slug}`} role="list" hidden>
+            <li><a href={`/${lv.slug}/`} class="gnav-mobile-sub-link">Vue d'ensemble</a></li>
+            {seqs(lv.sequences).map((n) => (
+              <li><a href={`/${lv.slug}/sequence-${n}/`} class="gnav-mobile-sub-link"><span class="gnav-drop-ref">S{String(n).padStart(2, '0')}</span>Séquence {n}</a></li>
+            ))}
+            {lv.slug === '3eme' && TOOLS_3EME.map((t) => (
+              <li><a href={t.href} class="gnav-mobile-sub-link">{t.label}</a></li>
+            ))}
+          </ul>
+        </li>
+      ))}
+      {NAV_LINKS_MOBILE.map((l) => (
+        <li><a href={l.href} class="gnav-mobile-link" aria-current={isCurrent(l.href) ? 'page' : undefined}>{l.label}</a></li>
+      ))}
     </ul>
-  </div>
-</nav>
+    <p class="gnav-mobile-title">Liens utiles</p>
+    <ul role="list" class="gnav-mobile-ext">
+      {EXTERNAL_LINKS.map((e) => (
+        <li>
+          <a href={e.href} target="_blank" rel="noopener noreferrer" class="gnav-mobile-link" aria-label={e.ariaLabel}>
+            {e.label} <span aria-hidden="true">↗</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</header>
 
 <style>
-  /* ── Barre principale ── */
-  .global-nav {
+  /* ═══ Refonte « Atelier lumineux » — barre d'accès rapide + en-tête blanc ═══ */
+
+  /* ── Barre d'accès rapide (identité du site en ligne) : défile avec la page ── */
+  .quick-bar {
+    background: #111827;
+    padding: 6px 1rem;
+  }
+  .quick-bar-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--sp-2);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .quick-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 32px;
+    padding: 3px 12px 3px 4px;
+    border-radius: var(--radius-pill);
+    color: #ffffff;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: transform var(--t-fast) var(--ease-out), filter var(--t-fast);
+  }
+  .quick-btn:hover { transform: translateY(-1px); filter: brightness(1.12); }
+  .quick-btn:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
+  .quick-btn--college  { background: #1D4ED8; }  /* blanc : 6,7:1 */
+  .quick-btn--pcn      { background: #6D28D9; }  /* 7,1:1 */
+  .quick-btn--academie { background: #047857; }  /* 5,5:1 */
+  .quick-logo-wrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 24px;
+    padding: 2px 5px;
+    background: #ffffff;
+    border-radius: var(--radius-pill);
+  }
+  .quick-logo { height: 16px; width: auto; max-width: 48px; object-fit: contain; }
+
+  /* ── En-tête collant ── */
+  .site-header {
     position: sticky;
     top: 0;
     z-index: 200;
-    background: white;
-    border-bottom: 1px solid #e2e8f0;
-    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.08);
+    background: color-mix(in srgb, var(--surface) 94%, transparent);
+    border-bottom: 1px solid var(--rule);
+    box-shadow: var(--shadow-sm);
   }
-
-  :global([data-theme="dark"]) .global-nav {
-    background: #0f172a;
-    border-bottom-color: #334155;
+  @supports (backdrop-filter: blur(8px)) {
+    .site-header { backdrop-filter: saturate(1.4) blur(8px); }
   }
-
   .gnav-inner {
-    max-width: 1200px;
+    max-width: 1280px;
     margin: 0 auto;
-    padding: 0 1.5rem;
-    height: 48px;
+    padding: 0 2rem;
+    height: 64px;
     display: flex;
     align-items: center;
-    gap: 1.5rem;
+    gap: var(--sp-4);
   }
 
-  /* ── Accueil ── */
-  .gnav-home {
+  /* ── Marque ── */
+  .gnav-brand {
     display: flex;
     align-items: center;
-    gap: 0.35rem;
-    color: var(--primary);
-    font-weight: 700;
-    font-size: 0.875rem;
+    gap: var(--sp-3);
+    color: var(--title);
     text-decoration: none;
+    font-weight: 800;
+    font-size: 1rem;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
     flex-shrink: 0;
-    transition: color 0.2s;
+    min-height: 44px;
   }
-  .gnav-home:hover { color: var(--primary-dark); }
-  .gnav-home-icon { width: 1.1em; height: 1.1em; flex-shrink: 0; }
+  .gnav-mark {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    flex: none;
+    border-radius: 11px;
+    background: var(--brand-grad);
+    color: #ffffff;
+    font-size: 1.25rem;
+    box-shadow: 0 4px 10px -2px rgba(67, 56, 202, 0.45);
+  }
+  .gnav-brand-short { display: none; }
 
-  /* ── Liste desktop ── */
+  /* ── Liens ordinateur ── */
+  .gnav-desktop { flex: 1; min-width: 0; }
   .gnav-links {
     display: flex;
     align-items: center;
-    gap: 0.25rem;
+    gap: 2px;
     list-style: none;
     margin: 0;
     padding: 0;
-    flex: 1;
   }
-
-  .gnav-item { position: relative; }
-
+  .gnav-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    border-radius: var(--radius-pill);
+    transition: background-color var(--t-fast);
+  }
   .gnav-link {
     display: flex;
     align-items: center;
-    gap: 0.2rem;
-    padding: 0.35rem 0.65rem;
-    color: #374151;
-    font-size: 0.875rem;
+    gap: var(--sp-2);
+    height: 40px;
+    padding: 0 14px;
+    color: var(--ink);
+    font-size: 0.9375rem;
     font-weight: 600;
     text-decoration: none;
-    border-radius: 0.4rem;
-    transition: background 0.15s, color 0.15s;
+    border-radius: var(--radius-pill);
     white-space: nowrap;
+    transition: background-color var(--t-fast), color var(--t-fast);
   }
-  .gnav-link:hover {
-    background: #f1f5f9;
-    color: var(--primary);
-  }
-  :global([data-theme="dark"]) .gnav-link { color: #cbd5e1; }
-  :global([data-theme="dark"]) .gnav-link:hover { background: #1e293b; color: #93c5fd; }
-
-  .gnav-caret {
+  .gnav-has-dropdown .gnav-link { padding-right: 2px; }
+  .gnav-item:not(.gnav-has-dropdown) .gnav-link:hover,
+  .gnav-has-dropdown:hover { background: var(--hover); }
+  .gnav-link[aria-current='page'] { color: var(--level-ink, var(--title)); }
+  .gnav-item:not(.gnav-has-dropdown) .gnav-link[aria-current='page'] { background: var(--hover); }
+  .gnav-has-dropdown:has(.gnav-link[aria-current='page']) { background: var(--level-soft); }
+  .gnav-key {
+    display: inline-block;
     width: 10px;
-    height: 6px;
-    flex-shrink: 0;
-    transition: transform 0.2s;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--level);
+    box-shadow: 0 0 0 3px var(--level-soft);
+    flex: none;
   }
+  .gnav-sub-toggle {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 40px;
+    padding: 0 6px 0 0;
+    border: 0;
+    border-radius: 0 var(--radius-pill) var(--radius-pill) 0;
+    background: transparent;
+    color: var(--graphite);
+    cursor: pointer;
+  }
+  .gnav-sub-toggle:hover { color: var(--ink); }
+  .gnav-sub-toggle svg { transition: transform var(--t-fast); }
+  .gnav-sub-toggle[aria-expanded='true'] svg,
+  .gnav-has-dropdown:hover .gnav-sub-toggle svg { transform: rotate(180deg); }
 
-  /* ── Dropdown ── */
+  /* ── Liste des séquences (survol ou bouton) ── */
   .gnav-dropdown {
     display: none;
     position: absolute;
-    top: 100%;
+    top: calc(100% + 6px);
     left: 0;
-    background: white;
-    border: 1px solid #e2e8f0;
-    border-radius: 0.6rem;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
-    padding: 0.4rem 0;
-    padding-top: 10px;
-    min-width: 160px;
-    list-style: none;
+    min-width: 240px;
     margin: 0;
+    padding: var(--sp-2);
+    list-style: none;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
     z-index: 300;
   }
-
-  :global([data-theme="dark"]) .gnav-dropdown {
-    background: #1e293b;
-    border-color: #334155;
-  }
-
+  /* pont invisible : le survol ne se perd pas entre le lien et la liste */
+  .gnav-dropdown::before { content: ''; position: absolute; left: 0; right: 0; top: -8px; height: 8px; }
   .gnav-has-dropdown:hover .gnav-dropdown,
-  .gnav-has-dropdown:focus-within .gnav-dropdown {
-    display: block;
-  }
-
-  .gnav-has-dropdown:hover .gnav-caret {
-    transform: rotate(180deg);
-  }
-
+  .gnav-sub-toggle[aria-expanded='true'] + .gnav-dropdown { display: block; }
   .gnav-drop-item {
-    display: block;
-    padding: 0.45rem 1rem;
-    color: #374151;
-    font-size: 0.825rem;
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    padding: var(--sp-2) var(--sp-3);
+    border-radius: var(--radius);
+    color: var(--ink);
+    font-size: 0.9375rem;
     font-weight: 500;
     text-decoration: none;
-    transition: background 0.15s, color 0.15s;
   }
-  .gnav-drop-item:hover {
-    background: #f1f5f9;
-    color: var(--primary);
+  .gnav-drop-item:hover { background: var(--level-soft); color: var(--level-ink); }
+  .gnav-drop-ref {
+    display: inline-grid;
+    place-items: center;
+    min-width: 2.6em;
+    height: 24px;
+    padding: 0 6px;
+    border-radius: var(--radius-pill);
+    background: var(--level-soft);
+    color: var(--level-ink);
+    font-size: 0.75rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
   }
-  :global([data-theme="dark"]) .gnav-drop-item { color: #cbd5e1; }
-  :global([data-theme="dark"]) .gnav-drop-item:hover { background: #0f172a; color: #93c5fd; }
+  .gnav-drop-sep {
+    margin-top: var(--sp-2);
+    padding-top: var(--sp-2);
+    border-top: 1px solid var(--rule);
+  }
 
-  /* ── Actions (dyslexie + thème) ── */
+  /* ── Recherche ── */
+  .gnav-search {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 230px;
+    flex-shrink: 0;
+    margin-left: auto;
+  }
+  .gnav-search :global(astro-island) { display: block; width: 100%; }
+  .gnav-search :global(.search-container) {
+    position: static;
+    margin: 0;
+    border: 0;
+    padding: 0;
+    backdrop-filter: none;
+    background: transparent;
+    box-shadow: none;
+  }
+  .gnav-search :global(.search-wrapper) {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+  .gnav-search :global(.search-icon) {
+    left: 14px;
+    width: 16px;
+    height: 16px;
+    color: var(--muted);
+  }
+  .gnav-search :global(.search-input) {
+    height: 40px;
+    padding: 0 36px 0 38px;
+    font-size: 0.9375rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-pill);
+    background: var(--surface-2);
+    color: var(--ink);
+    box-shadow: none;
+  }
+  .gnav-search :global(.search-input::placeholder) { color: var(--muted); }
+  .gnav-search :global(.search-input:hover:not(:focus)) { border-color: var(--rule-strong); box-shadow: none; }
+  .gnav-search :global(.search-input:focus) { border-color: var(--focus); background: var(--surface); box-shadow: 0 0 0 4px color-mix(in srgb, var(--focus) 18%, transparent); }
+  .gnav-search :global(.search-input:focus-visible) { outline: 2px solid var(--focus); outline-offset: 1px; }
+  .gnav-search :global(.search-clear) { right: 8px; width: 24px; height: 24px; }
+  .gnav-search :global(.search-results) {
+    top: calc(100% + 8px);
+    left: auto;
+    right: 0;
+    width: min(440px, 92vw);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--rule);
+  }
+
+  /* ── Boutons d'action ── */
   .gnav-actions {
     display: flex;
     align-items: center;
-    gap: 0.35rem;
-    margin-left: auto;
+    gap: var(--sp-2);
     flex-shrink: 0;
   }
-
-  .gnav-dys-btn {
-    display: flex;
-    align-items: center;
-    gap: 0.2rem;
-    padding: 0 0.55rem;
-    height: 2rem;
-    background: #f3f4f6;
-    border: 1px solid #d1d5db;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 0.75rem;
-    font-weight: 600;
-    color: #374151;
-    white-space: nowrap;
-    transition: all 0.2s;
-  }
-  .gnav-dys-btn:hover { background: #e5e7eb; }
-  .gnav-dys-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
-  :global([data-theme="dark"]) .gnav-dys-btn { background: #1e293b; border-color: #475569; color: #f1f5f9; }
-  :global([data-theme="dark"]) .gnav-dys-btn.active { background: #3b82f6; border-color: #3b82f6; }
-
-  .gnav-dys-label { display: inline; }
-  @media (max-width: 560px) { .gnav-dys-label { display: none; } }
-
-  .gnav-theme-btn {
+  .gnav-btn {
     position: relative;
-    width: 2rem;
-    height: 2rem;
-    border-radius: 50%;
-    background: var(--primary);
-    border: none;
+    display: grid;
+    place-items: center;
+    height: 40px;
+    min-width: 40px;
+    padding: 0 12px;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+    color: var(--ink);
+    font: 700 0.875rem var(--font-sans);
     cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.2s;
-    flex-shrink: 0;
+    transition: background-color var(--t-fast), border-color var(--t-fast), transform var(--t-fast);
   }
-  .gnav-theme-btn:hover { transform: scale(1.1); }
-
+  .gnav-btn:hover { background: var(--hover); border-color: var(--rule-strong); }
+  .gnav-dys-btn { white-space: nowrap; }
+  .gnav-dys-btn.active,
+  .gnav-dys-btn[aria-pressed='true'] { background: var(--title); border-color: var(--title); color: var(--surface); }
+  /* Thème : bouton rond bleu (identité du site en ligne) */
+  .gnav-theme-btn { padding: 0; width: 40px; background: #2563EB; border-color: #2563EB; color: #ffffff; }
+  .gnav-theme-btn:hover { background: #1D4ED8; border-color: #1D4ED8; }
+  :global([data-theme='dark']) .gnav-theme-btn { background: #4338CA; border-color: #4338CA; }
   .gnav-theme-btn .sun-icon,
-  .gnav-theme-btn .moon-icon {
-    position: absolute;
-    color: white;
-    transition: all 0.3s ease;
-  }
-  .gnav-theme-btn .sun-icon  { opacity: 1; transform: rotate(0deg); }
+  .gnav-theme-btn .moon-icon { position: absolute; transition: opacity var(--t-open), transform var(--t-open); }
+  .gnav-theme-btn .sun-icon { opacity: 1; transform: rotate(0deg); }
   .gnav-theme-btn .moon-icon { opacity: 0; transform: rotate(-90deg); }
-  :global([data-theme="dark"]) .gnav-theme-btn .sun-icon  { opacity: 0; transform: rotate(90deg); }
-  :global([data-theme="dark"]) .gnav-theme-btn .moon-icon { opacity: 1; transform: rotate(0deg); }
-
-  /* ── Burger ── */
+  :global([data-theme='dark']) .gnav-theme-btn .sun-icon { opacity: 0; transform: rotate(90deg); }
+  :global([data-theme='dark']) .gnav-theme-btn .moon-icon { opacity: 1; transform: rotate(0deg); }
+  .gnav-search-btn,
+  .gnav-burger { display: none; }
   .gnav-burger {
-    display: none;
-    flex-direction: column;
-    gap: 5px;
-    padding: 0.4rem;
-    background: none;
-    border: none;
-    cursor: pointer;
-    margin-left: auto;
-    border-radius: 0.4rem;
+    padding: 0;
+    gap: 4px;
+    align-content: center;
   }
   .gnav-burger span {
     display: block;
-    width: 22px;
+    width: 18px;
     height: 2px;
-    background: #374151;
     border-radius: 2px;
-    transition: all 0.25s;
+    background: currentColor;
+    transition: transform var(--t-open), opacity var(--t-open);
   }
-  :global([data-theme="dark"]) .gnav-burger span { background: #cbd5e1; }
-
-  /* burger animé quand ouvert */
-  .gnav-burger[aria-expanded="true"] span:nth-child(1) {
-    transform: translateY(7px) rotate(45deg);
-  }
-  .gnav-burger[aria-expanded="true"] span:nth-child(2) {
-    opacity: 0;
-  }
-  .gnav-burger[aria-expanded="true"] span:nth-child(3) {
-    transform: translateY(-7px) rotate(-45deg);
-  }
+  .gnav-burger[aria-expanded='true'] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+  .gnav-burger[aria-expanded='true'] span:nth-child(2) { opacity: 0; }
+  .gnav-burger[aria-expanded='true'] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
 
   /* ── Menu mobile ── */
   .gnav-mobile {
-    display: none;
-    border-top: 1px solid #e2e8f0;
-    padding: 0.75rem 1rem 1rem;
-    background: white;
-    max-height: 70vh;
+    border-top: 1px solid var(--rule);
+    background: var(--surface);
+    padding: var(--sp-3) 1rem var(--sp-5);
+    max-height: calc(100vh - 56px);
     overflow-y: auto;
   }
-  :global([data-theme="dark"]) .gnav-mobile {
-    background: #0f172a;
-    border-top-color: #334155;
-  }
-  .gnav-mobile[aria-hidden="false"] { display: block; }
-
-  .gnav-mobile > ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0.15rem;
-  }
-
-  .gnav-mobile-link {
-    display: block;
-    padding: 0.55rem 0.75rem;
-    color: #374151;
-    font-size: 0.9rem;
-    font-weight: 600;
-    text-decoration: none;
-    border-radius: 0.4rem;
-    transition: background 0.15s;
-  }
-  .gnav-mobile-link:hover { background: #f1f5f9; color: var(--primary); }
-  :global([data-theme="dark"]) .gnav-mobile-link { color: #cbd5e1; }
-  :global([data-theme="dark"]) .gnav-mobile-link:hover { background: #1e293b; }
-
+  .gnav-mobile[hidden] { display: none; }
+  .gnav-mobile ul { list-style: none; margin: 0; padding: 0; }
+  .gnav-mobile-link,
   .gnav-mobile-toggle {
-    width: 100%;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    padding: 0.55rem 0.75rem;
-    background: none;
-    border: none;
-    cursor: pointer;
-    color: #374151;
-    font-size: 0.9rem;
-    font-weight: 600;
-    border-radius: 0.4rem;
-    transition: background 0.15s;
-  }
-  .gnav-mobile-toggle:hover { background: #f1f5f9; color: var(--primary); }
-  :global([data-theme="dark"]) .gnav-mobile-toggle { color: #cbd5e1; }
-  :global([data-theme="dark"]) .gnav-mobile-toggle:hover { background: #1e293b; }
-
-  .gnav-mobile-toggle[aria-expanded="true"] .gnav-caret {
-    transform: rotate(180deg);
-  }
-
-  .gnav-mobile-sub {
-    list-style: none;
-    margin: 0;
-    padding: 0 0 0 1rem;
-    display: none;
-  }
-  .gnav-mobile-sub.is-open { display: block; }
-
-  .gnav-mobile-sub-link {
-    display: block;
-    padding: 0.4rem 0.75rem;
-    color: #64748b;
-    font-size: 0.85rem;
-    font-weight: 500;
+    gap: var(--sp-3);
+    width: 100%;
+    min-height: 48px;
+    padding: 0 var(--sp-3);
+    border: 0;
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--ink);
+    font: 600 1rem var(--font-sans);
+    text-align: left;
     text-decoration: none;
-    border-radius: 0.4rem;
-    transition: background 0.15s;
+    cursor: pointer;
   }
-  .gnav-mobile-sub-link:hover { background: #f1f5f9; color: var(--primary); }
-  :global([data-theme="dark"]) .gnav-mobile-sub-link { color: #94a3b8; }
-  :global([data-theme="dark"]) .gnav-mobile-sub-link:hover { background: #1e293b; }
+  .gnav-mobile-link:hover,
+  .gnav-mobile-toggle:hover { background: var(--hover); }
+  .gnav-mobile-link[aria-current='page'] { background: var(--hover); color: var(--title); }
+  .gnav-mobile-toggle .gnav-caret { margin-left: auto; transition: transform var(--t-fast); }
+  .gnav-mobile-toggle[aria-expanded='true'] { background: var(--level-soft); color: var(--level-ink); }
+  .gnav-mobile-toggle[aria-expanded='true'] .gnav-caret { transform: rotate(180deg); }
+  .gnav-mobile-sub { padding: var(--sp-1) 0 var(--sp-2) var(--sp-4) !important; }
+  .gnav-mobile-sub[hidden] { display: none; }
+  .gnav-mobile-sub-link {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    min-height: 44px;
+    padding: 0 var(--sp-2);
+    border-radius: var(--radius);
+    color: var(--ink);
+    font-size: 0.9375rem;
+    text-decoration: none;
+  }
+  .gnav-mobile-sub-link:hover { background: var(--level-soft); }
+  .gnav-mobile-title {
+    margin: var(--sp-4) 0 var(--sp-1);
+    padding: var(--sp-3) var(--sp-3) 0;
+    border-top: 1px solid var(--rule);
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--title);
+  }
 
-  /* ── Responsive ── */
-  @media (max-width: 768px) {
-    .gnav-links { display: none; }
-    .gnav-burger { display: flex; }
+  /* ── Tablette et mobile : menu repliable, recherche sur demande ── */
+  @media (max-width: 1099px) {
+    .gnav-desktop { display: none; }
+    .gnav-inner { height: 60px; padding: 0 1rem; gap: var(--sp-3); }
+    .gnav-brand { margin-right: auto; }
+    .gnav-brand-full { display: none; }
+    .gnav-brand-short { display: inline; }
+    .gnav-search-btn,
+    .gnav-burger { display: grid; }
+    .gnav-search {
+      display: none;
+      margin-left: 0;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      width: auto;
+      padding: var(--sp-3) 1rem;
+      background: var(--surface);
+      border-bottom: 1px solid var(--rule);
+      box-shadow: var(--shadow-md);
+    }
+    .gnav-search.is-open { display: block; }
+    .gnav-search :global(.search-results) { left: 0; right: 0; width: auto; }
+  }
+  @media (max-width: 480px) {
+    .quick-bar { padding: 5px 0.5rem; }
+    .quick-btn { padding: 3px 10px 3px 3px; gap: 5px; font-size: 0.75rem; }
+    .quick-logo-wrap { padding: 2px 4px; }
+  }
+  @media (max-width: 420px) {
+    .quick-btn-label { display: none; }
+    .quick-btn { padding: 3px 10px 3px 3px; }
+    .gnav-brand-short { display: none; }
+    .gnav-actions { gap: var(--sp-1); }
+  }
+  /* Petits ordinateurs : marque réduite au logo (nom accessible conservé) */
+  @media (min-width: 1100px) and (max-width: 1299px) {
+    .gnav-brand-full { display: none; }
+    .gnav-search { width: 200px; }
   }
 </style>
 
 <script>
   function initGlobalNav() {
+    const header = document.getElementById('global-nav');
     const burger = document.getElementById('gnav-burger');
     const mobile = document.getElementById('gnav-mobile');
+    const searchBtn = document.getElementById('gnav-search-btn');
+    const search = document.getElementById('gnav-search');
+    if (!header || header.dataset.ready) return;
+    header.dataset.ready = '1';
+
+    const setMenu = (open: boolean) => {
+      burger?.setAttribute('aria-expanded', String(open));
+      burger?.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+      if (mobile) mobile.hidden = !open;
+    };
+    const setSearch = (open: boolean) => {
+      searchBtn?.setAttribute('aria-expanded', String(open));
+      search?.classList.toggle('is-open', open);
+      if (open) search?.querySelector<HTMLInputElement>('input')?.focus();
+    };
+    const closeDropdowns = (except?: Element) => {
+      header.querySelectorAll<HTMLButtonElement>('.gnav-sub-toggle[aria-expanded="true"]').forEach((b) => {
+        if (b !== except) b.setAttribute('aria-expanded', 'false');
+      });
+    };
 
     burger?.addEventListener('click', () => {
-      const isOpen = burger.getAttribute('aria-expanded') === 'true';
-      burger.setAttribute('aria-expanded', String(!isOpen));
-      mobile?.setAttribute('aria-hidden', String(isOpen));
+      const open = burger.getAttribute('aria-expanded') !== 'true';
+      setMenu(open);
+      if (open) setSearch(false);
+    });
+    searchBtn?.addEventListener('click', () => {
+      const open = searchBtn.getAttribute('aria-expanded') !== 'true';
+      setSearch(open);
+      if (open) setMenu(false);
     });
 
-    // Sous-menus mobiles
-    document.querySelectorAll<HTMLButtonElement>('.gnav-mobile-toggle').forEach(btn => {
+    // Listes de séquences (ordinateur) : bouton dédié, utilisable au clavier
+    header.querySelectorAll<HTMLButtonElement>('.gnav-sub-toggle').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const isOpen = btn.getAttribute('aria-expanded') === 'true';
-        btn.setAttribute('aria-expanded', String(!isOpen));
-        const sub = btn.nextElementSibling as HTMLElement | null;
-        sub?.classList.toggle('is-open', !isOpen);
+        const open = btn.getAttribute('aria-expanded') !== 'true';
+        closeDropdowns(btn);
+        btn.setAttribute('aria-expanded', String(open));
+        if (open) btn.nextElementSibling?.querySelector<HTMLAnchorElement>('a')?.focus();
+      });
+    });
+    header.querySelectorAll('.gnav-has-dropdown').forEach((item) => {
+      item.addEventListener('focusout', (e) => {
+        if (!item.contains((e as FocusEvent).relatedTarget as Node)) {
+          item.querySelector('.gnav-sub-toggle')?.setAttribute('aria-expanded', 'false');
+        }
       });
     });
 
-    // Fermer si clic hors menu
+    // Sous-menus mobiles
+    header.querySelectorAll<HTMLButtonElement>('.gnav-mobile-toggle').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const open = btn.getAttribute('aria-expanded') !== 'true';
+        btn.setAttribute('aria-expanded', String(open));
+        const sub = document.getElementById(btn.getAttribute('aria-controls') || '');
+        if (sub) sub.hidden = !open;
+      });
+    });
+
+    // Échap : referme ce qui est ouvert et rend le focus au bouton d'origine
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      const openToggle = header.querySelector<HTMLButtonElement>('.gnav-sub-toggle[aria-expanded="true"]');
+      if (openToggle) { closeDropdowns(); openToggle.focus(); return; }
+      if (burger?.getAttribute('aria-expanded') === 'true') { setMenu(false); burger.focus(); return; }
+      if (searchBtn?.getAttribute('aria-expanded') === 'true' && getComputedStyle(searchBtn).display !== 'none') {
+        setSearch(false); searchBtn.focus();
+      }
+    });
+
+    // Clic hors de l'en-tête : tout refermer
     document.addEventListener('click', (e) => {
-      const nav = document.getElementById('global-nav');
-      if (!nav?.contains(e.target as Node)) {
-        burger?.setAttribute('aria-expanded', 'false');
-        mobile?.setAttribute('aria-hidden', 'true');
+      if (!header.contains(e.target as Node)) {
+        setMenu(false);
+        closeDropdowns();
+        if (searchBtn && getComputedStyle(searchBtn).display !== 'none') setSearch(false);
       }
     });
   }

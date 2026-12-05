@@ -1,8 +1,8 @@
 ---
 import Layout from './Layout.astro';
-import BrevetNavButton from '../components/Brevet/BrevetNavButton.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
 import GoogleAd from '../components/GoogleAd.astro';
-import Search from '../components/Search';
+import { getSeoMeta } from '../data/seoMeta';
 
 interface Props {
   title: string;
@@ -11,19 +11,19 @@ interface Props {
 }
 
 const { title, level, description } = Astro.props;
+const seo = getSeoMeta(Astro.url.pathname);
 
-const LEVEL_CONFIG: Record<string, { label: string; color: string; gradient: string }> = {
-  '5eme': { label: '5ème',  color: '#3B82F6', gradient: 'linear-gradient(135deg, #3B82F6, #6366f1)' },
-  '4eme': { label: '4ème',  color: '#10B981', gradient: 'linear-gradient(135deg, #10B981, #0891b2)' },
-  '3eme': { label: '3ème',  color: '#F97316', gradient: 'linear-gradient(135deg, #F97316, #ef4444)' },
-};
-const levelConfig = LEVEL_CONFIG[level] ?? { label: level, color: '#6366f1', gradient: 'linear-gradient(135deg,#6366f1,#8b5cf6)' };
+// Libellé du niveau, utilisé par les données structurées Course (educationalLevel, description).
+// LOT 5, phase 5 : couleurs et dégradés retirés (plus utilisés depuis l'en-tête unique de la phase 2 ;
+// les couleurs de niveau viennent des tokens via data-level).
+const LEVEL_LABELS: Record<string, string> = { '5eme': '5ème', '4eme': '4ème', '3eme': '3ème' };
+const levelConfig = { label: LEVEL_LABELS[level] ?? level };
 
 // ── Breadcrumbs ──────────────────────────────────────────────
 const SLUG_LABELS: Record<string, string> = {
   '5eme': '5ème', '4eme': '4ème', '3eme': '3ème',
   'brevet': 'Brevet', 'revisions': 'Révisions', 'orientation': 'Orientation',
-  'cours': 'Cours', 'exercices': 'Exercices', 'glossaire': 'Glossaire',
+  'cours': 'Cours', 'glossaire': 'Glossaire',
   'actualites': 'Actualités', 'resources': 'Ressources',
 };
 
@@ -50,7 +50,8 @@ const crumbs: Crumb[] = [{ label: 'Accueil', href: '/' }];
 let accumulated = '';
 for (const seg of pathSegments) {
   accumulated += `/${seg}`;
-  crumbs.push({ label: slugToLabel(seg), href: accumulated });
+  // slash final : même forme que les URL canoniques (évite une redirection 301 par lien)
+  crumbs.push({ label: slugToLabel(seg), href: `${accumulated}/` });
 }
 
 const breadcrumbSchema = JSON.stringify({
@@ -69,128 +70,81 @@ const courseSchema = JSON.stringify({
   "@context": "https://schema.org",
   "@type": "Course",
   "@id": `https://collegelouisemichel.net${Astro.url.pathname}#course`,
-  "name": title,
-  "description": description ?? `Cours de technologie en ${levelConfig.label} au Collège Louise Michel Paris.`,
-  "provider": {
-    "@type": "EducationalOrganization",
-    "@id": "https://collegelouisemichel.net/#organization",
-    "name": "Collège Louise Michel Paris"
-  },
-  "instructor": {
-    "@type": "Person",
-    "@id": "https://collegelouisemichel.net/#person"
-  },
+  "name": seo?.title ?? title,
+  "description": seo?.description ?? description ?? `Cours de technologie en ${levelConfig.label}.`,
+  // Ressource publiée par l'enseignant sur son site personnel (pas par l'établissement).
+  "provider": { "@type": "Person", "@id": "https://collegelouisemichel.net/#person", "name": "M. Bouteba" },
   "educationalLevel": levelConfig.label,
   "isAccessibleForFree": true,
   "inLanguage": "fr-FR",
-  "dateModified": "2026-03-22",
-  "hasCourseInstance": {
-    "@type": "CourseInstance",
-    "courseMode": "online",
-    "inLanguage": "fr-FR",
-    "startDate": "2025-09-01",
-    "endDate": "2026-06-30"
-  },
+  // Pas de hasCourseInstance : ressources en libre accès, sans session datée réelle.
+  // Pas de dateModified figée : la date de modification réelle figure dans le sitemap.
   "educationalAlignment": {
     "@type": "AlignmentObject",
     "alignmentType": "educationalSubject",
-    "targetUrl": "https://eduscol.education.fr/programme-technologie",
-    "targetName": "Programme de technologie — Éducation Nationale française"
+    "targetName": "Programme de technologie — Éducation nationale française"
   },
   "url": `https://collegelouisemichel.net${Astro.url.pathname}`
 });
 ---
 
-<Layout title={title} description={description}>
+<Layout title={title} description={description} breadcrumb={false}>
   <script is:inline type="application/ld+json" set:html={courseSchema}></script>
   <script is:inline type="application/ld+json" set:html={breadcrumbSchema}></script>
-  <main>
-    <!-- Breadcrumb -->
-    <nav class="breadcrumb" aria-label="Fil d'Ariane">
-      <ol>
-        {crumbs.map((c, i) => (
-          <li>
-            {i < crumbs.length - 1
-              ? <a href={c.href}>{c.label}</a>
-              : <span aria-current="page">{c.label}</span>
-            }
-          </li>
-        ))}
-      </ol>
-    </nav>
+  <main data-level={level}>
+    <!-- LOT 5, phase 2 : fil d'Ariane seul, au même emplacement que l'ancienne barre de contexte
+         (la recherche et les raccourcis de 3ème sont passés dans l'en-tête unique). -->
+    <Breadcrumb />
 
-    <nav class="top-nav" data-aos="fade-down">
-      <!-- Rangée 1 : accueil · niveau · recherche -->
-      <div class="nav-row-top">
-        <a href="/" class="home-link">
-          <svg xmlns="http://www.w3.org/2000/svg" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-            <polyline points="9 22 9 12 15 12 15 22"></polyline>
-          </svg>
-          Accueil
-        </a>
-
-        <div class="nav-level-title" style={`--grad: ${levelConfig.gradient}; --color: ${levelConfig.color}`}>
-          <span class="nav-level-badge">{levelConfig.label}</span>
-          <span class="nav-level-label">Technologie</span>
-        </div>
-
-        <div class="nav-search">
-          <Search client:load />
-        </div>
-      </div>
-
-      <!-- Rangée 2 : boutons d'action (compacts) -->
-      <div class="nav-buttons">
-        {level === '3eme' && (
-          <>
-            <a href="/3eme/brevet" class="nav-button">
-              <svg xmlns="http://www.w3.org/2000/svg" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                <polyline points="14 2 14 8 20 8"></polyline>
-                <line x1="16" y1="13" x2="8" y2="13"></line>
-                <line x1="16" y1="17" x2="8" y2="17"></line>
-                <polyline points="10 9 9 9 8 9"></polyline>
-              </svg>
-              Sujet Brevet
-            </a>
-            <a href="/3eme/orientation" class="nav-button">
-              <svg xmlns="http://www.w3.org/2000/svg" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-              </svg>
-              Orientation
-            </a>
-            <a href="/3eme/revisions" class="nav-button">
-              <svg xmlns="http://www.w3.org/2000/svg" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
-                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
-              </svg>
-              Révisions
-            </a>
-            <BrevetNavButton />
-          </>
-        )}
-        {level !== '3eme' && (
-          <a href={`/${level}/exercices`} class="nav-button">
-            <svg xmlns="http://www.w3.org/2000/svg" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-              <polyline points="14 2 14 8 20 8"></polyline>
-              <line x1="16" y1="13" x2="8" y2="13"></line>
-              <line x1="16" y1="17" x2="8" y2="17"></line>
-              <polyline points="10 9 9 9 8 9"></polyline>
-            </svg>
-            Exercices
-          </a>
-        )}
-      </div>
-    </nav>
-
-    <!-- Publicité après la navigation -->
-    <GoogleAd format="auto" lazy={false} className="mb-6" />
+    <!-- Publicité après la navigation : ordinateur uniquement (inchangée) -->
+    <GoogleAd format="auto" lazy={false} className="mb-6" hideOn="mobile" />
 
     <div class="content-wrapper">
       <slot />
+      <!-- Même emplacement en mobile, déplacé sous le début du contenu par le script ci-dessous -->
+      <GoogleAd format="auto" lazy={true} hideOn="desktop" placement="after-first-block" />
     </div>
+
+    <script is:inline>
+      // Mobile (≤ 768 px) : la 1re publicité passe sous le premier bloc de contenu, pour que le
+      // titre et le début du contenu s'affichent d'abord. Exécuté pendant le parsing, avant que
+      // l'annonce ne soit demandée (emplacement « lazy » : chargé quand il approche de l'écran).
+      (function () {
+        var ad = document.querySelector('.content-wrapper > .ad-container[data-ad-placement="after-first-block"]');
+        if (!ad || !window.matchMedia('(max-width: 768px)').matches) return;
+        var wrap = ad.parentElement;
+        var vh = window.innerHeight || 700;
+        var TALL = 1.2 * vh;      // au-delà, le bloc est trop long : on descend à l'intérieur
+        var MIN_INTRO = 250;      // hauteur de contenu minimale affichée avant la publicité
+        var SKIP = /^(SCRIPT|STYLE|TEMPLATE|LINK|NAV|H1|H2|H3|H4|H5|H6)$/;
+        var NO_DESCEND = 'astro-island, form, table, ul, ol, dl, details, figure, picture, iframe, .ad-container';
+        var shown = function (el) { return el.getClientRects().length > 0; };
+        var isBlock = function (el) { var d = getComputedStyle(el).display; return d !== 'inline' && d !== 'none' && d !== 'contents'; };
+
+        var kids = Array.prototype.filter.call(wrap.children, function (el) {
+          return el !== ad && !SKIP.test(el.tagName) && !el.classList.contains('back-button') && shown(el);
+        });
+        var anchor = null;
+        for (var i = 0; i < kids.length; i++) { if (kids[i].offsetHeight >= 120) { anchor = kids[i]; break; } }
+        if (!anchor) return; // aucun bloc de contenu identifiable : on laisse l'emplacement en fin de contenu
+
+        for (var depth = 0; depth < 3 && anchor.offsetHeight > TALL && !anchor.matches(NO_DESCEND); depth++) {
+          var top = anchor.getBoundingClientRect().top;
+          var inner = Array.prototype.filter.call(anchor.children, function (el) {
+            return !/^(SCRIPT|STYLE|TEMPLATE)$/.test(el.tagName) && shown(el) && isBlock(el);
+          });
+          var pick = null;
+          for (var j = 0; j < inner.length; j++) {
+            if (inner[j].getBoundingClientRect().bottom - top >= MIN_INTRO) { pick = inner[j]; break; }
+          }
+          if (!pick) break;
+          // ne jamais séparer un intertitre du texte qui le suit
+          while (pick && /^H[1-6]$/.test(pick.tagName) && pick.nextElementSibling) pick = pick.nextElementSibling;
+          anchor = pick;
+        }
+        anchor.insertAdjacentElement('afterend', ad);
+      })();
+    </script>
 
     <!-- Publicité en fin de page -->
     <GoogleAd format="rectangle" className="mx-auto mt-8 mb-4" />
@@ -198,225 +152,53 @@ const courseSchema = JSON.stringify({
 </Layout>
 
 <style>
-  /* ── Breadcrumb ── */
-  .breadcrumb {
-    margin-bottom: 0.75rem;
-  }
+  /* LOT 5, phase 2 : l'ancienne barre de contexte (fil d'Ariane, badge de niveau, recherche,
+     raccourcis 3ème) est remplacée par <Breadcrumb /> et l'en-tête unique (GlobalNav). */
 
-  .breadcrumb ol {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.25rem;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    font-size: 0.8rem;
-  }
-
-  .breadcrumb li {
-    display: flex;
-    align-items: center;
-  }
-
-  .breadcrumb li + li::before {
-    content: '›';
-    margin-right: 0.25rem;
-    color: #94a3b8;
-  }
-
-  .breadcrumb a {
-    color: #64748b;
-    text-decoration: none;
-    transition: color 0.15s;
-  }
-  .breadcrumb a:hover { color: var(--primary); text-decoration: underline; }
-
-  .breadcrumb span {
-    color: #94a3b8;
-    font-weight: 600;
-  }
-
-  :global([data-theme="dark"]) .breadcrumb a { color: #94a3b8; }
-  :global([data-theme="dark"]) .breadcrumb a:hover { color: #93c5fd; }
-  :global([data-theme="dark"]) .breadcrumb span { color: #64748b; }
-
-  .top-nav {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    padding: 0.9rem 1.5rem;
-    background: white;
-    border-radius: 1rem;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    margin-bottom: 2rem;
-  }
-
-  :global([data-theme="dark"]) .top-nav {
-    background: var(--card-bg);
-    border: 1px solid var(--border-color);
-  }
-
-  /* Rangée 1 */
-  .nav-row-top {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-  }
-
-  .home-link {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    color: var(--primary);
-    text-decoration: none;
-    font-weight: bold;
-    transition: color 0.3s ease;
-    flex-shrink: 0;
-    font-size: 0.9rem;
-  }
-
-  .home-link:hover {
-    color: var(--primary-dark);
-  }
-
-  .nav-level-title {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    flex-shrink: 0;
-  }
-
-  .nav-level-badge {
-    background: var(--grad);
-    color: white;
-    font-size: 1rem;
-    font-weight: 800;
-    padding: 0.25rem 0.75rem;
-    border-radius: 999px;
-    letter-spacing: 0.02em;
-    box-shadow: 0 2px 10px color-mix(in srgb, var(--color) 35%, transparent);
-  }
-
-  .nav-level-label {
-    font-size: 0.95rem;
-    font-weight: 700;
-    color: var(--color);
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-  }
-
-  .nav-search {
-    flex: 1;
-    max-width: 400px;
-    margin-left: auto;
-  }
-
-  .nav-dropdown {
-    position: relative;
-  }
-
-  .nav-dropdown .nav-button {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.75rem 1.5rem;
-    color: white;
-    background: var(--primary);
-    border-radius: 0.5rem;
-    text-decoration: none;
-    transition: all 0.3s ease;
-    cursor: pointer;
-  }
-
-  .nav-dropdown .nav-button:hover {
-    background: var(--primary-dark);
-    transform: translateY(-2px);
-  }
-
-  .dropdown-content {
+  /* Sélecteur entièrement global : Astro ne traite pas :global() à l'intérieur de :has() */
+  :global(.content-wrapper:has(.progress-bar-container) .back-button) {
     display: none;
+  }
+
+  /* ═══ Refonte « Atelier lumineux » : le titre de page (h1, texte et balise inchangés) devient un
+     bandeau aux couleurs du niveau — repère fort de chaque page de classe, séquence et activité. ═══ */
+  :global(main[data-level] > .content-wrapper > h1) {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    margin: 0 0 var(--sp-6);
+    padding: clamp(24px, 3.5vw, 44px) clamp(20px, 4vw, 48px);
+    border-radius: var(--radius-xl);
+    background:
+      radial-gradient(circle at 92% 12%, rgba(255, 255, 255, 0.08) 0%, transparent 38%),
+      var(--level-grad);
+    color: #ffffff;
+    text-align: left;
+    font-size: clamp(1.625rem, 1.1rem + 2vw, 2.5rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    box-shadow: 0 22px 44px -22px color-mix(in srgb, var(--level) 80%, transparent);
+  }
+  /* Anneaux décoratifs (circuits stylisés) dans le coin du bandeau */
+  :global(main[data-level] > .content-wrapper > h1::after) {
+    content: '';
     position: absolute;
-    top: 100%;
-    left: 0;
-    background: white;
-    border-radius: 0.5rem;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    z-index: 1000;
-    min-width: 200px;
+    z-index: -1;
+    right: -70px;
+    bottom: -110px;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    border: 30px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 0 0 30px rgba(255, 255, 255, 0.04);
+    pointer-events: none;
   }
-
-  .dropdown-item {
-    display: block;
-    padding: 0.75rem 1.5rem;
-    color: var(--primary);
-    text-decoration: none;
-    transition: background 0.3s ease;
-  }
-
-  .dropdown-item:hover {
-    background: #f8fafc;
-  }
-
-  .nav-dropdown:hover .dropdown-content {
-    display: block;
-  }
-
-  /* Rangée 2 : boutons compacts */
-  .nav-buttons {
-    display: flex;
-    gap: 0.5rem;
-    flex-wrap: wrap;
-  }
-
-  .nav-button {
-    display: flex;
-    align-items: center;
-    gap: 0.35rem;
-    padding: 0.45rem 0.9rem;
-    color: white;
-    background: var(--primary);
-    border-radius: 0.5rem;
-    text-decoration: none;
-    font-size: 0.82rem;
-    font-weight: 600;
-    transition: all 0.2s ease;
-    white-space: nowrap;
-  }
-
-  .nav-button:hover {
-    background: var(--primary-dark);
-    transform: translateY(-1px);
-  }
-
-  .icon {
-    width: 1em;
-    height: 1em;
-    flex-shrink: 0;
-  }
-
   @media (max-width: 640px) {
-    .top-nav {
-      padding: 0.75rem 1rem;
+    :global(main[data-level] > .content-wrapper > h1) {
+      margin-bottom: var(--sp-5);
+      border-radius: var(--radius-lg);
     }
-
-    .nav-level-title {
-      display: none;
-    }
-
-    .nav-search {
-      max-width: 100%;
-      flex: 1;
-    }
-
-    .nav-buttons {
-      gap: 0.4rem;
-    }
-
-    .nav-button {
-      font-size: 0.78rem;
-      padding: 0.4rem 0.7rem;
-    }
+    :global(main[data-level] > .content-wrapper > h1::after) { width: 160px; height: 160px; right: -50px; bottom: -80px; border-width: 22px; }
   }
-
 </style>

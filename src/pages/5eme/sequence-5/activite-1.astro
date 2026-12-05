@@ -41,7 +41,7 @@ const documents = [
 ---
 
 <ClassLayout title="Activité 1 - Séquence 5 - 5ème" level="5eme">
-  <BackButton href="/5eme/sequence-5" />
+  <BackButton href="/5eme/sequence-5/" />
   <h1>Activité 1 - Comment choisir un objet performant et respectueux de l'environnement ?</h1>
 
   <ActivitySection
@@ -50,7 +50,7 @@ const documents = [
     documents={documents}
     activityNumber={1}
     totalActivities={2}
-    sequenceHref="/5eme/sequence-5"
+    sequenceHref="/5eme/sequence-5/"
     sequenceLabel="Séquence 5 — Choisir un objet technique performant et respectueux de l'environnement"
     retenir={{
       definitions: [
@@ -198,7 +198,7 @@ const documents = [
 <style>
   h1 {
     text-align: center;
-    color: #1e3a8a;
+    color: var(--heading);
     margin-bottom: 2rem;
   }
 
@@ -224,7 +224,7 @@ const documents = [
   .competences-titre {
     font-size: 0.75rem;
     font-weight: 700;
-    color: #64748b;
+    color: var(--graphite); /* LOT 5 : #64748b = 4,4:1 sur #f0f4ff */
     text-transform: uppercase;
     letter-spacing: 0.05em;
     width: 100%;
@@ -237,7 +237,7 @@ const documents = [
   .competence-tag {
     font-size: 0.78rem;
     font-weight: 600;
-    color: #1e3a8a;
+    color: var(--heading);
     background: #dbeafe;
     border-radius: 999px;
     padding: 0.2rem 0.65rem;
@@ -266,7 +266,7 @@ const documents = [
   .section-bloc h3 {
     font-size: 1.05rem;
     font-weight: 800;
-    color: #1e3a8a;
+    color: var(--heading);
     margin-bottom: 0.75rem;
     padding-bottom: 0.35rem;
     border-bottom: 2px solid #dbeafe;
@@ -281,10 +281,10 @@ const documents = [
     margin-top: 0.75rem;
     padding: 0.6rem 0.9rem;
     background: #f1f5fb;
-    border-left: 3px solid #1e3a8a;
+    border-left: 3px solid var(--heading);
     border-radius: 0 0.4rem 0.4rem 0;
     font-size: 0.88rem;
-    color: #1e3a8a;
+    color: var(--heading);
     line-height: 1.6;
   }
 
@@ -311,7 +311,7 @@ const documents = [
   .problematique-box {
     margin-top: 0.75rem;
     padding: 0.75rem 1rem;
-    background: #1e3a8a;
+    background: var(--surface-strong);
     color: #fff;
     border-radius: 0.5rem;
     font-size: 0.9rem;
@@ -321,7 +321,7 @@ const documents = [
   /* ── Niveaux N1-N4 ── */
   .niveau-label {
     font-weight: 700;
-    color: #1e3a8a;
+    color: var(--heading);
     margin: 1rem 0 0.35rem;
     font-size: 0.92rem;
   }
@@ -329,7 +329,7 @@ const documents = [
   .niveau-ressource {
     font-weight: 500;
     font-size: 0.8rem;
-    color: #64748b;
+    color: var(--muted); /* LOT 5 : lisible en clair et en sombre */
   }
 
   /* ── Démarche ── */

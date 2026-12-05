@@ -1,0 +1,32 @@
+---
+/**
+ * LOT F, phase 4 : icône SVG de l'interface (pages Astro). Décorative par défaut (aria-hidden) :
+ * le sens est toujours porté par le texte voisin. Taille en em : suit la taille du texte.
+ */
+import { ICONS, FILLED_ICONS } from '../data/icons';
+
+interface Props {
+  name: string;
+  size?: string;
+  class?: string;
+}
+
+const { name, size = '1em', class: className } = Astro.props;
+const filled = FILLED_ICONS.has(name);
+---
+
+<svg
+  class:list={['ico', className]}
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill={filled ? 'currentColor' : 'none'}
+  stroke={filled ? 'none' : 'currentColor'}
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+  style="display:inline-block;vertical-align:-0.14em;flex-shrink:0"
+  set:html={ICONS[name] ?? ''}
+/>

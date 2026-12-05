@@ -17,7 +17,13 @@
   status = 301
   force = true
 
+# Pas de règle « /* → /index.html » : le site est statique (une page HTML par URL).
+# Une URL inexistante doit renvoyer une vraie 404 : Netlify sert automatiquement
+# /404.html (généré depuis src/pages/404.astro) avec le statut HTTP 404.
+
+# LOT 3 ter : le quiz de la séquence 8 (Toy Rescue) portait sur la sécurité des données et l'IA ;
+# il est devenu le second quiz de la séquence 1. L'ancienne URL est redirigée.
 [[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+  from = "/4eme/sequence-8/quiz/"
+  to = "/4eme/sequence-1/quiz-2/"
+  status = 301

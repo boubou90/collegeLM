@@ -8,10 +8,10 @@ const groups = ['Nord-Est', 'Est', 'Nord', 'Ouest', 'Sud'];
 
 <ClassLayout title="Lycées Généraux et Technologiques - Paris" level="3eme">
   <div class="container">
-    <BackButton href="/3eme/orientation/lycees-parisiens" />
+    <BackButton href="/3eme/orientation/lycees-parisiens/" />
     <h1>Lycées Généraux et Technologiques</h1>
 
-    <div class="introduction" data-aos="fade-up">
+    <div class="introduction">
       <p>
         Découvrez les lycées généraux et technologiques de Paris, classés par secteur géographique.
         Pour chaque lycée, vous trouverez les spécialités proposées et les informations pratiques.
@@ -21,7 +21,7 @@ const groups = ['Nord-Est', 'Est', 'Nord', 'Ouest', 'Sud'];
     {groups.map(group => {
       const groupLycees = getLyceesByGroup(group);
       return (
-        <section class="group-section" data-aos="fade-up">
+        <section class="group-section">
           <h2>Secteur {group}</h2>
           <div class="lycees-grid">
             {groupLycees.map(lycee => (
@@ -49,6 +49,7 @@ const groups = ['Nord-Est', 'Est', 'Nord', 'Ouest', 'Sud'];
 </ClassLayout>
 
 <style>
+  /* LOT 5, phase 3 : couleurs figées remplacées par les tokens clair/sombre (src/styles/tokens.css) */
   .container {
     max-width: 1200px;
     margin: 0 auto;
@@ -63,7 +64,7 @@ const groups = ['Nord-Est', 'Est', 'Nord', 'Ouest', 'Sud'];
   }
 
   .introduction {
-    background: white;
+    background: var(--surface);
     padding: 2rem;
     border-radius: 1rem;
     margin-bottom: 2rem;
@@ -71,7 +72,7 @@ const groups = ['Nord-Est', 'Est', 'Nord', 'Ouest', 'Sud'];
   }
 
   .introduction p {
-    color: #64748b;
+    color: var(--muted);
     line-height: 1.6;
     font-size: 1.1rem;
   }
@@ -90,12 +91,12 @@ const groups = ['Nord-Est', 'Est', 'Nord', 'Ouest', 'Sud'];
 
   .lycees-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
     gap: 1.5rem;
   }
 
   .lycee-card {
-    background: white;
+    background: var(--surface);
     padding: 1.5rem;
     border-radius: 1rem;
     box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
@@ -113,7 +114,7 @@ const groups = ['Nord-Est', 'Est', 'Nord', 'Ouest', 'Sud'];
   }
 
   .address {
-    color: #64748b;
+    color: var(--muted);
     font-size: 0.9rem;
     margin-bottom: 1rem;
   }
@@ -130,7 +131,7 @@ const groups = ['Nord-Est', 'Est', 'Nord', 'Ouest', 'Sud'];
   }
 
   .specialties li {
-    color: #4b5563;
+    color: var(--graphite);
     font-size: 0.9rem;
     margin-bottom: 0.25rem;
     padding-left: 1rem;
@@ -150,7 +151,7 @@ const groups = ['Nord-Est', 'Est', 'Nord', 'Ouest', 'Sud'];
     gap: 0.5rem;
     margin-top: 1rem;
     padding: 0.75rem 1.5rem;
-    background: var(--primary);
+    background: var(--primary-solid);
     color: white;
     text-decoration: none;
     border-radius: 0.5rem;
@@ -159,7 +160,7 @@ const groups = ['Nord-Est', 'Est', 'Nord', 'Ouest', 'Sud'];
   }
 
   .website-link:hover {
-    background: var(--primary-dark);
+    background: var(--primary-solid-hover);
     transform: translateY(-2px);
   }
 

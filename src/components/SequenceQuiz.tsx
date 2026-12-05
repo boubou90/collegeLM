@@ -1,11 +1,20 @@
 import { useState, useEffect } from 'react';
 import type { Q } from '../data/quizData';
+// LOT D : présentation dans une feuille dédiée (classes « sq- »), tokens clair/sombre et couleur du niveau.
+// La logique (mélange, score, sauvegarde, clés localStorage) est inchangée.
+import './SequenceQuiz.css';
+// LOT F, phase 4 : pictogrammes de l'interface en icônes SVG (src/data/icons.ts) au lieu d'emojis.
+import Icon from './Icon';
 
 interface Props {
   questions: Q[];
   sequenceTitle: string;
   level: string;
   sequenceNumber: number;
+  /** Fin de la phrase de présentation ; par défaut « sur cette séquence » (voir src/data/quizScope.ts). */
+  scopeLabel?: string;
+  /** Identifiant d'un second quiz de la même séquence (ex. 'quiz-2') : sépare la sauvegarde du meilleur score. */
+  quizId?: string;
 }
 
 type ShuffledQ = { q: string; a: string[]; c: number };
@@ -35,18 +44,19 @@ function Stars({ score, total }: { score: number; total: number }) {
   const pct = score / total;
   const filled = pct >= 0.8 ? 3 : pct >= 0.5 ? 2 : pct >= 0.2 ? 1 : 0;
   return (
-    <div style={{ fontSize: '2rem', letterSpacing: '0.2rem' }}>
+    <div className="sq-stars">
       {Array.from({ length: 3 }, (_, i) => (
-        <span key={i} style={{ opacity: i < filled ? 1 : 0.2 }}>⭐</span>
+        <span key={i} style={{ opacity: i < filled ? 1 : 0.2 }}><Icon name="star" /></span>
       ))}
     </div>
   );
 }
 
 const LEVEL_COLORS: Record<string, string> = {
-  '5eme': '#3B82F6',
-  '4eme': '#10B981',
-  '3eme': '#F97316',
+  // Encre de chaque niveau : texte blanc lisible (6,70 / 5,48 / 5,18:1)
+  '5eme': '#1D4ED8',
+  '4eme': '#047857',
+  '3eme': '#C2410C',
 };
 
 const LEVEL_LABELS: Record<string, string> = {
@@ -55,26 +65,27 @@ const LEVEL_LABELS: Record<string, string> = {
   '3eme': '3ème',
 };
 
-export default function SequenceQuiz({ questions, sequenceTitle, level, sequenceNumber }: Props) {
+export default function SequenceQuiz({ questions, sequenceTitle, level, sequenceNumber, scopeLabel = 'sur cette séquence', quizId }: Props) {
   const [current, setCurrent] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
   const [score, setScore] = useState(0);
   const [finished, setFinished] = useState(false);
   const [bestScore, setBestScore] = useState<number | null>(null);
   const [started, setStarted] = useState(false);
-  const [mounted, setMounted] = useState(false);
+  // LOT A1 (CLS) : plus d'état « mounted ». L'écran de lancement est rendu dès le HTML initial
+  // (île client:load rendue côté serveur) au lieu d'apparaître au chargement du script et de
+  // repousser le contenu situé dessous. Le premier rendu navigateur est identique au rendu serveur
+  // (started = false, bestScore = null) ; localStorage n'est lu que dans l'effet ci-dessous.
   const [deck, setDeck] = useState<ShuffledQ[]>([]);
 
-  const storageKey = `quiz-${level}-seq${sequenceNumber}`;
+  const storageKey = `quiz-${level}-seq${sequenceNumber}${quizId ? `-${quizId}` : ''}`;
   const accentColor = LEVEL_COLORS[level] ?? '#6366f1';
 
   useEffect(() => {
-    setMounted(true);
     const saved = localStorage.getItem(storageKey);
-    if (saved !== null) setBestScore(parseInt(saved));
-  }, [storageKey]);
-
-  if (!mounted) return null;
+    // Un score enregistré quand le quiz comptait plus de questions (ex. 4ème S9 : 20 → 12) est ignoré.
+    if (saved !== null && parseInt(saved) <= questions.length) setBestScore(parseInt(saved));
+  }, [storageKey, questions.length]);
 
   const handleAnswer = (idx: number) => {
     if (selected !== null) return;
@@ -110,62 +121,39 @@ export default function SequenceQuiz({ questions, sequenceTitle, level, sequence
     setDeck(shuffleQuestions(questions));
   };
 
-  const container: React.CSSProperties = {
-    background: 'var(--card-bg)',
-    borderRadius: '1rem',
-    padding: '2rem',
-    marginTop: '2rem',
-    marginBottom: '2rem',
-    boxShadow: '0 4px 6px -1px rgba(0,0,0,0.1)',
-    maxWidth: '700px',
-    margin: '2rem auto',
-  };
+  // Encre du niveau pour les fonds pleins à texte blanc (repère, boutons) ; le reste vient des tokens.
+  const accentVar = { '--sq-accent': accentColor } as React.CSSProperties;
 
   // Intro screen
   if (!started) {
     return (
-      <section style={container}>
-        <div style={{ textAlign: 'center' }}>
-          <div style={{ fontSize: '3rem', marginBottom: '0.5rem' }}>🎯</div>
-          <span style={{
-            background: accentColor,
-            color: 'white',
-            fontSize: '0.75rem',
-            fontWeight: 700,
-            padding: '0.25rem 0.75rem',
-            borderRadius: '999px',
-            display: 'inline-block',
-            marginBottom: '0.75rem',
-          }}>
+      <section className="sq sq-intro" data-level={level} style={accentVar}>
+        <div className="sq-intro-icon" aria-hidden="true"><Icon name="target" /></div>
+        <div className="sq-intro-body">
+          <span className="sq-chip">
             {LEVEL_LABELS[level]} — Séquence {sequenceNumber}
           </span>
-          <h2 style={{ color: '#1e3a8a', fontSize: '1.4rem', margin: '0.5rem 0' }}>
+          <h2 className="sq-title">
             Teste tes connaissances !
           </h2>
-          <p style={{ color: '#475569', fontSize: '0.95rem', marginBottom: '0.5rem', fontWeight: 600 }}>
+          <p className="sq-subject">
             {sequenceTitle}
           </p>
-          <p style={{ color: '#64748b', marginBottom: '1.5rem', lineHeight: 1.6, fontSize: '0.9rem' }}>
-            {questions.length} questions pour vérifier ce que tu as retenu sur cette séquence.
+          <p className="sq-meta">
+            {questions.length} questions pour vérifier ce que tu as retenu {scopeLabel}.
           </p>
-          {bestScore !== null && (
-            <p style={{ color: '#64748b', fontSize: '0.9rem', marginBottom: '1rem' }}>
-              🏆 Meilleur score : <strong>{bestScore}/{questions.length}</strong>
-            </p>
-          )}
+          {/* LOT A1 (CLS) : la ligne du meilleur score est toujours présente avec une hauteur réservée
+              (une ligne) ; elle est remplie après lecture de localStorage, sans décaler le bouton.
+              À conserver lors de la refonte du lot D. */}
+          {/* Lot D : réservation conservée (classe sq-best : min-height 1.6em, voir SequenceQuiz.css). */}
+          <p className="sq-best">
+            {bestScore !== null && (
+              <><Icon name="trophy" /> Meilleur score : <strong>{bestScore}/{questions.length}</strong></>
+            )}
+          </p>
           <button
+            className="sq-btn sq-btn-primary"
             onClick={() => { setDeck(shuffleQuestions(questions)); setStarted(true); }}
-            style={{
-              padding: '0.75rem 2rem',
-              background: `linear-gradient(135deg, ${accentColor} 0%, ${accentColor}cc 100%)`,
-              color: 'white',
-              border: 'none',
-              borderRadius: '2rem',
-              fontSize: '1rem',
-              fontWeight: 700,
-              cursor: 'pointer',
-              boxShadow: `0 4px 14px ${accentColor}44`,
-            }}
           >
             Commencer le quiz →
           </button>
@@ -176,48 +164,34 @@ export default function SequenceQuiz({ questions, sequenceTitle, level, sequence
 
   // Finished screen
   if (finished) {
-    const msg = score >= Math.round(questions.length * 0.8) ? 'Excellent ! Tu maîtrises bien cette séquence 🎉' :
-                score >= Math.round(questions.length * 0.6) ? 'Bien joué ! Continue comme ça 👍' :
-                score >= Math.round(questions.length * 0.4) ? 'Pas mal, encore un peu de révisions 📖' :
-                'Courage ! Retourne voir tes cours 💪';
+    // Seuils inchangés ; l'emoji de fin de message est remplacé par une icône (affichée après le texte).
+    const [msg, msgIcon] = score >= Math.round(questions.length * 0.8) ? ['Excellent ! Tu maîtrises bien cette séquence', 'sparkles'] :
+                score >= Math.round(questions.length * 0.6) ? ['Bien joué ! Continue comme ça', 'thumb-up'] :
+                score >= Math.round(questions.length * 0.4) ? ['Pas mal, encore un peu de révisions', 'book-open'] :
+                ['Courage ! Retourne voir tes cours', 'sprout'];
     return (
-      <section style={container}>
-        <div style={{ textAlign: 'center' }}>
-          <Stars score={score} total={questions.length} />
-          <h2 style={{ color: '#1e3a8a', fontSize: '1.8rem', margin: '0.75rem 0 0.25rem' }}>
-            {score} / {questions.length}
-          </h2>
-          <p style={{ color: '#4b5563', marginBottom: '0.5rem', lineHeight: 1.6 }}>{msg}</p>
-          {bestScore !== null && bestScore >= score && bestScore > 0 && (
-            <p style={{ color: '#64748b', fontSize: '0.85rem', marginBottom: '1rem' }}>
-              🏆 Meilleur score : {bestScore}/{questions.length}
-            </p>
-          )}
-          <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap', marginTop: '1.5rem' }}>
-            <button
-              onClick={handleReset}
-              style={{
-                padding: '0.65rem 1.5rem',
-                background: `linear-gradient(135deg, ${accentColor} 0%, ${accentColor}cc 100%)`,
-                color: 'white', border: 'none', borderRadius: '2rem',
-                fontSize: '0.95rem', fontWeight: 700, cursor: 'pointer',
-              }}
-            >
-              🔄 Recommencer
-            </button>
-            <a
-              href={`/${level}/sequence-${sequenceNumber}`}
-              style={{
-                padding: '0.65rem 1.5rem',
-                background: '#f1f5f9',
-                color: '#1e293b', borderRadius: '2rem',
-                fontSize: '0.95rem', fontWeight: 600, textDecoration: 'none',
-                border: '2px solid #e2e8f0',
-              }}
-            >
-              ← Retour à la séquence
-            </a>
-          </div>
+      <section className="sq sq-result" data-level={level} style={accentVar}>
+        <Stars score={score} total={questions.length} />
+        <h2 className="sq-score">
+          {score} / {questions.length}
+        </h2>
+        {/* Barre de score (décorative : le score est écrit juste au-dessus) */}
+        <div className="sq-scorebar" aria-hidden="true">
+          <span style={{ width: `${(score / questions.length) * 100}%` }} />
+        </div>
+        <p className="sq-msg">{msg} <Icon name={msgIcon} /></p>
+        {bestScore !== null && bestScore >= score && bestScore > 0 && (
+          <p className="sq-best-final">
+            <Icon name="trophy" /> Meilleur score : {bestScore}/{questions.length}
+          </p>
+        )}
+        <div className="sq-actions">
+          <button className="sq-btn sq-btn-primary" onClick={handleReset}>
+            <Icon name="refresh" /> Recommencer
+          </button>
+          <a className="sq-btn sq-btn-secondary" href={`/${level}/sequence-${sequenceNumber}/`}>
+            ← Retour à la séquence
+          </a>
         </div>
       </section>
     );
@@ -228,76 +202,45 @@ export default function SequenceQuiz({ questions, sequenceTitle, level, sequence
   const progress = (current / deck.length) * 100;
 
   return (
-    <section style={container}>
+    <section className="sq sq-run" data-level={level} style={accentVar}>
       {/* Header */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-        <span style={{
-          background: accentColor,
-          color: 'white', fontSize: '0.72rem', fontWeight: 700,
-          padding: '0.2rem 0.6rem', borderRadius: '999px',
-        }}>
+      <div className="sq-head">
+        <span className="sq-chip">
           {LEVEL_LABELS[level]} — Séq. {sequenceNumber}
         </span>
-        <span style={{ color: '#94a3b8', fontSize: '0.85rem' }}>
+        <span className="sq-count">
           {current + 1} / {deck.length}
         </span>
       </div>
 
-      {/* Progress bar */}
-      <div style={{ background: '#e2e8f0', borderRadius: '999px', height: '6px', marginBottom: '1.5rem', overflow: 'hidden' }}>
-        <div style={{
-          width: `${progress}%`,
-          height: '100%',
-          background: `linear-gradient(90deg, ${accentColor}, ${accentColor}99)`,
-          borderRadius: '999px',
-          transition: 'width 0.4s ease',
-        }} />
+      {/* Progress bar (décorative : la position est écrite ci-dessus) */}
+      <div className="sq-progress" aria-hidden="true">
+        <div className="sq-progress-fill" style={{ width: `${progress}%` }} />
       </div>
 
       {/* Question */}
-      <p style={{ color: 'var(--text)', fontSize: '1.1rem', fontWeight: 600, lineHeight: 1.5, marginBottom: '1.5rem' }}>
+      <p className="sq-question">
         {q.q}
       </p>
 
       {/* Answers */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+      <div className="sq-answers">
         {q.a.map((answer, idx) => {
-          let bg = 'white';
-          let color = '#1e293b';
-          let border = '2px solid #e2e8f0';
-          let cursor: React.CSSProperties['cursor'] = 'pointer';
-
+          let state = '';
           if (selected !== null) {
-            cursor = 'default';
-            if (idx === q.c) {
-              bg = '#10b981'; color = 'white'; border = '2px solid #059669';
-            } else if (idx === selected && selected !== q.c) {
-              bg = '#ef4444'; color = 'white'; border = '2px solid #dc2626';
-            } else {
-              bg = '#f8fafc'; color = '#94a3b8'; border = '2px solid #e2e8f0';
-            }
+            state = ' is-locked';
+            if (idx === q.c) state += ' is-correct';
+            else if (idx === selected && selected !== q.c) state += ' is-wrong';
+            else state += ' is-dim';
           }
 
           return (
             <button
               key={idx}
+              className={`sq-answer${state}`}
               onClick={() => handleAnswer(idx)}
-              style={{
-                background: bg, color, border, borderRadius: '0.75rem',
-                padding: '0.9rem 1.2rem', textAlign: 'left',
-                fontSize: '0.95rem', fontWeight: 500,
-                cursor, transition: 'all 0.2s ease',
-              }}
-              onMouseEnter={e => { if (selected === null) (e.currentTarget as HTMLButtonElement).style.borderColor = accentColor; }}
-              onMouseLeave={e => { if (selected === null) (e.currentTarget as HTMLButtonElement).style.borderColor = '#e2e8f0'; }}
             >
-              <span style={{
-                display: 'inline-block', width: '1.5rem', height: '1.5rem',
-                borderRadius: '50%', background: selected !== null ? 'rgba(255,255,255,0.2)' : '#f1f5f9',
-                color: selected !== null && (idx === q.c || idx === selected) ? 'inherit' : '#64748b',
-                textAlign: 'center', lineHeight: '1.5rem', fontSize: '0.8rem',
-                fontWeight: 700, marginRight: '0.75rem',
-              }}>
+              <span className="sq-letter">
                 {String.fromCharCode(65 + idx)}
               </span>
               {answer}
@@ -308,16 +251,8 @@ export default function SequenceQuiz({ questions, sequenceTitle, level, sequence
 
       {/* Next button */}
       {selected !== null && (
-        <div style={{ marginTop: '1.25rem', textAlign: 'right' }}>
-          <button
-            onClick={handleNext}
-            style={{
-              padding: '0.65rem 1.5rem',
-              background: `linear-gradient(135deg, ${accentColor} 0%, ${accentColor}cc 100%)`,
-              color: 'white', border: 'none', borderRadius: '2rem',
-              fontSize: '0.95rem', fontWeight: 700, cursor: 'pointer',
-            }}
-          >
+        <div className="sq-next">
+          <button className="sq-btn sq-btn-primary" onClick={handleNext}>
             {current + 1 >= deck.length ? 'Voir mon score →' : 'Suivant →'}
           </button>
         </div>

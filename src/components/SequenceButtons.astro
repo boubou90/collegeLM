@@ -1,5 +1,8 @@
 ---
-import { sequenceColors } from '../styles/sequence-colors';
+// Liste des séquences d'un niveau (LOT 5, phase 3 — « Bureau d'études »).
+// Une seule couleur par niveau (repère S01… en encre du niveau, pastille de couleur de base) :
+// plus de couleur différente par séquence ni de fausse barre de progression « 1 / N ».
+// Liens, titres et descriptions inchangés (src/data/sequenceDescriptions.ts).
 import { sequenceDescriptions } from '../data/sequenceDescriptions';
 
 interface Props {
@@ -10,175 +13,147 @@ interface Props {
 const { count, level } = Astro.props;
 const levelLabel = level === '5eme' ? '5ème' : level === '4eme' ? '4ème' : '3ème';
 const seqData = sequenceDescriptions[level] ?? [];
+const ref = (n: number) => `S${String(n).padStart(2, '0')}`;
 ---
 
-<div class="sequence-grid" data-aos="fade-up">
+<ol class="seq-list" data-level={level} aria-label={`Séquences de ${levelLabel}`}>
   {Array.from({ length: count }, (_, i) => {
     const info = seqData[i];
-    const progress = Math.round(((i + 1) / count) * 100);
     return (
-      <a
-        href={`/${level}/sequence-${i + 1}`}
-        class="sequence-button"
-        style={`--button-color: ${sequenceColors[i].bg}; --button-hover: ${sequenceColors[i].hover}; --progress: ${progress}%`}
-        data-aos="fade-up"
-        data-aos-delay={i * 60}
-      >
-        <span class="seq-badge">{levelLabel}</span>
-        <span class="seq-num">#{i + 1}</span>
-        {info ? (
-          <>
-            <span class="seq-emoji">{info.emoji}</span>
-            <span class="seq-title">{info.title}</span>
-            <span class="seq-desc">{info.desc}</span>
-          </>
-        ) : (
-          <>
-            <svg class="seq-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
-            </svg>
-            <span class="seq-title">Séquence {i + 1}</span>
-          </>
-        )}
-        <div class="seq-progress-bar">
-          <div class="seq-progress-fill"></div>
-          <span class="seq-progress-label">{i + 1} / {count}</span>
-        </div>
-      </a>
+      <li>
+        <a href={`/${level}/sequence-${i + 1}/`} class="seq-row">
+          <span class="seq-top">
+            <span class="seq-tile" aria-hidden="true">{info ? info.emoji : ''}</span>
+            <span class="seq-ref">{ref(i + 1)}</span>
+          </span>
+          <span class="seq-body">
+            <span class="seq-title">{info ? info.title : `Séquence ${i + 1}`}</span>
+            {info && <span class="seq-desc">{info.desc}</span>}
+          </span>
+          <span class="seq-arrow" aria-hidden="true">→</span>
+        </a>
+      </li>
     );
   })}
-</div>
+</ol>
 
 <style>
-  .sequence-grid {
+  /* Refonte « Atelier lumineux » : grille de cartes de séquence (icône de la séquence dans une tuile
+     teintée du niveau, repère S01 en pastille, flèche à la couleur du niveau). Textes et liens inchangés. */
+  /* R1.1 : chaque carte occupe 4 rangées d'une sous-grille (en-tête, titre, description, flèche) :
+     dans une même rangée de cartes, les titres et les descriptions commencent à la même hauteur,
+     quelle que soit la longueur des textes ; la hauteur suit le contenu le plus long. */
+  .seq-list {
+    list-style: none;
+    margin: var(--sp-6) 0 0;
+    padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 1rem;
-    margin-top: 2rem;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: var(--sp-4);
   }
 
-  .sequence-button {
+  .seq-list > li {
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+
+  .seq-row {
     position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.4rem;
-    padding: 1.75rem 1rem 0.75rem;
-    background: var(--button-color);
-    color: white;
-    border-radius: 0.875rem;
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    row-gap: var(--sp-3);
+    padding: var(--card-pad);
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    color: var(--ink);
     text-decoration: none;
-    font-weight: 600;
-    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.14);
-    overflow: hidden;
+    transition: transform var(--t-open) var(--ease-out), box-shadow var(--t-open), border-color var(--t-open);
   }
 
-  .sequence-button:hover {
-    transform: translateY(-4px);
-    background: var(--button-hover);
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
-  }
-
-  .seq-badge {
-    position: absolute;
-    top: 0.5rem;
-    right: 0.5rem;
-    background: rgba(255, 255, 255, 0.22);
-    color: white;
-    font-size: 0.62rem;
-    font-weight: 700;
-    padding: 0.15rem 0.5rem;
-    border-radius: 999px;
-    letter-spacing: 0.03em;
-    backdrop-filter: blur(4px);
-  }
-
-  .seq-num {
-    position: absolute;
-    top: 0.55rem;
-    left: 0.6rem;
-    font-size: 0.65rem;
-    font-weight: 700;
-    opacity: 0.6;
-    letter-spacing: 0.02em;
-  }
-
-  .seq-emoji {
-    font-size: 2rem;
-    line-height: 1;
-    margin-bottom: 0.1rem;
-    filter: drop-shadow(0 1px 3px rgba(0,0,0,0.2));
-  }
-
-  .seq-icon {
-    width: 1.8rem;
-    height: 1.8rem;
-    opacity: 0.9;
-  }
-
-  .seq-title {
-    font-size: 0.88rem;
-    font-weight: 800;
-    letter-spacing: 0.01em;
-    text-align: center;
-    line-height: 1.25;
-  }
-
-  .seq-desc {
-    font-size: 0.72rem;
-    font-weight: 400;
-    opacity: 0.85;
-    text-align: center;
-    line-height: 1.4;
-    margin-top: 0.1rem;
-    padding: 0 0.25rem;
-  }
-
-  /* Barre de progression */
-  .seq-progress-bar {
-    width: 100%;
-    margin-top: auto;
-    padding-top: 0.75rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-  }
-
-  .seq-progress-fill {
-    width: 100%;
-    height: 4px;
-    background: rgba(255, 255, 255, 0.2);
-    border-radius: 999px;
-    overflow: hidden;
-    position: relative;
-  }
-
-  .seq-progress-fill::after {
+  .seq-row::before {
     content: '';
     position: absolute;
-    inset: 0;
-    width: var(--progress);
-    background: rgba(255, 255, 255, 0.75);
-    border-radius: 999px;
-    transition: width 0.4s ease;
+    inset: 0 0 auto;
+    height: 5px;
+    background: var(--level-grad);
+    opacity: 0;
+    transition: opacity var(--t-open);
   }
 
-  .seq-progress-label {
-    font-size: 0.65rem;
-    opacity: 0.65;
-    font-weight: 500;
-    text-align: right;
+  .seq-row:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+    border-color: color-mix(in srgb, var(--level) 45%, var(--rule));
   }
 
-  @media (max-width: 768px) {
-    .sequence-grid {
-      grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
-    }
+  .seq-row:hover::before { opacity: 1; }
 
-    .seq-desc {
-      display: none;
-    }
+  .seq-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .seq-tile {
+    display: grid;
+    place-items: center;
+    width: var(--tile);
+    height: var(--tile);
+    border-radius: var(--tile-radius);
+    background: var(--level-soft);
+    font-size: 1.625rem;
+    line-height: 1;
+  }
+
+  .seq-ref {
+    padding: 3px 12px;
+    border-radius: var(--radius-pill);
+    background: var(--level-soft);
+    color: var(--level-ink);
+    font-size: var(--fs-meta);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* le titre et la description deviennent deux rangées de la sous-grille */
+  .seq-body { display: contents; }
+
+  .seq-title {
+    font-size: 1.125rem;
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    color: var(--title);
+  }
+
+  .seq-row:hover .seq-title { color: var(--level-ink); }
+
+  .seq-desc {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--graphite);
+  }
+
+  .seq-arrow {
+    justify-self: end;
+    align-self: end;
+    color: var(--level-ink);
+    font-weight: 800;
+    transition: transform var(--t-fast) var(--ease-out);
+  }
+
+  .seq-row:hover .seq-arrow {
+    transform: translateX(4px);
+  }
+
+  @media (max-width: 640px) {
+    .seq-list { grid-template-columns: 1fr; gap: var(--sp-3); }
+    .seq-tile { font-size: 1.375rem; }
   }
 </style>

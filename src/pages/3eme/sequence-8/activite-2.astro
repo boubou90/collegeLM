@@ -13,7 +13,7 @@ const documents: { title: string; pdfUrl?: string; imageUrl?: string }[] = [
 ---
 
 <ClassLayout title="Activité 2 - Séquence 8 - 3ème" level={level}>
-  <BackButton href={`/${level}/sequence-8`} />
+  <BackButton href={`/${level}/sequence-8/`} />
   <h1>Séquence 8 – Les secrets du mBot · Activité 2</h1>
 
   <ActivitySection
@@ -22,7 +22,7 @@ const documents: { title: string; pdfUrl?: string; imageUrl?: string }[] = [
     documents={documents}
     activityNumber={2}
     totalActivities={3}
-    sequenceHref="/3eme/sequence-8"
+    sequenceHref="/3eme/sequence-8/"
     sequenceLabel="Séquence 8 – Les secrets du mBot"
     retenir={{
       definitions: [
@@ -199,9 +199,11 @@ const documents: { title: string; pdfUrl?: string; imageUrl?: string }[] = [
 </ClassLayout>
 
 <style>
+  /* LOT C : « Bureau d'études » — arrondis de 2 px, sans ombre ni dégradé ; panneaux lisibles en mode sombre.
+     Contenus, couleurs pédagogiques des cartes et liens inchangés. */
   h1 {
     text-align: center;
-    color: #1e3a8a;
+    color: var(--heading);
     margin-bottom: 2rem;
   }
 
@@ -214,7 +216,7 @@ const documents: { title: string; pdfUrl?: string; imageUrl?: string }[] = [
     margin-bottom: 1.75rem;
     padding: 0.75rem 1rem;
     background: #f0f4ff;
-    border-radius: 0.5rem;
+    border-radius: var(--radius);
     border: 1px solid #c7d7f9;
   }
 
@@ -227,7 +229,7 @@ const documents: { title: string; pdfUrl?: string; imageUrl?: string }[] = [
   .competences-titre {
     font-size: 0.75rem;
     font-weight: 700;
-    color: #64748b;
+    color: var(--graphite); /* LOT 5 : #64748b = 4,4:1 sur #f0f4ff */
     text-transform: uppercase;
     letter-spacing: 0.05em;
     width: 100%;
@@ -240,7 +242,7 @@ const documents: { title: string; pdfUrl?: string; imageUrl?: string }[] = [
   .competence-tag {
     font-size: 0.78rem;
     font-weight: 600;
-    color: #1e3a8a;
+    color: var(--heading);
     background: #dbeafe;
     border-radius: 999px;
     padding: 0.2rem 0.65rem;
@@ -259,7 +261,7 @@ const documents: { title: string; pdfUrl?: string; imageUrl?: string }[] = [
   .section-bloc h3 {
     font-size: 1.05rem;
     font-weight: 800;
-    color: #1e3a8a;
+    color: var(--heading);
     margin-bottom: 0.75rem;
     padding-bottom: 0.35rem;
     border-bottom: 2px solid #dbeafe;
@@ -274,10 +276,10 @@ const documents: { title: string; pdfUrl?: string; imageUrl?: string }[] = [
     margin-top: 0.75rem;
     padding: 0.6rem 0.9rem;
     background: #f1f5fb;
-    border-left: 3px solid #1e3a8a;
-    border-radius: 0 0.4rem 0.4rem 0;
+    border-left: 3px solid var(--heading);
+    border-radius: 0 var(--radius) var(--radius) 0;
     font-size: 0.88rem;
-    color: #1e3a8a;
+    color: var(--heading);
     line-height: 1.6;
   }
 
@@ -291,7 +293,7 @@ const documents: { title: string; pdfUrl?: string; imageUrl?: string }[] = [
   .objectif {
     background: #f8faff;
     border: 1px solid #dbeafe;
-    border-radius: 0.6rem;
+    border-radius: var(--radius);
     padding: 1rem 1.25rem;
   }
 
@@ -304,9 +306,9 @@ const documents: { title: string; pdfUrl?: string; imageUrl?: string }[] = [
   .problematique-box {
     margin: 0.75rem 0;
     padding: 0.75rem 1rem;
-    background: #1e3a8a;
+    background: var(--surface-strong);
     color: #fff;
-    border-radius: 0.5rem;
+    border-radius: var(--radius);
     font-size: 0.9rem;
     line-height: 1.6;
   }
@@ -320,7 +322,7 @@ const documents: { title: string; pdfUrl?: string; imageUrl?: string }[] = [
   }
 
   .categorie-carte {
-    border-radius: 0.5rem;
+    border-radius: var(--radius);
     padding: 0.9rem;
     border: 1px solid;
     text-align: center;
@@ -378,7 +380,7 @@ const documents: { title: string; pdfUrl?: string; imageUrl?: string }[] = [
     margin: 1rem 0;
     padding: 1rem;
     background: #f8fafc;
-    border-radius: 0.6rem;
+    border-radius: var(--radius);
     border: 1px solid #e2e8f0;
   }
 
@@ -397,7 +399,7 @@ const documents: { title: string; pdfUrl?: string; imageUrl?: string }[] = [
 
   .chaine-bloc {
     padding: 0.5rem 0.9rem;
-    border-radius: 0.4rem;
+    border-radius: var(--radius);
     font-size: 0.8rem;
     font-weight: 800;
     color: #fff;
@@ -406,11 +408,11 @@ const documents: { title: string; pdfUrl?: string; imageUrl?: string }[] = [
   .chaine-bloc.acquerir,
   .chaine-bloc.traiter,
   .chaine-bloc.communiquer {
-    background: #f97316;
+    background: var(--c-3eme-ink); /* blanc sur l'orange de base : 2,8:1 → encre 3ème : 5,2:1 */
   }
 
   .chaine-bloc.energie {
-    background: #1e3a8a;
+    background: var(--surface-strong);
   }
 
   /* ── Démarche ── */
@@ -438,11 +440,10 @@ const documents: { title: string; pdfUrl?: string; imageUrl?: string }[] = [
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
-    background: #fff;
-    border: 1px solid #e2e8f0;
-    border-radius: 0.6rem;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
     padding: 1rem;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
   }
 
   .ressource-type {
@@ -467,9 +468,9 @@ const documents: { title: string; pdfUrl?: string; imageUrl?: string }[] = [
     justify-content: center;
     margin-top: auto;
     padding: 0.55rem 0.9rem;
-    background: #1e3a8a;
+    background: var(--surface-strong);
     color: #fff;
-    border-radius: 0.4rem;
+    border-radius: var(--radius);
     font-size: 0.82rem;
     font-weight: 600;
     text-decoration: none;
@@ -488,4 +489,24 @@ const documents: { title: string; pdfUrl?: string; imageUrl?: string }[] = [
       transform: rotate(90deg);
     }
   }
+
+  /* LOT 5, phase 3 : équivalents sombres des fonds clairs et textes foncés figés de cette page
+     (le fond restait clair en mode sombre alors que le texte devenait clair). Couleurs claires inchangées. */
+  :global([data-theme="dark"]) /* ── Compétences ── */
+  .competences-box { background: var(--surface); }
+  :global([data-theme="dark"]) /* ── Objectif ── */
+  .objectif { background: var(--surface); }
+  :global([data-theme="dark"]) /* ── Schéma de chaîne ── */
+  .chaine-schema { background: var(--surface); }
+  :global([data-theme="dark"]) .chaine-etape { color: var(--ink); }
+  :global([data-theme="dark"]) /* ── Démarche ── */
+  .demarche-liste { color: var(--ink); }
+  :global([data-theme="dark"]) .ressource-carte { background: var(--surface); }
+  :global([data-theme="dark"]) .ressource-type { color: var(--ink); }
+  :global([data-theme="dark"]) .ressource-titre { color: var(--ink); }
+
+  /* LOT 5, phase 3 : en sombre, l'encre 3ème est claire (#FB923C) → texte foncé (8,2:1) */
+  :global([data-theme="dark"]) .chaine-bloc.acquerir,
+  :global([data-theme="dark"]) .chaine-bloc.traiter,
+  :global([data-theme="dark"]) .chaine-bloc.communiquer { color: var(--paper); }
 </style>

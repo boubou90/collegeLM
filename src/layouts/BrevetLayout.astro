@@ -1,4 +1,5 @@
 ---
+import Icon from '../components/Icon.astro'; // LOT F, phase 4 : icônes SVG de l'interface
 import ClassLayout from './ClassLayout.astro';
 import BackButton from '../components/BackButton.astro';
 
@@ -19,9 +20,9 @@ const { title, description, annee, duree = '1h30', points = 50 } = Astro.props;
   <!-- Bannière sujet -->
   <div class="sujet-banner">
     <div class="sujet-meta">
-      <span>📅 Session {annee}</span>
-      <span>⏱️ Durée : {duree}</span>
-      <span>📊 Barème : {points} points</span>
+      <span><Icon name="calendar" /> Session {annee}</span>
+      <span><Icon name="timer" /> Durée : {duree}</span>
+      <span><Icon name="chart" /> Barème : {points} points</span>
     </div>
   </div>
 
@@ -36,50 +37,67 @@ const { title, description, annee, duree = '1h30', points = 50 } = Astro.props;
 </ClassLayout>
 
 <style>
+  /* R2 (Brevet) : informations de session en pastilles au-dessus du titre en bandeau ; navigation de
+     retour en encadré R1.1 avec bouton en pilule. Utilisé uniquement par les 3 pages de sujets. */
   .sujet-banner {
-    background: #fff7ed;
-    border-left: 4px solid #f97316;
-    border-radius: 0.75rem;
-    padding: 0.9rem 1.25rem;
-    margin-bottom: 1.5rem;
+    margin-bottom: var(--sp-4);
   }
 
   .sujet-meta {
     display: flex;
     flex-wrap: wrap;
-    gap: 1.25rem;
-    font-size: 0.9rem;
-    color: #c2410c;
-    font-weight: 600;
+    gap: var(--sp-2);
+  }
+
+  .sujet-meta > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 12px;
+    border-radius: var(--radius-pill);
+    background: var(--level-soft);
+    color: var(--level-ink);
+    font-size: var(--fs-small);
+    font-weight: 700;
+    line-height: 30px;
   }
 
   .back-nav {
-    margin-top: 3rem;
-    padding: 1.5rem;
-    background: #f8fafc;
-    border-radius: 0.75rem;
+    margin-top: var(--sp-7);
+    padding: var(--card-pad-lg);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
     text-align: center;
   }
 
   .back-nav-text {
-    color: #64748b;
-    margin-bottom: 0.75rem;
-    font-size: 0.95rem;
+    color: var(--graphite);
+    margin-bottom: var(--sp-4);
+    font-size: 0.9375rem;
   }
 
   .back-nav-btn {
-    display: inline-block;
-    padding: 0.6rem 1.5rem;
-    background: #f97316;
-    color: white;
-    text-decoration: none;
-    border-radius: 0.5rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--btn-h);
+    padding: 0 var(--btn-pad-x);
+    border-radius: var(--radius-pill);
+    background: var(--c-3eme-ink); /* blanc 5,2:1 */
+    color: #ffffff;
+    font-size: var(--btn-fs);
     font-weight: 700;
-    font-size: 0.9rem;
-    transition: background 0.2s ease;
+    text-decoration: none;
+    transition: background-color var(--t-fast), transform var(--t-fast) var(--ease-out);
   }
 
   .back-nav-btn:hover {
-    background: #ea580c;
+    background: #9a3412; /* blanc 7,3:1 */
+    transform: translateY(-2px);
   }
+
+  :global([data-theme="dark"]) .back-nav-btn { color: var(--paper); }
+  :global([data-theme="dark"]) .back-nav-btn:hover { background: #fdba74; }
 </style>

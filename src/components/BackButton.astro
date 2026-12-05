@@ -1,4 +1,10 @@
 ---
+// Lien de retour. LOT 5, phase 2 : il n'est affiché que s'il apporte un lien que le fil d'Ariane
+// de la page ne propose pas déjà (ex. « Lycées généraux » → « Lycées parisiens »). Sinon il ferait
+// doublon avec le fil d'Ariane et n'est pas rendu. Destination (href) inchangée.
+import { crumbParentHrefs } from '../utils/breadcrumb';
+import { withSlash } from '../data/navigation';
+
 interface Props {
   href: string;
 }
@@ -7,40 +13,43 @@ const { href } = Astro.props;
 
 // Extraire le niveau du href (5eme, 4eme, 3eme)
 const level = href.split('/')[1];
+const redundant = crumbParentHrefs(Astro.url.pathname).includes(withSlash(href));
 ---
 
-<a href={href} class="back-button" data-aos="fade-right" data-level={level}>
-  <svg xmlns="http://www.w3.org/2000/svg" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-    <path d="M19 12H5"></path>
-    <path d="m12 19-7-7 7-7"></path>
-  </svg>
-  Retour
-</a>
+{!redundant && (
+  <a href={href} class="back-button" data-level={level}>
+    <svg xmlns="http://www.w3.org/2000/svg" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path d="M19 12H5"></path>
+      <path d="m12 19-7-7 7-7"></path>
+    </svg>
+    Retour
+  </a>
+)}
 
 <style>
   .back-button {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    padding: 0.75rem 1.5rem;
-    background: white;
-    color: var(--primary);
-    border: 2px solid var(--primary);
-    border-radius: 0.5rem;
+    gap: var(--sp-2);
+    min-height: 40px;
+    padding: 0 var(--sp-4);
+    margin-bottom: var(--sp-4);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+    color: var(--title);
+    font-weight: 700;
     text-decoration: none;
-    font-weight: 500;
-    transition: all 0.3s ease;
-    margin-bottom: 1rem;
+    transition: background-color var(--t-fast);
   }
 
   .back-button:hover {
-    background: var(--primary);
-    color: white;
-    transform: translateX(-5px);
+    background: var(--hover);
   }
 
   .icon {
-    width: 1.2em;
-    height: 1.2em;
+    width: 1.1em;
+    height: 1.1em;
   }
 </style>

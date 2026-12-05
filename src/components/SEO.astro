@@ -3,72 +3,68 @@ interface Props {
   title: string;
   description: string;
   image?: string;
+  imageAlt?: string;
   canonicalURL?: string;
   noindex?: boolean;
   type?: string;
-  keywords?: string;
 }
+
+const SITE_NAME = 'La technologie au collège';
+const SUFFIX = ` | ${SITE_NAME}`;
+const MAX_TITLE = 65;
+const domain = 'collegelouisemichel.net';
 
 const {
   title,
   description,
   image = '/images/og-image.jpg',
+  imageAlt = 'La technologie au collège — Collège Louise Michel, Paris : cours de technologie de la 5ème à la 3ème',
   canonicalURL = Astro.url.href,
   noindex = false,
   type = 'website',
-  keywords = 'technologie, collège, cours, activités, 5ème, 4ème, 3ème, brevet'
 } = Astro.props;
 
-const siteName = "La technologie au collège";
-const domain = "collegelouisemichel.net";
+// Suffixe de marque conservé seulement si le title complet reste lisible dans Google (≤ 65 caractères)
+const fullTitle = title.includes(SITE_NAME) || title.length + SUFFIX.length > MAX_TITLE ? title : `${title}${SUFFIX}`;
 
-// Ensure canonical URL is absolute
-const absoluteCanonicalURL = canonicalURL.startsWith('http')
-  ? canonicalURL
-  : `https://${domain}${canonicalURL}`;
-
-// Ensure image URL is absolute
-const absoluteImageURL = image.startsWith('http')
-  ? image
-  : `https://${domain}${image}`;
+const absoluteCanonicalURL = canonicalURL.startsWith('http') ? canonicalURL : `https://${domain}${canonicalURL}`;
+const absoluteImageURL = image.startsWith('http') ? image : `https://${domain}${image}`;
+const isDefaultImage = image === '/images/og-image.jpg';
 ---
 
 <!-- Primary Meta Tags -->
-<title>{title} | {siteName}</title>
-<meta name="title" content={title} />
+<title>{fullTitle}</title>
 <meta name="description" content={description} />
-<meta name="keywords" content={keywords} />
-<meta name="author" content="Collège Louise Michel" />
+<meta name="author" content="M. Bouteba — Collège Louise Michel" />
 
 <!-- Canonical URL -->
 <link rel="canonical" href={absoluteCanonicalURL} />
 
 <!-- Robots -->
-<meta name="robots" content={noindex ? "noindex,follow" : "index,follow"} />
-<meta name="googlebot" content={noindex ? "noindex,follow" : "index,follow"} />
+<meta name="robots" content={noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large'} />
 
-<!-- Open Graph / Facebook -->
+<!-- Open Graph -->
 <meta property="og:type" content={type} />
 <meta property="og:url" content={absoluteCanonicalURL} />
-<meta property="og:title" content={`${title} | ${siteName}`} />
+<meta property="og:title" content={fullTitle} />
 <meta property="og:description" content={description} />
 <meta property="og:image" content={absoluteImageURL} />
-<meta property="og:site_name" content={siteName} />
+{isDefaultImage && <meta property="og:image:type" content="image/jpeg" />}
+{isDefaultImage && <meta property="og:image:width" content="1200" />}
+{isDefaultImage && <meta property="og:image:height" content="630" />}
+<meta property="og:image:alt" content={imageAlt} />
+<meta property="og:site_name" content={SITE_NAME} />
 <meta property="og:locale" content="fr_FR" />
 
-<!-- Twitter -->
+<!-- Twitter / X -->
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:url" content={absoluteCanonicalURL} />
-<meta name="twitter:title" content={`${title} | ${siteName}`} />
+<meta name="twitter:title" content={fullTitle} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={absoluteImageURL} />
+<meta name="twitter:image:alt" content={imageAlt} />
 
-<!-- Additional SEO tags -->
-<meta name="language" content="French" />
 <meta name="theme-color" content="#2563eb" />
-<link rel="alternate" href={absoluteCanonicalURL} hreflang="fr-FR" />
 
-<!-- Preconnect to external domains -->
-<link rel="preconnect" href="https://fonts.googleapis.com" />
+<!-- Preconnect aux domaines réellement utilisés -->
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
 <link rel="preconnect" href="https://pagead2.googlesyndication.com" />

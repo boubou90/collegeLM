@@ -23,38 +23,39 @@ const enhancedDescription = description
   .replace(/expérimentation/g, '<strong>expérimentation</strong>');
 ---
 
-<section class="program-presentation" data-aos="fade-up">
+<section class="program-presentation">
   <h2>{title}</h2>
   <p set:html={enhancedDescription} />
 </section>
 
 <style>
+  /* LOT 5, phase 3 : bloc « Bureau d'études » (surface, filet, tokens clair/sombre).
+     Les notions mises en gras restent en gras mais en encre : en bleu, elles ressemblaient à des liens. */
   .program-presentation {
-    background: linear-gradient(145deg, #ffffff, #f8fafc);
-    border-radius: 1rem;
-    padding: 2rem;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    padding: var(--card-pad-lg);
     margin-top: 2rem;
-    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
-    border: 1px solid rgba(37, 99, 235, 0.1);
   }
 
   h2 {
-    color: var(--primary-dark);
-    margin-bottom: 1.5rem;
-    font-size: 1.8rem;
-    background: linear-gradient(90deg, var(--primary-dark), var(--primary));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: var(--title);
+    font-weight: 800;
+    margin-bottom: var(--sp-4);
+    font-size: var(--fs-h2);
   }
 
   p {
-    color: #1e293b;
-    line-height: 1.8;
+    color: var(--ink);
+    line-height: 1.7;
     white-space: pre-line;
+    max-width: var(--measure);
   }
 
-  :global(p strong) {
-    color: var(--primary);
-    font-weight: 600;
+  p :global(strong) {
+    color: var(--level-ink);
+    font-weight: 700;
   }
 </style>

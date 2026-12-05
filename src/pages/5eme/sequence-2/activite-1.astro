@@ -13,7 +13,7 @@ const documents = [
 ---
 
 <ClassLayout title="Activité 1 - Séquence 2 - 5ème" level="5eme">
-  <BackButton href="/5eme/sequence-2" />
+  <BackButton href="/5eme/sequence-2/" />
   <h1>Activité 1 - Organiser ses données dans un environnement numérique</h1>
 
   <ActivitySection
@@ -21,8 +21,8 @@ const documents = [
     description="Durée : 1h — Un élève doit rendre un devoir de technologie via l'ENT. Mais il ne retrouve plus son fichier : il a enregistré plusieurs documents avec des noms peu clairs, dans différents dossiers. Cette activité te fait découvrir les notions de fichier, dossier et arborescence, pour apprendre à organiser efficacement tes données numériques."
     documents={documents}
     activityNumber={1}
-    totalActivities={6}
-    sequenceHref="/5eme/sequence-2"
+    totalActivities={4}
+    sequenceHref="/5eme/sequence-2/"
     sequenceLabel="Séquence 2 — Outils numériques"
     retenir={{
       definitions: [
@@ -136,7 +136,7 @@ const documents = [
 <style>
   h1 {
     text-align: center;
-    color: #1e3a8a;
+    color: var(--heading);
     margin-bottom: 2rem;
   }
 
@@ -162,7 +162,7 @@ const documents = [
   .competences-titre {
     font-size: 0.75rem;
     font-weight: 700;
-    color: #64748b;
+    color: var(--graphite); /* LOT 5 : #64748b = 4,4:1 sur #f0f4ff */
     text-transform: uppercase;
     letter-spacing: 0.05em;
     width: 100%;
@@ -175,7 +175,7 @@ const documents = [
   .competence-tag {
     font-size: 0.78rem;
     font-weight: 600;
-    color: #1e3a8a;
+    color: var(--heading);
     background: #dbeafe;
     border-radius: 999px;
     padding: 0.2rem 0.65rem;
@@ -204,7 +204,7 @@ const documents = [
   .section-bloc h3 {
     font-size: 1.05rem;
     font-weight: 800;
-    color: #1e3a8a;
+    color: var(--heading);
     margin-bottom: 0.75rem;
     padding-bottom: 0.35rem;
     border-bottom: 2px solid #dbeafe;
@@ -219,10 +219,10 @@ const documents = [
     margin-top: 0.75rem;
     padding: 0.6rem 0.9rem;
     background: #f1f5fb;
-    border-left: 3px solid #1e3a8a;
+    border-left: 3px solid var(--heading);
     border-radius: 0 0.4rem 0.4rem 0;
     font-size: 0.88rem;
-    color: #1e3a8a;
+    color: var(--heading);
     line-height: 1.6;
   }
 
@@ -249,7 +249,7 @@ const documents = [
   .problematique-box {
     margin-top: 0.75rem;
     padding: 0.75rem 1rem;
-    background: #1e3a8a;
+    background: var(--surface-strong);
     color: #fff;
     border-radius: 0.5rem;
     font-size: 0.9rem;
@@ -327,7 +327,7 @@ const documents = [
   }
 
   .demarche-liste a {
-    color: #1e3a8a;
+    color: var(--heading);
     font-weight: 600;
   }
 </style>

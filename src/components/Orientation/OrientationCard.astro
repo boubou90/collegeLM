@@ -8,7 +8,7 @@ interface Props {
 const { title, description, href } = Astro.props;
 ---
 
-<a href={href} class="orientation-card" data-aos="fade-up">
+<a href={href} class="orientation-card">
   <div class="card-content">
     <div class="text-content">
       <h3>{title}</h3>
@@ -22,12 +22,13 @@ const { title, description, href } = Astro.props;
 </a>
 
 <style>
+  /* LOT 5, phase 3 : couleurs figées remplacées par les tokens clair/sombre (src/styles/tokens.css) */
   .orientation-card {
     display: flex;
     align-items: center;
     gap: 1.5rem;
     padding: 1.5rem;
-    background: white;
+    background: var(--surface);
     border-radius: 1rem;
     text-decoration: none;
     color: inherit;
@@ -37,7 +38,7 @@ const { title, description, href } = Astro.props;
 
   .orientation-card:hover {
     transform: translateX(10px);
-    background: var(--primary);
+    background: var(--primary-solid);
     color: white;
   }
 
@@ -62,7 +63,7 @@ const { title, description, href } = Astro.props;
   }
 
   p {
-    color: #64748b;
+    color: var(--muted);
     font-size: 1rem;
     line-height: 1.4;
     margin: 0;

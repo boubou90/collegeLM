@@ -8,10 +8,10 @@ import '../../../styles/brevet-calculator.css';
 
 <ClassLayout title="Calculateur de moyenne - Brevet" level="3eme">
   <div class="calculator-container">
-    <BackButton href="/3eme/orientation" />
+    <BackButton href="/3eme/orientation/" />
     <h1>Calculateur de moyenne du Brevet</h1>
     
-    <div class="instructions" data-aos="fade-up">
+    <div class="instructions">
       <h2>Comment calculer votre moyenne ?</h2>
       <ol>
         <li>Entrez vos notes sur 100 pour chaque matière</li>
@@ -25,6 +25,7 @@ import '../../../styles/brevet-calculator.css';
 </ClassLayout>
 
 <style>
+  /* LOT 5, phase 3 : couleurs figées remplacées par les tokens clair/sombre (src/styles/tokens.css) */
   .calculator-container {
     max-width: 900px;
     margin: 0 auto;
@@ -39,7 +40,7 @@ import '../../../styles/brevet-calculator.css';
   }
 
   .instructions {
-    background: white;
+    background: var(--surface);
     padding: 1.5rem;
     border-radius: 0.75rem;
     margin-bottom: 2rem;
@@ -54,7 +55,7 @@ import '../../../styles/brevet-calculator.css';
 
   .instructions ol {
     list-style-position: inside;
-    color: #64748b;
+    color: var(--muted);
   }
 
   .instructions li {

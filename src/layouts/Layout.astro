@@ -1,11 +1,14 @@
 ---
-import BackgroundPattern from '../components/BackgroundPattern.astro';
+import Icon from '../components/Icon.astro'; // LOT F, phase 4 : icônes SVG de l'interface
 import SEO from '../components/SEO.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
 import NewsletterPopup from '../components/NewsletterPopup.astro';
 import GoogleAd from '../components/GoogleAd.astro';
-import QuickAccessBar from '../components/QuickAccessBar.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import { EXTERNAL_LINKS } from '../data/navigation';
 import GlobalNav from '../components/GlobalNav.astro';
+import { getSeoMeta } from '../data/seoMeta';
+import { actualites } from '../data/actualites';
 
 interface Props {
   title: string;
@@ -13,6 +16,9 @@ interface Props {
   isCourse?: boolean;
   level?: string;
   canonicalURL?: string;
+  noindex?: boolean;
+  /** Fil d'Ariane affiché par Layout (false quand le gabarit l'affiche lui-même, ex. ClassLayout). */
+  breadcrumb?: boolean;
 }
 
 const {
@@ -21,25 +27,47 @@ const {
   isCourse = false,
   level = '',
   canonicalURL,
+  noindex = false,
+  breadcrumb = true,
 } = Astro.props;
 
+// Fil d'Ariane : toutes les pages intérieures (pas l'accueil ni la page 404)
+const firstSeg = Astro.url.pathname.split('/').filter(Boolean)[0];
+const showBreadcrumb = breadcrumb && !!firstSeg && !/^404/.test(firstSeg);
+
 const pageCanonical = canonicalURL ?? new URL(Astro.url.pathname, 'https://collegelouisemichel.net').href;
+
+// Métadonnées SEO centralisées (src/data/seoMeta.ts) ; à défaut, props de la page.
+const seo = getSeoMeta(Astro.url.pathname);
+const metaTitle = seo?.title ?? title;
+const metaDescription = seo?.description ?? description;
+
+// Données structurées Article pour les actualités : date de publication = date affichée sur l'article.
+const normalizedPath = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const article = actualites.find((a) => a.url === normalizedPath);
+const articleSchema = article ? JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": article.headline,
+  "description": metaDescription,
+  "datePublished": article.datePublished,
+  "inLanguage": "fr-FR",
+  "mainEntityOfPage": pageCanonical,
+  "image": "https://collegelouisemichel.net/images/og-image.jpg",
+  "author": { "@type": "Person", "@id": "https://collegelouisemichel.net/#person", "name": "M. Bouteba" },
+  "publisher": { "@id": "https://collegelouisemichel.net/#person" }
+}) : null;
 
 const courseSchema = isCourse ? JSON.stringify({
   "@context": "https://schema.org",
   "@type": "Course",
-  "name": title,
-  "description": description,
-  "provider": {
-    "@type": "EducationalOrganization",
-    "name": "Collège Louise Michel Paris",
-    "url": "https://collegelouisemichel.net"
-  },
+  "name": metaTitle,
+  "description": metaDescription,
+  "provider": { "@type": "Person", "@id": "https://collegelouisemichel.net/#person", "name": "M. Bouteba" },
   "educationalLevel": level,
   "isAccessibleForFree": true,
-  "inLanguage": "fr",
-  "url": pageCanonical,
-  "dateModified": "2026-03-17"
+  "inLanguage": "fr-FR",
+  "url": pageCanonical
 }) : null;
 ---
 
@@ -47,21 +75,21 @@ const courseSchema = isCourse ? JSON.stringify({
 <html lang="fr">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
     <meta name="google-site-verification" content="4OsN4oYdMPyqvw4BnIcwIYVVHrwce9zTEkvwO1WV3Ng" />
 
-    <SEO title={title} description={description} />
+    <SEO title={metaTitle} description={metaDescription} noindex={noindex} canonicalURL={pageCanonical} />
     <link rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/" />
 
-    <!-- Load AOS CSS -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
+    <!-- Refonte « Atelier lumineux » : police du système (aucun fichier de police à précharger). -->
 
     <!-- Load Search CSS (is:global : Search.tsx est un composant React, ses éléments
          rendus ne reçoivent jamais l'attribut de scoping Astro — un <style> scopé ici
          ne s'appliquerait donc jamais à eux) -->
     <style is:global>
+      @import '../styles/tokens.css';
       @import '../styles/search.css';
     </style>
 
@@ -69,94 +97,86 @@ const courseSchema = isCourse ? JSON.stringify({
     <script is:inline async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2885775986633981"
       crossorigin="anonymous"></script>
 
-    <!-- Structured Data -->
+    <!-- Données structurées : identité du site.
+         Site pédagogique PERSONNEL d'un enseignant — ce n'est pas le site officiel du collège.
+         - Person (#person) : auteur et responsable éditorial du site.
+         - MiddleSchool (#college-louise-michel) : l'établissement où il enseigne, entité distincte,
+           dont le site officiel est externe (pia.ac-paris.fr). Aucune affiliation institutionnelle déclarée. -->
     <script is:inline type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@graph": [
           {
-            "@type": "EducationalOrganization",
-            "@id": "https://collegelouisemichel.net/#organization",
-            "name": "La technologie au collège — Collège Louise Michel",
-            "description": "Ressources pédagogiques gratuites pour les cours de technologie au collège (5ème, 4ème, 3ème), alignées sur le programme officiel de l'Éducation Nationale française.",
-            "url": "https://collegelouisemichel.net",
+            "@type": "WebSite",
+            "@id": "https://collegelouisemichel.net/#website",
+            "url": "https://collegelouisemichel.net/",
+            "name": "La technologie au collège",
+            "description": "Site pédagogique personnel d'un professeur de technologie : cours, activités et quiz de technologie pour la 5ème, la 4ème et la 3ème.",
             "inLanguage": "fr-FR",
+            "author": { "@id": "https://collegelouisemichel.net/#person" },
+            "publisher": { "@id": "https://collegelouisemichel.net/#person" }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://collegelouisemichel.net/#person",
+            "name": "M. Bouteba",
+            "jobTitle": "Professeur de technologie",
+            "description": "Professeur de technologie au Collège Louise Michel à Paris (10ème), auteur et responsable éditorial de ce site pédagogique personnel.",
+            "url": "https://collegelouisemichel.net/",
+            "sameAs": ["https://fr.tipeee.com/revizon/"],
+            "worksFor": { "@id": "https://collegelouisemichel.net/#college-louise-michel" },
+            "knowsAbout": [
+              "Technologie collège",
+              "Programme Éducation Nationale",
+              "Programmation Arduino",
+              "Systèmes automatisés",
+              "Analyse fonctionnelle",
+              "CAO SketchUp",
+              "Robotique pédagogique",
+              "Intelligence Artificielle"
+            ]
+          },
+          {
+            "@type": "MiddleSchool",
+            "@id": "https://collegelouisemichel.net/#college-louise-michel",
+            "name": "Collège Louise Michel",
+            "url": "https://pia.ac-paris.fr/serail/jcms/s1_2003410/fr/college-louise-michel",
             "address": {
               "@type": "PostalAddress",
               "addressLocality": "Paris",
               "addressRegion": "Île-de-France",
               "addressCountry": "FR"
-            },
-            "sameAs": [
-              "https://pia.ac-paris.fr/serail/jcms/s1_2003410/fr/college-louise-michel",
-              "https://www.ac-paris.fr/"
-            ]
-          },
-          {
-            "@type": "WebSite",
-            "url": "https://collegelouisemichel.net",
-            "name": "La technologie au collège",
-            "potentialAction": {
-              "@type": "SearchAction",
-              "target": "https://collegelouisemichel.net/?s={search_term_string}",
-              "query-input": "required name=search_term_string"
             }
           }
         ]
       }
     </script>
 
+    {articleSchema && (
+      <script is:inline type="application/ld+json" set:html={articleSchema} />
+    )}
+
     {isCourse && courseSchema && (
       <script is:inline type="application/ld+json" set:html={courseSchema} />
     )}
 
-    <!-- Person Schema — Auteur du site -->
-    <script is:inline type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "@id": "https://collegelouisemichel.net/#person",
-        "name": "M. Bouteba",
-        "jobTitle": "Professeur de technologie",
-        "description": "M. Bouteba, enseignant de technologie au Collège Louise Michel à Paris (10ème), auteur de ressources pédagogiques gratuites alignées sur le programme de l'Éducation Nationale française.",
-        "sameAs": ["https://fr.tipeee.com/revizon/"],
-        "worksFor": {
-          "@type": "EducationalOrganization",
-          "@id": "https://collegelouisemichel.net/#organization",
-          "name": "Collège Louise Michel",
-          "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Paris",
-            "addressRegion": "Île-de-France",
-            "addressCountry": "FR"
-          }
-        },
-        "knowsAbout": [
-          "Technologie collège",
-          "Programme Éducation Nationale",
-          "Programmation Arduino",
-          "Systèmes automatisés",
-          "Analyse fonctionnelle",
-          "CAO SketchUp",
-          "Robotique pédagogique",
-          "Intelligence Artificielle"
-        ],
-        "url": "https://collegelouisemichel.net"
-      }
-    </script>
   </head>
   <body>
-    <QuickAccessBar />
+    <!-- Lien d'évitement : premier arrêt clavier, visible seulement au focus -->
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
     <GlobalNav />
-    <BackgroundPattern />
+    <span id="contenu" tabindex="-1"></span>
     <ThemeToggle />
     <NewsletterPopup />
+    {showBreadcrumb && (
+      <div class="crumb-bar"><Breadcrumb /></div>
+    )}
     <slot />
 
     <!-- Section auteur -->
-    <section class="author-section">
+    <aside class="author-section" aria-label="Auteur du site">
       <div class="author-inner">
-        <div class="author-avatar">👨‍🏫</div>
+        <div class="author-avatar" aria-hidden="true"><Icon name="teacher" /></div>
         <div class="author-body">
           <p class="author-name">M. Bouteba — Professeur de technologie au Collège Louise Michel, Paris</p>
           <p class="author-desc">
@@ -164,13 +184,17 @@ const courseSchema = isCourse ? JSON.stringify({
             Toutes les ressources sont alignées sur le programme officiel de l'Éducation Nationale
             et testées avec de vrais élèves en classe.
           </p>
+          <p class="author-disclaimer">
+            Site pédagogique personnel : ce n'est pas le site officiel du collège. Pour les informations de l'établissement,
+            consultez le <a href="https://pia.ac-paris.fr/serail/jcms/s1_2003410/fr/college-louise-michel" target="_blank" rel="noopener noreferrer">site officiel du Collège Louise Michel<span class="sr-only"> (nouvel onglet)</span></a>.
+          </p>
           <p class="author-meta">Mis à jour : mars 2026 · Ressources gratuites · Programme officiel</p>
           <a href="/actualites/preparer-brevet-technologie/" class="author-link">
             Lire le guide complet pour préparer le Brevet →
           </a>
         </div>
       </div>
-    </section>
+    </aside>
 
     <!-- T9 : Ad avant footer (optimisation AdSense) -->
     <div class="footer-ad">
@@ -178,40 +202,53 @@ const courseSchema = isCourse ? JSON.stringify({
     </div>
 
     <footer class="site-footer">
-      <!-- T10 : Bannière Tipeee -->
-      <div class="tipeee-banner">
-        <p class="tipeee-description">
-          Ce site est <strong>100&nbsp;% gratuit</strong> et sans publicité intrusive.<br class="tipeee-br" />
-          Si les cours vous ont aidé, un petit coup de pouce fait vraiment la différence&nbsp;!
-        </p>
-        <a
-          href="https://fr.tipeee.com/revizon/"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="tipeee-link"
-        >
-          <span class="tipeee-heart">❤️</span>
-          <div class="tipeee-text">
-            <span class="tipeee-title">Soutenir ce site</span>
-            <span class="tipeee-sub">Contribuez sur Tipeee — 1&nbsp;€ aide déjà&nbsp;!</span>
-          </div>
-          <span class="tipeee-arrow">→</span>
-        </a>
+      <div class="footer-inner">
+        <nav class="footer-col" aria-label="Pages du site">
+          <p class="footer-title">Le site</p>
+          <ul role="list">
+            <li><a href="/actualites/">Actualités</a></li>
+            <li><a href="/politique-confidentialite/">Politique de confidentialité</a></li>
+            <li><a href="/materiel-recommande/">Matériel recommandé</a></li>
+          </ul>
+        </nav>
+
+        <!-- Liens de l'ancienne barre d'accès rapide (destinations inchangées) -->
+        <nav class="footer-col" aria-label="Liens utiles">
+          <p class="footer-title">Liens utiles</p>
+          <ul role="list">
+            {EXTERNAL_LINKS.map((e) => (
+              <li>
+                <a href={e.href} target="_blank" rel="noopener noreferrer" aria-label={e.ariaLabel}>
+                  {e.label} <span aria-hidden="true">↗</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <!-- T10 : Bannière Tipeee -->
+        <div class="footer-col tipeee-banner">
+          <p class="footer-title">Soutenir</p>
+          <p class="tipeee-description">
+            Ce site est <strong>100&nbsp;% gratuit</strong> et sans publicité intrusive.<br class="tipeee-br" />
+            Si les cours vous ont aidé, un petit coup de pouce fait vraiment la différence&nbsp;!
+          </p>
+          <a
+            href="https://fr.tipeee.com/revizon/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="tipeee-link"
+          >
+            <span class="tipeee-heart" aria-hidden="true"><Icon name="heart" /></span>
+            <div class="tipeee-text">
+              <span class="tipeee-title">Soutenir ce site</span>
+              <span class="tipeee-sub">Contribuez sur Tipeee — 1&nbsp;€ aide déjà&nbsp;!</span>
+            </div>
+            <span class="tipeee-arrow">→</span>
+          </a>
+        </div>
       </div>
-
-      <a href="/politique-confidentialite">Politique de confidentialité</a>
-      <span class="footer-sep">·</span>
-      <a href="/materiel-recommande">Matériel recommandé</a>
     </footer>
-
-    <!-- Initialize AOS on the client side -->
-    <script>
-      import AOS from 'aos';
-      AOS.init({
-        duration: 800,
-        once: false
-      });
-    </script>
 
     <!-- Mode Dyslexique -->
     <script>
@@ -250,19 +287,31 @@ const courseSchema = isCourse ? JSON.stringify({
   :root {
     --primary: #2563eb;
     --primary-dark: #1e3a8a;
-    --background: #f8fafc;
-    --text: #1e293b;
+    /* Alias vers les tokens « Bureau d'études » (src/styles/tokens.css) */
+    --background: var(--paper);
+    --text: var(--ink);
     --card-bg: #ffffff;
     --border-color: #e2e8f0;
+    /* Couleurs de titres/accents : remplacent le #1e3a8a codé en dur (illisible en sombre) */
+    --heading: #1e3a8a;          /* titres, textes d'accent, filets */
+    --surface-strong: #1e3a8a;   /* bandeaux pleins avec texte blanc */
+    --ink-on-light: #1e3a8a;     /* texte posé sur un fond clair qui reste clair dans les deux thèmes */
+    /* Boutons pleins à texte blanc (séparés de --primary, qui sert aussi de couleur de lien) */
+    --primary-solid: #2563eb;        /* blanc : 5,17:1 */
+    --primary-solid-hover: #1e3a8a;  /* blanc : 10,4:1 */
   }
 
   [data-theme="dark"] {
-    --primary: #3b82f6;
+    --primary: #60a5fa;          /* liens/texte : 5,75:1 sur #1e293b · 7,0:1 sur #0f172a */
     --primary-dark: #60a5fa;
-    --background: #0f172a;
-    --text: #f1f5f9;
+    --primary-solid: #2563eb;        /* blanc : 5,17:1 */
+    --primary-solid-hover: #1d4ed8;  /* blanc : 6,70:1 */
+    --background: var(--paper);
+    --text: var(--ink);
     --card-bg: #1e293b;
     --border-color: #334155;
+    --heading: #93c5fd;          /* 10,9:1 sur #0f172a · 8,9:1 sur #1e293b */
+    --surface-strong: #1e40af;   /* texte blanc : 8,7:1 */
   }
 
   /* ── Mode Dyslexique ── */
@@ -272,6 +321,11 @@ const courseSchema = isCourse ? JSON.stringify({
     font-weight: normal;
     font-style: normal;
     font-display: swap;
+  }
+
+  /* Les titres gardent l'espacement élargi du mode dyslexie (au lieu du resserrement des titres) */
+  body.dyslexic-mode :is(h1, h2, h3, h4) {
+    letter-spacing: inherit !important;
   }
 
   body.dyslexic-mode {
@@ -289,7 +343,7 @@ const courseSchema = isCourse ? JSON.stringify({
   }
 
   html {
-    font-family: system-ui, sans-serif;
+    font-family: var(--font-sans);
     background: var(--background);
     color: var(--text);
     scroll-behavior: smooth;
@@ -298,90 +352,160 @@ const courseSchema = isCourse ? JSON.stringify({
 
   body {
     min-height: 100vh;
-    line-height: 1.6;
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── Échelle typographique de base (premium-web-design §3) ──
+     Spécificité (0,0,2) : l'emporte sur la remise à zéro de Tailwind (h1 { font-size: inherit })
+     mais pas sur les styles propres des pages et composants (h1[data-astro-cid-…]). */
+  body :is(h1, h2, h3, h4) {
+    font-weight: 700;
+    line-height: var(--lh-title);
+    letter-spacing: -0.02em;
+    /* Un mot long (« Technologiques ») peut se couper plutôt que déborder à 320 px */
+    overflow-wrap: anywhere;
+  }
+  body h1 { font-size: var(--fs-h1); font-weight: 800; letter-spacing: -0.03em; }
+  body h2 { font-size: var(--fs-h2); }
+  body h3 { font-size: var(--fs-h3); }
+  body h4 { font-size: var(--fs-h4); }
+
+  /* Surligneur pédagogique (premium-web-design §7) — n'est appliqué qu'aux notions choisies */
+  mark, .surligne {
+    background: linear-gradient(transparent 60%, var(--mark) 60%);
+    color: inherit;
+    padding: 0 2px;
+  }
+
+  /* Focus clavier visible partout (les composants qui définissent le leur restent prioritaires) */
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  /* Mouvement réduit : animations et transitions quasi nulles sur tout le site */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 
   main {
     max-width: 1200px;
     margin: 0 auto;
-    padding: 2rem;
+    padding: 2rem var(--gutter);
   }
 
-  /* Améliorer le contraste des cartes en mode sombre */
-  [data-theme="dark"] .news-card,
-  [data-theme="dark"] .highlight-card,
+  /* Améliorer le contraste des cartes en mode sombre
+     (LOT 5, phase 5 : sélecteurs sans balisage retirés — news-card, highlight-card, methodology-item, presentation) */
   [data-theme="dark"] .resource-card,
-  [data-theme="dark"] .methodology-item,
-  [data-theme="dark"] .intro-section,
-  [data-theme="dark"] .presentation {
+  [data-theme="dark"] .intro-section {
     background: var(--card-bg);
   }
 
-  [data-theme="dark"] .level-button {
-    background: var(--card-bg);
-    border: 1px solid var(--border-color);
-  }
 
+  /* Attribution à l'auteur — refonte « Atelier lumineux » : carte blanche, avatar dans une pastille */
   .author-section {
-    background: #f8fafc;
-    padding: 1.5rem 1rem;
-    margin-top: 2rem;
+    margin-top: var(--sp-8);
+    padding: 0 1rem;
   }
 
   .author-inner {
-    max-width: 720px;
+    max-width: 820px;
     margin: 0 auto;
     display: flex;
     align-items: flex-start;
-    gap: 1rem;
+    gap: var(--sp-5);
+    padding: var(--sp-5) var(--sp-6);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
   }
 
   .author-avatar {
-    font-size: 2.5rem;
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
     flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--brand-grad);
+    color: #ffffff;
+    font-size: 1.75rem;
     line-height: 1;
   }
 
   .author-name {
     font-weight: 700;
-    color: #1e293b;
+    color: var(--title);
     margin-bottom: 0.35rem;
-    font-size: 1rem;
+    font-size: 1.0625rem;
+    line-height: 1.35;
   }
 
   .author-desc {
-    color: #475569;
-    font-size: 0.875rem;
+    color: var(--graphite);
+    font-size: 0.9375rem;
     line-height: 1.6;
     margin-bottom: 0.5rem;
   }
 
+  .author-disclaimer {
+    color: var(--graphite);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    margin-bottom: 0.5rem;
+  }
+
+  .author-disclaimer a,
   .author-link {
-    color: #2563eb;
-    font-size: 0.875rem;
+    color: var(--c-5eme-ink);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+    text-underline-offset: 3px;
+  }
+
+  .author-link {
+    display: inline-block;
+    margin-top: var(--sp-1);
+    font-size: 0.9375rem;
+    font-weight: 700;
     text-decoration: none;
   }
 
+  .author-disclaimer a:hover,
+  .author-link:hover {
+    text-decoration: underline;
+    text-decoration-color: currentColor;
+  }
+
   .author-meta {
-    font-size: 0.75rem;
-    color: #94a3b8;
+    font-size: var(--fs-meta);
+    color: var(--muted);
     margin-bottom: 0.4rem;
   }
 
-  .author-link:hover {
-    text-decoration: underline;
+  @media (max-width: 640px) {
+    .author-inner { padding: var(--sp-4); gap: var(--sp-4); }
+    .author-avatar { width: 44px; height: 44px; font-size: 1.375rem; }
   }
 
-  [data-theme="dark"] .author-section {
-    background: #1e293b;
-  }
-
-  [data-theme="dark"] .author-name {
-    color: #f1f5f9;
-  }
-
-  [data-theme="dark"] .author-desc {
-    color: #94a3b8;
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
   }
 
   .footer-ad {
@@ -390,108 +514,122 @@ const courseSchema = isCourse ? JSON.stringify({
     padding: 0 2rem;
   }
 
+  /* ── Lien d'évitement ── */
+  .skip-link {
+    position: absolute;
+    left: var(--sp-4);
+    top: -100px;
+    z-index: 1000;
+    padding: var(--sp-2) var(--sp-4);
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: var(--radius);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .skip-link:focus { top: var(--sp-2); }
+  #contenu { display: block; height: 0; outline: none; }
+
+  /* ── Fil d'Ariane des pages sans gabarit de classe (même alignement que le <main> de ClassLayout) ── */
+  .crumb-bar {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1.25rem var(--gutter) 0;
+  }
+  .crumb-bar .crumbs { margin-bottom: 0; }
+
+  /* ── Pied de page « Atelier lumineux » : fond blanc, bouton Tipeee en pilule ── */
   .site-footer {
-    text-align: center;
-    padding: 1.5rem 1rem;
-    margin-top: 1rem;
-    border-top: 1px solid var(--border-color);
-    font-size: 0.85rem;
+    margin-top: var(--sp-7);
+    border-top: 1px solid var(--rule);
+    background: var(--surface);
+    font-size: var(--fs-small);
+    color: var(--graphite);
   }
-
-  .tipeee-banner {
-    margin-bottom: 1rem;
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--sp-7) 2rem var(--sp-7);
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.4fr;
+    gap: var(--sp-6);
   }
+  .footer-title {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--title);
+    margin-bottom: var(--sp-3);
+  }
+  .footer-col ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .footer-col li + li { margin-top: var(--sp-1); }
+  .site-footer a {
+    color: var(--ink);
+    text-decoration: none;
+    display: inline-block;
+    padding: 6px 0;
+    transition: color var(--t-fast);
+  }
+  .site-footer a:hover { color: var(--c-5eme-ink); text-decoration: underline; text-underline-offset: 3px; }
 
+  .tipeee-banner { margin: 0; }
   .tipeee-description {
-    font-size: 0.82rem;
-    color: #64748b;
+    font-size: var(--fs-small);
+    color: var(--graphite);
     line-height: 1.6;
-    margin-bottom: 0.75rem;
+    margin-bottom: var(--sp-4);
   }
-
-  [data-theme="dark"] .tipeee-description {
-    color: #94a3b8;
-  }
-
-  .tipeee-br {
-    display: none;
-  }
-
+  .tipeee-br { display: none; }
   @media (min-width: 480px) {
-    .tipeee-br {
-      display: inline;
-    }
+    .tipeee-br { display: inline; }
   }
-
-  .tipeee-link {
+  .site-footer .tipeee-link {
     display: inline-flex;
     align-items: center;
-    gap: 0.75rem;
-    background: linear-gradient(135deg, #e0e7ff 0%, #ede9fe 100%);
-    color: #3730a3;
-    padding: 0.7rem 1.5rem;
-    border-radius: 2rem;
+    gap: var(--sp-3);
+    padding: var(--sp-2) var(--sp-5) var(--sp-2) var(--sp-3);
+    border: 1px solid #C7D2FE;
+    border-radius: var(--radius-pill);
+    background: #EEF2FF;
+    color: #312E81;
     text-decoration: none;
-    font-weight: 600;
-    font-size: 0.9rem;
-    border: 1px solid #c7d2fe;
-    transition: all 0.25s ease;
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--t-fast) var(--ease-out), box-shadow var(--t-fast);
   }
-
-  .tipeee-link:hover {
-    background: linear-gradient(135deg, #c7d2fe 0%, #ddd6fe 100%);
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(99,102,241,0.25);
-    text-decoration: none;
-  }
-
-  [data-theme="dark"] .tipeee-link {
-    background: linear-gradient(135deg, #1e1b4b 0%, #2e1065 100%);
-    color: #c4b5fd;
-    border-color: #4338ca40;
-  }
-
-  [data-theme="dark"] .tipeee-link:hover {
-    background: linear-gradient(135deg, #312e81 0%, #4c1d95 100%);
-  }
-
+  .site-footer .tipeee-link:hover { transform: translateY(-1px); box-shadow: var(--shadow-md); color: #312E81; text-decoration: none; }
+  [data-theme="dark"] .site-footer .tipeee-link { background: #1E1B4B; border-color: #3730A3; color: #E0E7FF; }
+  [data-theme="dark"] .site-footer .tipeee-link:hover { color: #E0E7FF; }
   .tipeee-heart {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #ffffff;
     font-size: 1.1rem;
+    color: #DC2626;
+    line-height: 1;
+    box-shadow: var(--shadow-sm);
   }
-
   .tipeee-text {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    line-height: 1.2;
+    line-height: 1.25;
   }
+  .tipeee-title { font-weight: 700; font-size: 0.9375rem; }
+  .tipeee-sub { font-size: 0.8125rem; opacity: 0.85; }
+  .tipeee-arrow { opacity: 0.7; }
 
-  .tipeee-title {
-    font-weight: 700;
-    font-size: 0.85rem;
-  }
-
-  .tipeee-sub {
-    font-size: 0.75rem;
-    opacity: 0.8;
-  }
-
-  .tipeee-arrow {
-    font-size: 1rem;
-    opacity: 0.7;
-  }
-
-  .footer-sep {
-    margin: 0 0.5rem;
-    color: var(--border-color);
-  }
-
-  .site-footer a {
-    color: var(--primary);
-    text-decoration: none;
-  }
-
-  .site-footer a:hover {
-    text-decoration: underline;
+  @media (max-width: 760px) {
+    .crumb-bar { padding-top: 1rem; }
+    .footer-inner {
+      grid-template-columns: 1fr;
+      gap: var(--sp-5);
+      padding: var(--sp-5) 1rem var(--sp-6);
+    }
   }
 </style>

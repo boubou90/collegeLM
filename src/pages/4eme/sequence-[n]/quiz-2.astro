@@ -1,0 +1,138 @@
+---
+// LOT 5, phase 3 : plus de lien « Retour à la séquence N » ici — le fil d'Ariane (… / Séquence N / Quiz) le fournit.
+import Layout from '../../../layouts/Layout.astro';
+import SequenceQuiz from '../../../components/SequenceQuiz';
+import { extraQuizData } from '../../../data/quizData';
+import { extraQuizMeta } from '../../../data/seoMeta';
+
+// Seconds quiz de séquence (LOT 3 ter) : questions déplacées depuis d'autres quiz, voir quizData.ts.
+export function getStaticPaths() {
+  return Object.keys(extraQuizData['4eme'] ?? {}).map(n => ({ params: { n } }));
+}
+
+const { n } = Astro.params;
+const seqNum = parseInt(n);
+const quiz = extraQuizData['4eme'][seqNum];
+const meta = extraQuizMeta('4eme', seqNum, quiz.questions.length);
+// Exemples de questions réellement posées dans le quiz (sans les réponses), rendus en HTML
+// pour que le sujet soit compréhensible sans JavaScript.
+const sample = quiz.questions.slice(0, 3).map(q => q.q);
+---
+
+<Layout title={meta.title} description={meta.description}>
+  <main data-level="4eme" style="max-width: 800px; margin: 0 auto; padding: 2rem 1rem;">
+    <header class="quiz-intro">
+      <p class="quiz-eyebrow">Technologie 4ème · Séquence {seqNum} · Quiz 2</p>
+      <h1>Quiz 2 : {quiz.title}</h1>
+      <p>
+        {quiz.questions.length} questions à choix multiples pour vérifier ce que tu as retenu.
+        Chaque question propose quatre réponses ; ton score s'affiche à la fin.
+      </p>
+      <details class="quiz-sample">
+        <summary>Exemples de questions</summary>
+        <ul>
+          {sample.map(q => <li>{q}</li>)}
+        </ul>
+      </details>
+      <details class="quiz-sample quiz-all">
+        <summary>Voir les {quiz.questions.length} questions du quiz</summary>
+        <!-- Énoncés réels (extraQuizData dans src/data/quizData.ts), sans les réponses ni la correction -->
+        <ol>
+          {quiz.questions.map(q => <li>{q.q}</li>)}
+        </ol>
+      </details>
+    </header>
+    <SequenceQuiz
+      client:load
+      questions={quiz.questions}
+      sequenceTitle={quiz.title}
+      level="4eme"
+      sequenceNumber={seqNum}
+      scopeLabel="sur ce thème"
+      quizId="quiz-2"
+    />
+  </main>
+</Layout>
+
+<style>
+  /* LOT D : en-tête de page de quiz (« Bureau d'études ») — repère mono, titre à l'encre, encadré de portée
+     et détails sur les tokens (clair et sombre), couleur du niveau via data-level. Textes inchangés. */
+  /* Refonte « Atelier lumineux » : en-tête en carte, repère du niveau en pastille. */
+  .quiz-intro {
+    margin-bottom: var(--sp-5);
+    padding: var(--card-pad) var(--card-pad-lg);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .quiz-eyebrow {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: var(--radius-pill);
+    background: var(--level-soft);
+    font-size: var(--fs-meta);
+    font-weight: 800;
+    color: var(--level-ink);
+    margin-bottom: var(--sp-3);
+  }
+
+  /* Refonte : police du système, sans fichier à charger — plus de changement de nombre de lignes au
+     chargement (cause du décalage CLS des lots A1 et D), le titre peut grandir légèrement. */
+  .quiz-intro h1 {
+    font-size: clamp(1.375rem, 1.1rem + 1.2vw, 1.75rem);
+    font-weight: 800;
+    line-height: var(--lh-title);
+    letter-spacing: -0.025em;
+    color: var(--title);
+    margin-bottom: var(--sp-3);
+  }
+
+  .quiz-intro p {
+    color: var(--graphite);
+    line-height: 1.6;
+  }
+
+  .quiz-sample {
+    margin-top: var(--sp-2);
+    color: var(--ink);
+    border-top: var(--rule-w) solid var(--rule);
+    padding-top: var(--sp-2);
+  }
+
+  .quiz-sample + .quiz-sample {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .quiz-sample summary {
+    cursor: pointer;
+    font-weight: 600;
+    padding: var(--sp-1) 0;
+  }
+
+  .quiz-sample summary:hover {
+    color: var(--level-ink);
+  }
+
+  .quiz-sample ul {
+    margin: 0.5rem 0 0 1.25rem;
+    line-height: 1.6;
+  }
+
+  .quiz-all ol {
+    margin: 0.5rem 0 0 1.5rem;
+    line-height: 1.6;
+  }
+
+  .quiz-all li + li {
+    margin-top: 0.25rem;
+  }
+
+  .quiz-sample summary:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+    border-radius: var(--radius);
+  }
+</style>

@@ -6,10 +6,10 @@ import BackButton from '../../../components/BackButton.astro';
 
 <ClassLayout title="Affectation en 2de générale et technologique" level="3eme">
   <div class="container">
-    <BackButton href="/3eme/orientation" />
+    <BackButton href="/3eme/orientation/" />
     <h1>Affectation en 2de générale et technologique</h1>
 
-    <div class="introduction" data-aos="fade-up">
+    <div class="introduction">
       <p>
         L'affectation en seconde générale et technologique est une étape importante de votre orientation. 
         Pour vous aider dans votre choix, consultez la carte interactive des lycées de l'académie de Paris 
@@ -17,7 +17,7 @@ import BackButton from '../../../components/BackButton.astro';
       </p>
     </div>
 
-    <div class="info-section" data-aos="fade-up">
+    <div class="info-section">
       <h2>Accéder à la carte interactive</h2>
       <div class="access-card">
         <div class="card-content">
@@ -40,7 +40,7 @@ import BackButton from '../../../components/BackButton.astro';
       </div>
     </div>
 
-    <div class="guide-section" data-aos="fade-up">
+    <div class="guide-section">
       <h2>Comment utiliser la carte</h2>
       <div class="steps-grid">
         <div class="step-card">
@@ -66,7 +66,7 @@ import BackButton from '../../../components/BackButton.astro';
       </div>
     </div>
 
-    <div class="resources-section" data-aos="fade-up">
+    <div class="resources-section">
       <h2>Ressources complémentaires</h2>
       <div class="resources-grid">
         <a href="https://www.ac-paris.fr/l-affectation-au-lycee-121693" target="_blank" rel="noopener noreferrer" class="resource-card">
@@ -83,6 +83,7 @@ import BackButton from '../../../components/BackButton.astro';
 </ClassLayout>
 
 <style>
+  /* LOT 5, phase 3 : couleurs figées remplacées par les tokens clair/sombre (src/styles/tokens.css) */
   .container {
     max-width: 1200px;
     margin: 0 auto;
@@ -103,7 +104,7 @@ import BackButton from '../../../components/BackButton.astro';
   }
 
   .introduction {
-    background: white;
+    background: var(--surface);
     padding: 2rem;
     border-radius: 1rem;
     margin-bottom: 2rem;
@@ -111,13 +112,13 @@ import BackButton from '../../../components/BackButton.astro';
   }
 
   .introduction p {
-    color: #64748b;
+    color: var(--muted);
     line-height: 1.6;
     font-size: 1.1rem;
   }
 
   .info-section, .guide-section, .resources-section {
-    background: white;
+    background: var(--surface);
     padding: 2rem;
     border-radius: 1rem;
     margin-bottom: 2rem;
@@ -125,7 +126,9 @@ import BackButton from '../../../components/BackButton.astro';
   }
 
   .access-card {
-    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    /* LOT F, phase 3 : couleur unie au lieu du dégradé — teinte foncée de l'ancien dégradé, pour que le
+       texte secondaire (opacité 0,9) reste au-dessus de 4,5:1 (clair : 10,4:1 ; sombre : 6,7:1) */
+    background: var(--primary-solid-hover);
     border-radius: 0.75rem;
     padding: 2rem;
     color: white;
@@ -146,7 +149,7 @@ import BackButton from '../../../components/BackButton.astro';
     align-items: center;
     gap: 0.5rem;
     padding: 0.75rem 1.5rem;
-    background: white;
+    background: var(--surface);
     color: var(--primary);
     text-decoration: none;
     border-radius: 0.5rem;
@@ -161,12 +164,12 @@ import BackButton from '../../../components/BackButton.astro';
 
   .steps-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
     gap: 1.5rem;
   }
 
   .step-card {
-    background: #f8fafc;
+    background: var(--paper);
     padding: 1.5rem;
     border-radius: 0.75rem;
     position: relative;
@@ -178,7 +181,7 @@ import BackButton from '../../../components/BackButton.astro';
     left: -1rem;
     width: 2.5rem;
     height: 2.5rem;
-    background: var(--primary);
+    background: var(--primary-solid);
     color: white;
     border-radius: 50%;
     display: flex;
@@ -195,18 +198,18 @@ import BackButton from '../../../components/BackButton.astro';
   }
 
   .step-card p {
-    color: #4b5563;
+    color: var(--graphite);
     line-height: 1.6;
   }
 
   .resources-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
     gap: 1.5rem;
   }
 
   .resource-card {
-    background: #f8fafc;
+    background: var(--paper);
     padding: 1.5rem;
     border-radius: 0.75rem;
     text-decoration: none;
@@ -216,7 +219,7 @@ import BackButton from '../../../components/BackButton.astro';
 
   .resource-card:hover {
     transform: translateY(-5px);
-    background: var(--primary);
+    background: var(--primary-solid);
     color: white;
   }
 
@@ -226,7 +229,7 @@ import BackButton from '../../../components/BackButton.astro';
   }
 
   .resource-card p {
-    color: #4b5563;
+    color: var(--graphite);
   }
 
   .resource-card:hover p {

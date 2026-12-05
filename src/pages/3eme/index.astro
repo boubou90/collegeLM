@@ -1,4 +1,5 @@
 ---
+import Icon from '../../components/Icon.astro'; // LOT F, phase 4 : icônes SVG de l'interface
 import ClassLayout from '../../layouts/ClassLayout.astro';
 import ProgramPresentation from '../../components/ProgramPresentation.astro';
 import SequenceButtons from '../../components/SequenceButtons.astro';
@@ -7,25 +8,23 @@ import BrevetCountdown from '../../components/BrevetCountdown';
 const level = "3eme";
 const programDescription = `En classe de troisième, le programme de technologie comprend l'étude des objets techniques, l'analyse de leur fonctionnement et leur impact sur la société. On aborde également des activités pratiques qui relient les sciences à la technologie, souvent à travers des projets de design et de conception. Ce programme vise à amener les élèves à développer une compréhension critique des technologies et de leurs applications dans divers domaines, y compris des liaisons avec les sciences de la vie et de la terre (SVT) et la physique-chimie.
 
-Séquence 1 : Le système de navigation
+Séquence 1 : Chaînes d'énergie et d'information
 Séquence 2 : Le smartphone, entre innovation et responsabilité
-Séquence 3 : Le système de navigation
+Séquence 3 : Le système de navigation : entre technologie et règles de la société
 Séquence 4 : Comprendre l'impact du numérique sur la société et les métiers
 Séquence 5 : Datas : Le poids caché de nos vies numériques
 Séquence 6 : L'OST idéal : L'ordinateur Raspberry Pi
-Séquence 7 : L'OST idéal : Trottinette électrique et VAE
+Séquence 7 : L’OST idéal : Trottinette électrique et VAE
 Séquence 8 : Les secrets du mBot
-Séquence 9 : La vie du VAE en données
-Séquence 10 : Les chemins de l'information
-Séquence 11 : Le volet à lames orientables à l'ère de l'IA`;
+Séquence 9 : La vie du VAE racontée par ses données
+Séquence 10 : Révisions Brevet`;
 
 const cours = [
-  { label: "Chaînes d'énergie et d'information", href: "/3eme/cours/cours-chaine-energie-information", color: "#ef4444" },
-  { label: "Adressage IP",                        href: "/3eme/cours/adressage-IP",                   color: "#3b82f6" },
-  { label: "La Bête à Cornes",                    href: "/3eme/cours/la-bete-a-cornes",               color: "#10b981" },
-  { label: "Étude du Besoin",                     href: "/3eme/cours/etude-du-besoin",                color: "#f59e0b" },
-  { label: "Les Logigrammes",                     href: "/3eme/cours/les-logigrammes",                color: "#8b5cf6" },
-  { label: "Les Formes d'Énergies",               href: "/3eme/cours/les-formes-d-energies",          color: "#0891b2" },
+  { label: "Chaînes d'énergie et d'information", href: "/3eme/cours/cours-chaine-energie-information/", color: "#ef4444" },
+  { label: "Adressage IP",                        href: "/3eme/cours/adressage-IP/",                   color: "#3b82f6" },
+  { label: "La Bête à Cornes",                    href: "/3eme/cours/la-bete-a-cornes/",               color: "#10b981" },
+  { label: "Les Logigrammes",                     href: "/3eme/cours/les-logigrammes/",                color: "#8b5cf6" },
+  { label: "Les Formes d'Énergies",               href: "/3eme/cours/les-formes-d-energies/",          color: "#0891b2" },
 ];
 ---
 
@@ -40,19 +39,24 @@ const cours = [
     description={programDescription}
   />
 
+  <section class="unavailable-sequences" aria-labelledby="unavailable-title">
+    <h2 id="unavailable-title">Séquences prévues au programme mais ressources non disponibles sur ce site</h2>
+    <ul>
+      <li>Les chemins de l'information</li>
+      <li>Le volet à lames orientables à l'ère de l'IA</li>
+    </ul>
+  </section>
+
   <!-- COURS -->
-  <h2 class="section-title" data-aos="fade-up">Cours</h2>
-  <div class="card-grid" data-aos="fade-up">
+  <h2 class="section-title">Cours</h2>
+  <div class="card-grid" data-level="3eme">
     {cours.map((c, i) => (
       <a
         href={c.href}
         class="card"
-        style={`--c: ${c.color}`}
-        data-aos="fade-up"
-        data-aos-delay={i * 80}
       >
         <span class="card-badge">3ème</span>
-        <svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg class="card-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
           <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
         </svg>
@@ -62,8 +66,8 @@ const cours = [
   </div>
 
   <!-- SÉQUENCES -->
-  <h2 class="section-title" data-aos="fade-up">Séquences</h2>
-  <SequenceButtons count={11} level={level} />
+  <h2 class="section-title">Séquences</h2>
+  <SequenceButtons count={10} level={level} />
 
   <section class="mt-12 p-6 bg-orange-50 rounded-xl" id="programme">
     <h2 class="text-xl font-bold text-orange-800 mb-4">
@@ -75,7 +79,7 @@ const cours = [
     </p>
     <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
       <div class="bg-white rounded-lg p-4 border border-orange-100">
-        <h3 class="font-bold text-orange-700 mb-2">📝 Préparation au Brevet DNB</h3>
+        <h3 class="font-bold text-orange-700 mb-2"><Icon name="pencil" /> Préparation au Brevet DNB</h3>
         <p class="text-gray-600 text-sm leading-relaxed">
           L'épreuve de technologie au Brevet des Collèges (DNB) représente 50 points sur
           coefficient 1. Elle dure 1h30 et porte sur l'ensemble du programme de 3ème :
@@ -84,7 +88,7 @@ const cours = [
         </p>
       </div>
       <div class="bg-white rounded-lg p-4 border border-orange-100">
-        <h3 class="font-bold text-orange-700 mb-2">⚡ Chaînes d'énergie et d'information</h3>
+        <h3 class="font-bold text-orange-700 mb-2"><Icon name="bolt" /> Chaînes d'énergie et d'information</h3>
         <p class="text-gray-600 text-sm leading-relaxed">
           Analyse complète des systèmes techniques : identification des fonctions alimenter,
           distribuer, convertir et stocker dans la chaîne d'énergie ; acquérir, traiter et
@@ -93,7 +97,7 @@ const cours = [
         </p>
       </div>
       <div class="bg-white rounded-lg p-4 border border-orange-100">
-        <h3 class="font-bold text-orange-700 mb-2">🌱 Développement durable et éco-conception</h3>
+        <h3 class="font-bold text-orange-700 mb-2"><Icon name="sprout" /> Développement durable et éco-conception</h3>
         <p class="text-gray-600 text-sm leading-relaxed">
           Étude des impacts environnementaux des technologies, analyse du cycle de vie des produits,
           calcul d'empreinte carbone et comparaison de solutions énergétiques. Les élèves
@@ -101,7 +105,7 @@ const cours = [
         </p>
       </div>
       <div class="bg-white rounded-lg p-4 border border-orange-100">
-        <h3 class="font-bold text-orange-700 mb-2">🎓 Orientation post-3ème</h3>
+        <h3 class="font-bold text-orange-700 mb-2"><Icon name="cap" /> Orientation post-3ème</h3>
         <p class="text-gray-600 text-sm leading-relaxed">
           Découverte des filières technologiques : lycées professionnels (Bac Pro), lycées
           technologiques (STI2D, STL…), BTS et IUT. Les élèves explorent les métiers liés à la
@@ -123,81 +127,155 @@ const cours = [
 <style>
   h1 {
     text-align: center;
-    color: #1e3a8a;
+    color: var(--heading);
     margin-bottom: 2rem;
   }
 
+  /* Refonte « Atelier lumineux » : titre de section bleu nuit, petit trait au dégradé du niveau */
   .section-title {
-    font-size: 1.4rem;
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    font-size: var(--fs-h2);
     font-weight: 800;
-    color: #1e293b;
-    margin-top: 2.5rem;
-    margin-bottom: 1rem;
-    padding-bottom: 0.4rem;
-    border-bottom: 3px solid #e2e8f0;
-    letter-spacing: 0.01em;
+    color: var(--title);
+    margin-top: var(--sp-7);
+    margin-bottom: var(--sp-2);
+    letter-spacing: -0.02em;
+  }
+  .section-title::after {
+    content: '';
+    flex: 0 0 48px;
+    height: 6px;
+    margin-left: var(--sp-2);
+    border-radius: var(--radius-pill);
+    background: var(--level-grad);
   }
 
+  /* LOT 5, phase 3 : cartes de cours « Bureau d'études » — une seule couleur (3ème), plus de
+     couleur différente par cours ; texte en encre sur surface (lisible en clair et en sombre). */
   .card-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: var(--sp-4);
+    margin-top: var(--sp-5);
   }
 
   .card {
     position: relative;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    padding: 1.5rem 1rem 1rem;
-    background: var(--c);
-    color: white;
-    border-radius: 0.75rem;
+    align-items: flex-start;
+    gap: var(--sp-3);
+    min-height: 120px;
+    padding: var(--sp-5);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    color: var(--ink);
     text-decoration: none;
-    font-weight: 600;
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.12);
-    overflow: hidden;
+    transition: transform var(--t-open) var(--ease-out), box-shadow var(--t-open), border-color var(--t-open);
   }
 
   .card:hover {
-    transform: scale(1.02);
-    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
-    filter: brightness(1.08);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+    border-color: color-mix(in srgb, var(--level) 45%, var(--rule));
   }
+
+  .card:hover .card-label { color: var(--level-ink); }
 
   .card-badge {
     position: absolute;
-    top: 0.5rem;
-    right: 0.5rem;
-    background: rgba(255, 255, 255, 0.22);
-    color: white;
-    font-size: 0.65rem;
-    font-weight: 700;
-    padding: 0.15rem 0.5rem;
-    border-radius: 999px;
-    letter-spacing: 0.03em;
-    backdrop-filter: blur(4px);
+    top: var(--sp-4);
+    right: var(--sp-4);
+    padding: 2px 10px;
+    border-radius: var(--radius-pill);
+    background: var(--level-soft);
+    color: var(--level-ink);
+    font-size: var(--fs-meta);
+    font-weight: 800;
   }
 
   .card-icon {
-    width: 1.8rem;
-    height: 1.8rem;
-    opacity: 0.9;
+    width: 48px;
+    height: 48px;
+    padding: 12px;
+    border-radius: 14px;
+    background: var(--level-grad);
+    color: #ffffff;
   }
 
   .card-label {
-    font-size: 0.875rem;
-    font-weight: 700;
-    text-align: center;
-    line-height: 1.3;
+    font-size: 1.0625rem;
+    font-weight: 800;
+    color: var(--title);
+    line-height: 1.35;
   }
 
-  @media (max-width: 768px) {
-    .card-grid {
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    }
+  .unavailable-sequences {
+    margin: 1.5rem 0 2rem;
+    padding: 1rem 1.25rem;
+    border-left: 4px solid #64748b;
+    background: rgba(100, 116, 139, 0.08);
+    border-radius: 0 0.75rem 0.75rem 0;
+    color: var(--text);
+  }
+
+  .unavailable-sequences h2 {
+    font-size: 1.05rem;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+  }
+
+  .unavailable-sequences ul {
+    margin-left: 1.25rem;
+    line-height: 1.6;
+  }
+
+  /* ── LOT F, phase 2 : bloc « Programme officiel » (« Bureau d'études ») ──
+     Le balisage (classes Tailwind) et les textes sont inchangés ; ces règles, ciblées sur #programme,
+     remplacent les fonds pâles figés (qui restaient clairs en mode sombre) par les tokens du site.
+     Couleur du niveau : --level (filets) et --level-ink (titres, lisible en clair et en sombre). */
+  #programme {
+    background: var(--surface);
+    border: var(--rule-w) solid var(--rule);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+  }
+
+  #programme > h2 {
+    color: var(--title);
+    font-weight: 800;
+  }
+
+  #programme > p {
+    color: var(--ink);
+  }
+
+  #programme .grid > div {
+    background: var(--level-soft);
+    border: 0;
+    border-radius: var(--radius-lg);
+  }
+
+  #programme .grid h3 {
+    color: var(--level-ink);
+  }
+
+  #programme .grid p {
+    color: var(--graphite);
+  }
+
+  /* Encadré final (« 💡 … ») : fond papier et filet gauche du niveau au lieu du fond pâle */
+  #programme > div:last-child {
+    background: var(--surface-2);
+    border: var(--rule-w) solid var(--rule);
+    border-radius: var(--radius-lg);
+  }
+
+  #programme > div:last-child p {
+    color: var(--ink);
   }
 </style>

@@ -1,0 +1,244 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Search from '../components/Search';
+// R2 (404) : accès aux principales rubriques — mêmes destinations et libellés que l'en-tête (lecture seule)
+import { NAV_LINKS } from '../data/navigation';
+---
+
+<Layout
+  title="Page introuvable"
+  description="Cette page n'existe pas ou a été déplacée. Retrouvez les cours de technologie de 5ème, 4ème et 3ème du Collège Louise Michel."
+  noindex={true}
+>
+  <main class="not-found">
+    <p class="not-found-code" aria-hidden="true">404</p>
+    <h1>Cette page est introuvable</h1>
+    <p class="not-found-lead">
+      L'adresse est peut-être mal saisie, ou la page a été déplacée.
+      Choisis ton niveau ou utilise la recherche.
+    </p>
+
+    <ul class="not-found-levels" role="list">
+      <li><a href="/5eme/" class="lvl lvl-5">5ème</a></li>
+      <li><a href="/4eme/" class="lvl lvl-4">4ème</a></li>
+      <li><a href="/3eme/" class="lvl lvl-3">3ème</a></li>
+    </ul>
+
+    <div class="not-found-search">
+      <Search client:idle />
+    </div>
+
+    <!-- R2 : accès aux rubriques principales (liens ajoutés, signalés à l'auteur) -->
+    <nav class="not-found-more" aria-label="Rubriques principales">
+      <ul role="list">
+        {NAV_LINKS.map((l) => (
+          <li><a href={l.href} class="more-link">{l.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <p><a href="/" class="not-found-home">← Retour à l'accueil</a></p>
+  </main>
+</Layout>
+
+<style>
+  /* R2 (404) : identité R1.1 — carte centrée, code d'erreur dans une tuile au dégradé du site, accès aux
+     niveaux en pilules de même largeur (encre de chaque niveau), recherche en pilule, rubriques principales
+     en pilules secondaires, retour à l'accueil en bouton principal. noindex,follow et statut 404 inchangés. */
+  .not-found {
+    max-width: 720px;
+    margin: var(--sp-6) auto var(--sp-4);
+    padding: var(--sp-7) var(--card-pad-lg);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-md);
+    text-align: center;
+  }
+
+  /* Code d'erreur : tuile au dégradé du site (décoratif, masqué aux lecteurs d'écran) */
+  .not-found-code {
+    display: inline-grid;
+    place-items: center;
+    min-width: 132px;
+    height: 84px;
+    margin-bottom: var(--sp-5);
+    padding: 0 var(--sp-5);
+    border-radius: 24px;
+    background: var(--brand-grad);
+    box-shadow: var(--shadow-brand);
+    color: #ffffff;
+    font-size: 2.75rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  h1 {
+    margin-bottom: var(--sp-3);
+    color: var(--title);
+    font-size: var(--fs-h1);
+    font-weight: 800;
+    line-height: var(--lh-title);
+    letter-spacing: -0.03em;
+  }
+
+  .not-found-lead {
+    max-width: 46ch;
+    margin: 0 auto var(--sp-6);
+    color: var(--graphite);
+    font-size: var(--fs-lead);
+    line-height: 1.55;
+  }
+
+  /* Niveaux : 3 pilules de même largeur, encre de chaque niveau (blanc ≥ 5,1:1) */
+  .not-found-levels {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--sp-3);
+    max-width: 480px;
+    margin: 0 auto var(--sp-5);
+    list-style: none;
+  }
+
+  .lvl {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--btn-h);
+    padding: 0 var(--sp-4);
+    border-radius: var(--radius-pill);
+    color: #ffffff;
+    font-size: var(--btn-fs);
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform var(--t-fast) var(--ease-out), filter var(--t-fast);
+  }
+
+  .lvl-5 { background: #1D4ED8; }
+  .lvl-4 { background: #047857; }
+  .lvl-3 { background: #C2410C; }
+
+  .lvl:hover { transform: translateY(-2px); filter: brightness(1.08); }
+
+  /* Recherche : champ en pilule (composant partagé non modifié, stylé ici seulement) */
+  .not-found-search {
+    max-width: 480px;
+    margin: 0 auto var(--sp-6);
+    text-align: left;
+  }
+
+  .not-found-search :global(.search-container) {
+    position: static;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+
+  .not-found-search :global(.search-wrapper) { max-width: none; padding: 0; }
+  .not-found-search :global(.search-icon) { left: 18px; color: var(--muted); }
+
+  .not-found-search :global(.search-input) {
+    height: var(--btn-h);
+    padding: 0 48px;
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius-pill);
+    background: var(--surface-2);
+    color: var(--ink);
+    box-shadow: none;
+  }
+
+  .not-found-search :global(.search-input::placeholder) { color: var(--muted); }
+  .not-found-search :global(.search-input:focus) {
+    border-color: var(--focus);
+    background: var(--surface);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--focus) 18%, transparent);
+  }
+  .not-found-search :global(.search-input:focus-visible) { outline: 2px solid var(--focus); outline-offset: 1px; }
+  .not-found-search :global(.search-results) {
+    left: 0;
+    right: 0;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-lg);
+  }
+
+  /* Rubriques principales : pilules secondaires */
+  .not-found-more {
+    padding-top: var(--sp-5);
+    margin-bottom: var(--sp-5);
+    border-top: 1px solid var(--rule);
+  }
+
+  /* 3 pilules de même largeur, alignées sur les boutons de niveau (jamais 2 + 1) */
+  .not-found-more ul {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--sp-3);
+    max-width: 480px;
+    margin: 0 auto;
+    list-style: none;
+  }
+
+  .more-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 var(--sp-3);
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+    color: var(--title);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color var(--t-fast), border-color var(--t-fast);
+  }
+
+  .more-link:hover { background: var(--hover); border-color: var(--title); }
+
+  /* Retour à l'accueil : bouton principal au dégradé du site */
+  .not-found-home {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--btn-h);
+    padding: 0 var(--btn-pad-x);
+    border-radius: var(--radius-pill);
+    background: var(--brand-grad);
+    box-shadow: 0 10px 22px -10px rgba(67, 56, 202, 0.8);
+    color: #ffffff;
+    font-size: var(--btn-fs);
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform var(--t-fast) var(--ease-out);
+  }
+
+  .not-found-home:hover { transform: translateY(-2px); }
+
+  @media (max-width: 640px) {
+    .not-found {
+      margin: var(--sp-4) var(--gutter) var(--sp-4);
+      padding: var(--sp-6) var(--card-pad);
+      border-radius: var(--radius-lg);
+    }
+    .not-found-code { min-width: 112px; height: 72px; font-size: 2.25rem; border-radius: 20px; }
+    .not-found-lead { font-size: var(--fs-body); }
+    .not-found-home { width: 100%; }
+  }
+
+  @media (max-width: 374px) {
+    .not-found-levels,
+    .not-found-more ul { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lvl,
+    .more-link,
+    .not-found-home { transition: none; }
+  }
+</style>

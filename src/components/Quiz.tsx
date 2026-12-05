@@ -1,4 +1,6 @@
 import { useState, useEffect } from 'react';
+// LOT F, phase 4 : pictogrammes de l'interface en icônes SVG au lieu d'emojis.
+import Icon from './Icon';
 
 type ShuffledQ = { q: string; a: string[]; c: number; level: string; explanation: string };
 
@@ -56,6 +58,15 @@ const QUESTIONS = [
   },
 ];
 
+// LOT 5, phase 4 : couleurs du quiz d'accueil en tokens clair/sombre (src/styles/tokens.css).
+// Questions, réponses, explications, score et sauvegarde inchangés.
+// Encre de niveau pour le texte du badge (la couleur de base n'est pas lisible en texte).
+const LEVEL_INK: Record<string, string> = {
+  '5ème': 'var(--c-5eme-ink)',
+  '4ème': 'var(--c-4eme-ink)',
+  '3ème': 'var(--c-3eme-ink)',
+};
+
 const BADGE_COLORS: Record<string, string> = {
   '5ème': '#3B82F6',
   '4ème': '#10B981',
@@ -66,9 +77,9 @@ function Stars({ score, total }: { score: number; total: number }) {
   const pct = score / total;
   const filled = pct >= 0.8 ? 3 : pct >= 0.5 ? 2 : pct >= 0.2 ? 1 : 0;
   return (
-    <div style={{ fontSize: '2rem', letterSpacing: '0.2rem' }}>
+    <div style={{ fontSize: '2rem', display: 'flex', justifyContent: 'center', gap: '0.4rem', color: 'var(--ink)' }}>
       {Array.from({ length: 3 }, (_, i) => (
-        <span key={i} style={{ opacity: i < filled ? 1 : 0.2 }}>⭐</span>
+        <span key={i} style={{ opacity: i < filled ? 1 : 0.2 }}><Icon name="star" /></span>
       ))}
     </div>
   );
@@ -123,41 +134,42 @@ export default function Quiz() {
   };
 
   const container: React.CSSProperties = {
-    background: 'var(--card-bg)',
-    borderRadius: '1rem',
-    padding: '2rem',
-    marginTop: '2rem',
-    marginBottom: '2rem',
-    boxShadow: '0 4px 6px -1px rgba(0,0,0,0.1)',
+    // Refonte R1.1 : posé directement dans la carte « Teste tes connaissances » de l'accueil
+    // (plus de seconde carte imbriquée ; la carte de l'accueil donne le fond et les marges)
+    background: 'transparent',
+    border: 0,
+    padding: 0,
     maxWidth: '700px',
-    margin: '2rem auto',
+    margin: '0 auto',
+  };
+  const primaryBtn: React.CSSProperties = {
+    display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem',
+    minHeight: 'var(--btn-h)', padding: '0 var(--btn-pad-x)',
+    background: 'var(--brand-grad)',
+    color: '#ffffff', border: '1px solid transparent', borderRadius: 'var(--radius-pill)',
+    fontSize: '0.95rem', fontWeight: 700, cursor: 'pointer',
+    boxShadow: '0 10px 22px -10px rgba(67, 56, 202, 0.8)',
   };
 
   if (!started) {
     return (
       <section style={container}>
         <div style={{ textAlign: 'center' }}>
-          <div style={{ fontSize: '3rem', marginBottom: '0.5rem' }}>🧠</div>
-          <h2 style={{ color: '#1e3a8a', fontSize: '1.5rem', marginBottom: '0.5rem' }}>
+          <div style={{ display: 'grid', placeItems: 'center', width: 72, height: 72, margin: '0 auto 0.75rem', borderRadius: '50%', background: '#EEF2FF', fontSize: '2.25rem', color: '#4338CA' }} aria-hidden="true"><Icon name="bulb" /></div>
+          <h2 style={{ color: 'var(--title)', fontSize: '1.5rem', fontWeight: 800, marginBottom: '0.5rem' }}>
             Teste tes connaissances !
           </h2>
-          <p style={{ color: '#4b5563', marginBottom: '1.5rem', lineHeight: 1.6 }}>
+          <p style={{ color: 'var(--graphite)', marginBottom: '1.5rem', lineHeight: 1.6 }}>
             5 questions pour vérifier ce que tu as retenu en cours de technologie.
           </p>
           {bestScore !== null && (
-            <p style={{ color: '#64748b', fontSize: '0.9rem', marginBottom: '1rem' }}>
-              🏆 Meilleur score : <strong>{bestScore}/{QUESTIONS.length}</strong>
+            <p style={{ color: 'var(--muted)', fontSize: '0.9rem', marginBottom: '1rem' }}>
+              <Icon name="trophy" /> Meilleur score : <strong>{bestScore}/{QUESTIONS.length}</strong>
             </p>
           )}
           <button
             onClick={() => { setQuestions(shuffleAll(QUESTIONS)); setStarted(true); }}
-            style={{
-              padding: '0.75rem 2rem',
-              background: 'linear-gradient(135deg, #1e40af 0%, #7c3aed 100%)',
-              color: 'white', border: 'none', borderRadius: '2rem',
-              fontSize: '1rem', fontWeight: 700, cursor: 'pointer',
-              boxShadow: '0 4px 14px rgba(99,102,241,0.4)',
-            }}
+            style={{ ...primaryBtn, fontSize: '1rem' }}
           >
             Commencer le quiz →
           </button>
@@ -167,44 +179,41 @@ export default function Quiz() {
   }
 
   if (finished) {
-    const msg = score >= 5 ? 'Parfait ! Tu maîtrises le programme 🌟' :
-                score >= 3 ? 'Très bien ! Relis les parties manquées 📚' :
-                'Courage ! Reprends le cours et réessaie 💪';
+    // Seuils inchangés ; l'emoji de fin de message est remplacé par une icône (affichée après le texte).
+    const [msg, msgIcon] = score >= 5 ? ['Parfait ! Tu maîtrises le programme', 'sparkles'] :
+                score >= 3 ? ['Très bien ! Relis les parties manquées', 'book'] :
+                ['Courage ! Reprends le cours et réessaie', 'sprout'];
     return (
       <section style={container}>
         <div style={{ textAlign: 'center' }}>
           <Stars score={score} total={QUESTIONS.length} />
-          <h2 style={{ color: '#1e3a8a', fontSize: '1.8rem', margin: '0.75rem 0 0.25rem' }}>
+          <h2 style={{ color: 'var(--title)', fontSize: '2rem', fontWeight: 800, margin: '0.75rem 0 0.25rem' }}>
             {score} / {QUESTIONS.length}
           </h2>
-          <p style={{ color: '#4b5563', marginBottom: '0.5rem', lineHeight: 1.6 }}>{msg}</p>
+          <p style={{ color: 'var(--graphite)', marginBottom: '0.5rem', lineHeight: 1.6 }}>{msg} <Icon name={msgIcon} /></p>
           {bestScore !== null && bestScore >= score && bestScore > 0 && (
-            <p style={{ color: '#64748b', fontSize: '0.85rem', marginBottom: '1rem' }}>
-              🏆 Meilleur score : {bestScore}/{QUESTIONS.length}
+            <p style={{ color: 'var(--muted)', fontSize: '0.85rem', marginBottom: '1rem' }}>
+              <Icon name="trophy" /> Meilleur score : {bestScore}/{QUESTIONS.length}
             </p>
           )}
           <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap', marginTop: '1.5rem' }}>
             <button
               onClick={handleReset}
-              style={{
-                padding: '0.65rem 1.5rem',
-                background: 'linear-gradient(135deg, #1e40af 0%, #7c3aed 100%)',
-                color: 'white', border: 'none', borderRadius: '2rem',
-                fontSize: '0.95rem', fontWeight: 700, cursor: 'pointer',
-              }}
+              style={primaryBtn}
             >
-              🔄 Recommencer
+              <Icon name="refresh" /> Recommencer
             </button>
             <a
-              href="/3eme/revisions"
+              href="/3eme/revisions/"
               style={{
-                padding: '0.65rem 1.5rem', background: '#f1f5f9',
-                color: '#1e3a8a', borderRadius: '2rem',
-                fontSize: '0.95rem', fontWeight: 600, textDecoration: 'none',
-                border: '2px solid #e2e8f0',
+                display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem',
+                minHeight: 'var(--btn-h)', padding: '0 var(--btn-pad-x)', background: 'var(--surface)',
+                color: 'var(--title)', borderRadius: 'var(--radius-pill)',
+                fontSize: '0.95rem', fontWeight: 700, textDecoration: 'none',
+                border: '1px solid var(--rule-strong)',
               }}
             >
-              📚 Fiches de révision
+              <Icon name="book" /> Fiches de révision
             </a>
           </div>
         </div>
@@ -222,45 +231,47 @@ export default function Quiz() {
       {/* Header */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
         <span style={{
-          background: BADGE_COLORS[q.level] ?? '#6366f1',
-          color: 'white', fontSize: '0.72rem', fontWeight: 700,
-          padding: '0.2rem 0.6rem', borderRadius: '999px',
-        }}>{q.level}</span>
-        <span style={{ color: '#94a3b8', fontSize: '0.85rem' }}>
+          display: 'inline-flex', alignItems: 'center', gap: '6px',
+          color: LEVEL_INK[q.level] ?? 'var(--ink)',
+          fontSize: '0.8125rem', fontWeight: 800,
+        }}>
+          <span aria-hidden="true" style={{ width: 9, height: 9, borderRadius: '50%', background: BADGE_COLORS[q.level] ?? 'var(--ink)' }} />
+          {q.level}
+        </span>
+        <span style={{ color: 'var(--muted)', fontSize: '0.85rem', fontWeight: 700 }}>
           {current + 1} / {QUESTIONS.length}
         </span>
       </div>
 
       {/* Progress bar */}
-      <div style={{ background: '#e2e8f0', borderRadius: '999px', height: '6px', marginBottom: '1.5rem', overflow: 'hidden' }}>
+      <div style={{ background: 'var(--hover)', height: '8px', borderRadius: 999, marginBottom: '1.5rem', overflow: 'hidden' }}>
         <div style={{
-          width: `${progress}%`, height: '100%',
-          background: 'linear-gradient(90deg, #1e40af, #7c3aed)',
-          borderRadius: '999px', transition: 'width 0.4s ease',
+          width: `${progress}%`, height: '100%', borderRadius: 999,
+          background: 'var(--brand-grad)', transition: 'width 0.4s ease',
         }} />
       </div>
 
       {/* Question */}
-      <p style={{ color: '#1e293b', fontSize: '1.1rem', fontWeight: 600, lineHeight: 1.5, marginBottom: '1.5rem' }}>
+      <p style={{ color: 'var(--title)', fontSize: '1.125rem', fontWeight: 700, lineHeight: 1.5, marginBottom: '1.5rem' }}>
         {q.q}
       </p>
 
       {/* Answers */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
         {q.a.map((answer, idx) => {
-          let bg = 'white';
-          let color = '#1e293b';
-          let border = '2px solid #e2e8f0';
+          let bg = 'var(--surface)';
+          let color = 'var(--ink)';
+          let border = '1px solid var(--rule)';
           let cursor: React.CSSProperties['cursor'] = 'pointer';
 
           if (selected !== null) {
             cursor = 'default';
             if (idx === q.c) {
-              bg = '#10b981'; color = 'white'; border = '2px solid #059669';
+              bg = 'var(--success)'; color = 'var(--paper)'; border = '1px solid var(--success)';
             } else if (idx === selected && selected !== q.c) {
-              bg = '#ef4444'; color = 'white'; border = '2px solid #dc2626';
+              bg = 'var(--danger)'; color = 'var(--paper)'; border = '1px solid var(--danger)';
             } else {
-              bg = '#f8fafc'; color = '#94a3b8'; border = '2px solid #e2e8f0';
+              bg = 'var(--surface)'; color = 'var(--muted)'; border = '1px solid var(--rule)';
             }
           }
 
@@ -269,19 +280,19 @@ export default function Quiz() {
               key={idx}
               onClick={() => handleAnswer(idx)}
               style={{
-                background: bg, color, border, borderRadius: '0.75rem',
-                padding: '0.9rem 1.2rem', textAlign: 'left',
-                fontSize: '0.95rem', fontWeight: 500,
+                background: bg, color, border, borderRadius: 'var(--radius)',
+                padding: '0.85rem 1.1rem', textAlign: 'left',
+                fontSize: '0.95rem', fontWeight: 600,
                 cursor, transition: 'all 0.2s ease',
               }}
-              onMouseEnter={e => { if (selected === null) (e.currentTarget as HTMLButtonElement).style.borderColor = '#6366f1'; }}
-              onMouseLeave={e => { if (selected === null) (e.currentTarget as HTMLButtonElement).style.borderColor = '#e2e8f0'; }}
+              onMouseEnter={e => { if (selected === null) (e.currentTarget as HTMLButtonElement).style.borderColor = 'var(--focus)'; }}
+              onMouseLeave={e => { if (selected === null) (e.currentTarget as HTMLButtonElement).style.borderColor = 'var(--rule)'; }}
             >
               <span style={{
-                display: 'inline-block', width: '1.5rem', height: '1.5rem',
-                borderRadius: '50%', background: selected !== null ? 'rgba(255,255,255,0.2)' : '#f1f5f9',
-                color: selected !== null && (idx === q.c || idx === selected) ? 'inherit' : '#64748b',
-                textAlign: 'center', lineHeight: '1.5rem', fontSize: '0.8rem',
+                display: 'inline-block', width: '1.75rem', height: '1.75rem',
+                borderRadius: '50%', background: selected !== null ? 'transparent' : '#EEF2FF',
+                color: selected !== null && (idx === q.c || idx === selected) ? 'inherit' : '#4338CA',
+                textAlign: 'center', lineHeight: '1.75rem', fontSize: '0.8rem',
                 fontWeight: 700, marginRight: '0.75rem',
               }}>
                 {String.fromCharCode(65 + idx)}
@@ -296,12 +307,13 @@ export default function Quiz() {
       {selected !== null && q.explanation && (
         <div style={{
           marginTop: '1rem', padding: '0.85rem 1rem',
-          background: isCorrect ? '#f0fdf4' : '#fef2f2',
-          border: `1px solid ${isCorrect ? '#bbf7d0' : '#fecaca'}`,
-          borderRadius: '0.625rem', fontSize: '0.88rem',
-          color: isCorrect ? '#166534' : '#991b1b', lineHeight: 1.5,
+          background: 'var(--surface)',
+          border: '1px solid var(--rule)',
+          borderLeft: `4px solid ${isCorrect ? 'var(--success)' : 'var(--danger)'}`,
+          borderRadius: 'var(--radius)', fontSize: '0.9rem',
+          color: 'var(--ink)', lineHeight: 1.5,
         }}>
-          <strong>{isCorrect ? '✅ Bonne réponse !' : '❌ Pas tout à fait…'}</strong>
+          <strong><Icon name={isCorrect ? 'check-circle' : 'x-circle'} /> {isCorrect ? 'Bonne réponse !' : 'Pas tout à fait…'}</strong>
           {' '}{q.explanation}
         </div>
       )}
@@ -311,12 +323,7 @@ export default function Quiz() {
         <div style={{ marginTop: '1rem', textAlign: 'right' }}>
           <button
             onClick={handleNext}
-            style={{
-              padding: '0.65rem 1.5rem',
-              background: 'linear-gradient(135deg, #1e40af 0%, #7c3aed 100%)',
-              color: 'white', border: 'none', borderRadius: '2rem',
-              fontSize: '0.95rem', fontWeight: 700, cursor: 'pointer',
-            }}
+            style={primaryBtn}
           >
             {current + 1 >= QUESTIONS.length ? 'Voir mon score →' : 'Suivant →'}
           </button>
