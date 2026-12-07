@@ -2,6 +2,7 @@
 import ClassLayout from '../../../layouts/ClassLayout.astro';
 import ActivitySection from '../../../components/ActivitySection.astro';
 import BackButton from '../../../components/BackButton.astro';
+import '../../../styles/fiche-activite.css';
 
 const level = "4eme";
 
@@ -15,11 +16,11 @@ const documents = [
 
 <ClassLayout title="Activité 1 - Séquence 3 - 4ème" level={level}>
   <BackButton href={`/${level}/sequence-3/`} />
-  <h1>Activité 1 - Mr Machin a laissé l'éclairage allumé dans sa maison</h1>
-  
+  <h1>Activité 1 - M. Machin a laissé l'éclairage allumé dans sa maison</h1>
+
   <ActivitySection
-    title="Fiche de lancement de séquence "
-    description="Dans quelle circonstance avons nous besoin d'utiliser une lampe connectée ?"
+    title="Comprendre les enjeux de la maison connectée"
+    description="Durée : 0h30 — Lancement de la séquence. Alors qu'il est en route pour son travail, M. Machin apprend par un SMS de son voisin que des éclairages sont restés allumés dans son habitation. Il ne sait pas comment les éteindre ni comment éviter ce problème à l'avenir."
     documents={documents}
     activityNumber={1}
     totalActivities={5}
@@ -27,41 +28,66 @@ const documents = [
     sequenceLabel="Séquence 3 — Maison connectée — Éclairage"
     retenir={{
       definitions: [
-        { term: "Domotique", def: "Ensemble des technologies permettant d'automatiser et de piloter à distance les équipements d'un logement." },
-        { term: "Objet connecté", def: "Objet capable de communiquer via un réseau (Wi-Fi, Bluetooth, Zigbee) pour être contrôlé ou remonter des données." },
-        { term: "Application mobile", def: "Logiciel installé sur smartphone permettant de piloter les équipements connectés (ex : TAPO, Google Home)." },
+        { term: "Éclairage connecté", def: "Éclairage que l'on peut piloter (allumer, éteindre) depuis une application, sans agir sur l'interrupteur. Dans la séquence, c'est le système domotique Tapo." },
+        { term: "Piloter en local / à distance", def: "En local : depuis l'habitation, par le réseau Wi-Fi. À distance : depuis un autre lieu (par exemple le bureau), grâce à la box Internet." },
       ],
       points: [
-        "La domotique automatise éclairage, volets, chauffage, alarme… pour le confort et l'économie d'énergie.",
-        "Problème de départ : éclairages allumés inutilement = gaspillage d'énergie et d'argent.",
-        "Une ampoule connectée peut être pilotée à distance, programmée, et réglée en intensité ou couleur.",
+        "Le problème de M. Machin : des éclairages restés allumés en son absence peuvent faire grimper la facture d'électricité ou poser un risque de sécurité.",
+        "Le système Tapo doit permettre de piloter les éclairages de l'habitation en local comme à distance.",
+        "Démarche de la séquence : observer, formuler le problème, proposer des idées, puis les tester dans les activités 2 et 3.",
       ],
     }}
   >
     <div class="activity-content">
-      <h3>Problématique : Mr Machin a oublié d'éteindre sa lampe</h3>
-      <p>
-        Vous êtes parti(e) en vacances et vous réalisez que vous avez laissé la lumière allumée dans le salon. Sans la domotique, il est impossible d'agir à distance. Mais grâce à un <strong>système d'éclairage connecté</strong>, vous pouvez contrôler vos lampes depuis n'importe où dans le monde via votre smartphone. C'est l'un des usages les plus courants de la maison connectée.
-      </p>
 
-      <h3>Qu'est-ce que la domotique ?</h3>
-      <p>
-        La <strong>domotique</strong> est l'ensemble des technologies permettant d'automatiser et de contrôler à distance les équipements d'un logement : éclairage, chauffage, volets, sécurité, multimédia… Elle vise trois objectifs principaux : le <strong>confort</strong> (automatisation des tâches), la <strong>sécurité</strong> (alarmes, détecteurs) et les <strong>économies d'énergie</strong> (programmation et optimisation des consommations).
-      </p>
+      <!-- ══════════ COMPÉTENCES ══════════ -->
+      <div class="competences-box">
+        <span class="competences-titre">Compétences de la séquence</span>
+        <span class="competence-tag">T3 — L'OST dans son environnement</span>
+        <span class="competence-tag">OST21 — Décrire l'expérience de l'utilisateur</span>
+        <span class="competence-tag">OST22 — Repérer les contraintes et exigences</span>
+      </div>
 
-      <h3>Les enjeux énergétiques de l'éclairage</h3>
-      <p>
-        L'éclairage représente environ <strong>15 % de la consommation électrique</strong> d'un foyer français. La transition vers les ampoules LED a déjà permis de réduire cette consommation de 80 % par rapport aux ampoules à incandescence. La connexion intelligente permet d'aller encore plus loin : extinction automatique quand la pièce est vide, adaptation de l'intensité à la lumière naturelle, programmation des horaires.
-      </p>
+      <!-- ══════════ OBJECTIF ══════════ -->
+      <div class="section-bloc objectif">
+        <h3>🎯 Objectif</h3>
+        <p>Dans cette première séance, tu découvres le problème de <strong>M. Machin</strong> et tu formules, avec ton groupe, le problème que la séquence va permettre de résoudre.</p>
+        <div class="problematique-box">
+          <strong>Problématique :</strong> comment piloter et optimiser l'éclairage d'une maison connectée grâce aux technologies numériques ?
+        </div>
+      </div>
 
-      <h3>Pourquoi connecter les équipements de sa maison ?</h3>
-      <ul>
-        <li>Contrôler à distance depuis un smartphone.</li>
-        <li>Automatiser les allumages/extinctions selon la présence ou l'heure.</li>
-        <li>Réduire la consommation d'énergie et les factures.</li>
-        <li>Améliorer la sécurité (simulation de présence lors d'absence).</li>
-        <li>Adapter l'ambiance lumineuse selon l'activité (travail, détente, film…).</li>
-      </ul>
+      <!-- ══════════ SITUATION ══════════ -->
+      <div class="section-bloc">
+        <h3>🏠 La situation de M. Machin</h3>
+        <p>Ta fiche raconte la matinée de M. Machin : il est presque arrivé à son travail quand un SMS de son voisin lui apprend que des éclairages sont restés allumés chez lui.</p>
+        <p>Avant d'écrire, relis le récit et repère trois choses : <strong>ce qui se passe</strong>, <strong>ce que M. Machin ne peut pas faire</strong> à cet instant, et <strong>ce qu'il risque</strong> si la situation se reproduit.</p>
+      </div>
+
+      <!-- ══════════ DÉMARCHE ══════════ -->
+      <div class="section-bloc">
+        <h3>🔎 Passer d'une situation à un problème</h3>
+        <p>En technologie, on ne cherche pas tout de suite une solution : on part de ce que l'on observe pour arriver à une question précise.</p>
+        <div class="chaine">
+          <div class="chaine-etape"><strong>Constat</strong><br><span>ce que j'observe, sans l'expliquer</span></div>
+          <div class="chaine-fleche" aria-hidden="true">→</div>
+          <div class="chaine-etape"><strong>Problème</strong><br><span>une question qui commence par « Comment… ? »</span></div>
+          <div class="chaine-fleche" aria-hidden="true">→</div>
+          <div class="chaine-etape"><strong>Idées</strong><br><span>des pistes, même si je ne sais pas encore les réaliser</span></div>
+        </div>
+        <div class="exemple-box">
+          <strong>Exemple, dans une autre situation :</strong> au fond du couloir, des élèves n'entendent pas la sonnerie (<em>constat</em>). Problème : <em>comment prévenir tous les élèves de la fin du cours ?</em> Idées : une deuxième sonnerie, un signal lumineux, une notification…
+        </div>
+      </div>
+
+      <!-- ══════════ CONTEXTE ══════════ -->
+      <div class="section-bloc">
+        <h3>💡 L'éclairage connecté</h3>
+        <p>Dans cette séquence, la classe travaille avec le <strong>système domotique Tapo</strong> : des <strong>ampoules connectées</strong> et des <strong>prises connectées</strong> que l'on pilote avec une application, sur une tablette ou un smartphone.</p>
+        <p>Un tel système peut se piloter <strong>en local</strong>, depuis la maison par le réseau Wi-Fi, ou <strong>à distance</strong>, depuis un autre lieu, grâce à la box Internet.</p>
+        <p class="section-info">Les idées retenues par la classe seront testées ensuite : dans l'activité 2, tu comprendras comment fonctionne l'éclairage connecté ; dans l'activité 3, tu aideras M. Machin à choisir et installer une ampoule.</p>
+      </div>
+
     </div>
   </ActivitySection>
 </ClassLayout>

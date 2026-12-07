@@ -1,0 +1,208 @@
+/*
+ * Pages d'activité « accompagnement » — modèle 3ème S4 A1.
+ * Le papier porte les questions et le travail à réaliser ; la page apporte les explications,
+ * les connaissances et les exemples qui permettent de réussir ce travail.
+ *
+ * Importée uniquement par les pages qui l'utilisent (aujourd'hui : 4ème séquence 3).
+ * Toutes les couleurs viennent des jetons du site (src/styles/tokens.css) : couleur du niveau courant
+ * (--level, --level-ink, --level-soft, --level-grad posés par ClassLayout via data-level) et neutres
+ * clairs/sombres. Aucune couleur figée : le mode sombre suit les jetons.
+ */
+
+/* ── Compétences travaillées ── */
+.activity-content .competences-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.75rem;
+  padding: 0.75rem 1rem;
+  background: var(--level-soft);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+}
+
+.activity-content .competences-titre {
+  width: 100%;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--graphite);
+}
+
+.activity-content .competence-tag {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--level-ink);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-pill);
+  padding: 0.2rem 0.65rem;
+}
+
+/* ── Rubriques ── */
+.activity-content .section-bloc {
+  margin: 1.75rem 0;
+  scroll-margin-top: 96px; /* ancres (#ost2a…) sous l'en-tête collant */
+}
+
+.activity-content .section-bloc > h3 {
+  margin-top: 0;
+  padding-bottom: 0.35rem;
+  border-bottom: 2px solid var(--level-soft);
+  color: var(--title);
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.activity-content .section-bloc h4 {
+  margin: 1rem 0 0.5rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* Objectif + problématique mise en évidence */
+.activity-content .objectif {
+  padding: 1rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+}
+
+.activity-content .problematique-box {
+  margin-top: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius);
+  background: var(--level-grad);
+  color: #ffffff; /* blanc sur le dégradé du niveau : ≥ 5:1 */
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* Encadré d'explication / de guidage */
+.activity-content .section-info {
+  margin-top: 0.75rem;
+  padding: 0.6rem 0.9rem;
+  border-left: 3px solid var(--level);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+/* Exemple concret */
+.activity-content .exemple-box {
+  margin-top: 0.75rem;
+  padding: 0.7rem 1rem;
+  border-left: 3px solid var(--level);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: var(--level-soft);
+  color: var(--ink);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+/* Grille de notions (une notion = une carte courte) */
+.activity-content .notions-grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr));
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.activity-content .notion-carte {
+  padding: 0.9rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.activity-content .notion-icone {
+  margin-bottom: 0.35rem;
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.activity-content .notion-nom {
+  margin-bottom: 0.35rem;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--title);
+}
+
+.activity-content .notion-def {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+/* Chaîne d'étapes (méthode) */
+.activity-content .chaine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  margin: 1rem 0;
+  padding: 1rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.activity-content .chaine-etape {
+  min-width: 6rem;
+  max-width: 11rem;
+  text-align: center;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.activity-content .chaine-etape span {
+  font-size: 0.78rem;
+  color: var(--graphite);
+}
+
+.activity-content .chaine-fleche {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--level-ink);
+}
+
+/* Vidéo ressource intégrée à l'étape qui l'utilise */
+.activity-content video.video-ressource {
+  display: block;
+  width: 100%;
+  max-width: 44rem;
+  margin: 0.75rem 0 0.4rem;
+  border-radius: var(--radius-sm);
+  background: #000000;
+}
+
+.activity-content .legende {
+  font-size: 0.85rem;
+  color: var(--graphite);
+}
+
+/* Liens dans le texte : repérables (couleur de lien du site + soulignement) */
+.activity-content a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.activity-content a:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* La couleur de texte générique d'ActivitySection (.activity-content p / li) ne doit pas l'emporter
+   dans les encadrés colorés. */
+.activity-content .problematique-box p,
+.activity-content .problematique-box strong { color: #ffffff; }
+.activity-content .section-info p,
+.activity-content .exemple-box p { color: var(--ink); }

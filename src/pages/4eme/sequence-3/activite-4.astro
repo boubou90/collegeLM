@@ -2,6 +2,7 @@
 import ClassLayout from '../../../layouts/ClassLayout.astro';
 import ActivitySection from '../../../components/ActivitySection.astro';
 import BackButton from '../../../components/BackButton.astro';
+import '../../../styles/fiche-activite.css';
 
 const documents = [
   {
@@ -26,7 +27,7 @@ const documents = [
 <ClassLayout title="Fiches de connaissances - Séquence 3 - 4ème" level="4eme">
   <BackButton href="/4eme/sequence-3/" />
   <h1>Fiches de connaissances - Les objets et systèmes techniques</h1>
-  
+
   <ActivitySection
     title="Fiches de connaissances sur les objets techniques et leur environnement"
     description="Ces fiches de connaissances résument les concepts essentiels sur les objets techniques, leur environnement et leur fonctionnement."
@@ -37,16 +38,77 @@ const documents = [
     sequenceLabel="Séquence 3 — Maison connectée — Éclairage"
     retenir={{
       definitions: [
-        { term: "LED (Light Emitting Diode)", def: "Composant semi-conducteur qui émet de la lumière lorsqu'il est parcouru par un courant électrique. Très économe en énergie." },
-        { term: "Efficacité lumineuse", def: "Rapport entre le flux lumineux (lm) et la puissance consommée (W) : lm/W. Plus c'est élevé, mieux c'est." },
+        { term: "Interacteurs extérieurs", def: "Les usagers, les données, les autres objets et les éléments de l'environnement avec lesquels un OST est en interaction (OST2a)." },
+        { term: "Modes de représentation", def: "Croquis, schéma, graphique, algorithme et modélisation : des outils pour expliquer, concevoir et communiquer sur les objets techniques (OST2b)." },
+        { term: "Contraintes", def: "Exigences issues des normes, d'un cahier des charges, des labels et des certifications (OST2c)." },
+        { term: "Ergonomie", def: "Discipline qui vise à adapter l'objet à l'utilisateur pour le rendre plus facile et plus sûr à utiliser (OST2d)." },
       ],
       points: [
-        "LED >> fluocompacte >> incandescente en termes d'efficacité lumineuse et de durée de vie.",
-        "Fiches de connaissances sur l'éclairage disponibles dans cette activité.",
-        "Retenir : 1 ampoule LED de 10 W ≈ 1 ampoule incandescente de 60 W pour le même flux lumineux.",
+        "Un OST ne fonctionne jamais seul : il est toujours en interaction avec des éléments extérieurs.",
+        "On choisit le mode de représentation le plus adapté à ce que l'on veut montrer.",
+        "Les exigences garantissent la qualité, la sécurité et le bon fonctionnement, et limitent l'impact environnemental.",
+        "Une bonne ergonomie rend l'objet efficace, sûr, confortable et satisfaisant pour l'utilisateur.",
       ],
     }}
-  />
+  >
+    <div class="activity-content">
+
+      <p class="section-info">Les quatre connaissances de la séquence. Lis celle qui est indiquée dans ton activité, puis appuie-toi sur son vocabulaire pour rédiger ta synthèse. Les fiches complètes sont disponibles en PDF en bas de page.</p>
+
+      <!-- ══════════ OST2a ══════════ -->
+      <div class="section-bloc" id="ost2a">
+        <h3>OST2a — Les interacteurs extérieurs</h3>
+        <p>Lorsqu'on utilise un objet ou un système technique (OST), il ne fonctionne jamais seul : il est toujours en interaction avec des <strong>interacteurs extérieurs</strong>.</p>
+        <ul>
+          <li><strong>Les usagers</strong> : les personnes qui utilisent l'objet ou le système.</li>
+          <li><strong>Les données</strong> : les informations utilisées pour fonctionner, stockées dans l'objet (comme dans un GPS) ou venant de l'extérieur (comme les informations météorologiques d'une application météo).</li>
+          <li><strong>Les autres objets</strong> : les objets techniques en contact avec lui. Par exemple, l'unité centrale est en contact avec son clavier, sa souris et son écran.</li>
+          <li><strong>Les éléments de l'environnement</strong> : les éléments naturels ou artificiels qui l'entourent. Par exemple, une éolienne est en interaction avec le vent.</li>
+        </ul>
+        <p>Pour expliquer ces interactions, il faut identifier les types d'interacteurs, décrire chaque interaction et analyser son influence sur le fonctionnement. <a href="/4eme/sequence-3/activite-2/">Utilisée dans l'activité 2.</a></p>
+      </div>
+
+      <!-- ══════════ OST2b ══════════ -->
+      <div class="section-bloc" id="ost2b">
+        <h3>OST2b — Les modes de représentation</h3>
+        <p>Pour comprendre le fonctionnement d'un objet technique, ou pour communiquer ses idées afin de le concevoir, il faut savoir le représenter de manière claire et précise.</p>
+        <ul>
+          <li><strong>Le croquis</strong> : un dessin rapide et simplifié réalisé à main levée, qui représente une idée de manière générale.</li>
+          <li><strong>Le schéma</strong> : une représentation simplifiée, symbolique et normalisée, qui met en évidence les éléments importants et leurs relations.</li>
+          <li><strong>Le graphique</strong> : une représentation visuelle de données (points, lignes ou barres) pour voir l'évolution d'une grandeur ou comparer des données.</li>
+          <li><strong>L'algorithme</strong> : une suite d'instructions ordonnées et précises, souvent représentée sous forme de diagramme.</li>
+          <li><strong>La modélisation</strong> : la création d'un modèle numérique ou physique, pour simuler un comportement et tester des solutions.</li>
+        </ul>
+        <p>Chaque mode a ses usages : on choisit le plus adapté à ce que l'on veut montrer. <a href="/4eme/sequence-3/activite-2/">Utilisée dans l'activité 2.</a></p>
+      </div>
+
+      <!-- ══════════ OST2c ══════════ -->
+      <div class="section-bloc" id="ost2c">
+        <h3>OST2c — Les contraintes : normes, cahier des charges, labels et certifications</h3>
+        <p>La conception d'un objet est soumise à des contraintes qui garantissent sa sécurité, sa fiabilité et son efficacité, tout en respectant des normes et des exigences environnementales. Les exigences viennent de :</p>
+        <ul>
+          <li><strong>Les normes</strong> : les caractéristiques minimales pour être mis sur le marché. Par exemple, la norme NF pour les jouets garantit la sécurité des enfants.</li>
+          <li><strong>Le cahier des charges</strong> : les exigences spécifiques d'un client. Par exemple, l'autonomie, la vitesse maximale et le temps de recharge d'une voiture électrique.</li>
+          <li><strong>Les labels et certifications</strong> : ils attestent des critères de qualité et de performance. Par exemple, le label « AB » pour l'agriculture biologique.</li>
+        </ul>
+        <p>Pour concevoir un objet, on identifie les contraintes, on les analyse pour choisir les solutions adaptées, puis on vérifie que l'objet répond à toutes les exigences. <a href="/4eme/sequence-3/activite-3/">Utilisée dans l'activité 3.</a></p>
+      </div>
+
+      <!-- ══════════ OST2d ══════════ -->
+      <div class="section-bloc" id="ost2d">
+        <h3>OST2d — L'ergonomie liée à l'usage</h3>
+        <p>L'<strong>ergonomie</strong> vise à adapter l'objet à l'utilisateur pour le rendre plus facile et plus sûr à utiliser. Elle étudie la relation entre l'être humain et la machine. Ses principaux objectifs :</p>
+        <ul>
+          <li>améliorer la <strong>satisfaction</strong> des utilisateurs : une expérience agréable et intuitive ;</li>
+          <li>améliorer l'<strong>efficacité</strong> : accomplir sa tâche rapidement et sans erreurs ;</li>
+          <li>réduire la <strong>fatigue</strong> et les troubles musculo-squelettiques ;</li>
+          <li>améliorer la <strong>sécurité</strong> : limiter les risques d'accidents.</li>
+        </ul>
+        <p>Pour évaluer l'ergonomie d'un objet, on identifie ses aspects (confort, efficacité, sécurité), on analyse les utilisateurs et l'environnement, puis on teste l'objet pour repérer les améliorations possibles. <a href="/4eme/sequence-3/activite-3/">Utilisée dans l'activité 3.</a></p>
+      </div>
+
+    </div>
+  </ActivitySection>
 </ClassLayout>
 
 <style>

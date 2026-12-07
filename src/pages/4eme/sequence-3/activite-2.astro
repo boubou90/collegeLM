@@ -2,13 +2,31 @@
 import ClassLayout from '../../../layouts/ClassLayout.astro';
 import ActivitySection from '../../../components/ActivitySection.astro';
 import BackButton from '../../../components/BackButton.astro';
+import '../../../styles/fiche-activite.css';
 
 const level = "4eme";
+const u = (f: string) => encodeURI('/documents/4eme/sequence-3/' + f);
 
 const documents = [
   {
     title: "Comment fonctionne un éclairage connecté ?",
     pdfUrl: "/documents/4eme/sequence-3/Activite2-éclairage domotisé - 4ème-Activité 2- ELEVE-Fiche d_activité -decription pilotage lampes connectées.pdf"
+  },
+  {
+    title: "Document ressource — Pilotage des ampoules connectées",
+    pdfUrl: "/documents/4eme/sequence-3/Doc ressources - Pilotage ampoules connectées.pdf"
+  },
+  {
+    title: "Document ressource — Utilisation de l'application DIGICARD",
+    pdfUrl: "/documents/4eme/sequence-3/Doc ressources - Utilisation DIGICARD.pdf"
+  },
+  {
+    title: "Fiche de connaissances OST2a — Les interacteurs extérieurs",
+    pdfUrl: "/documents/4eme/sequence-3/OST2a-les-interacteurs-exterieurs-_-usagers-donnees-autres-objets-elements-de-lenvironnement-1.docx.pdf"
+  },
+  {
+    title: "Fiche de connaissances OST2b — Les modes de représentation",
+    pdfUrl: "/documents/4eme/sequence-3/OST2b-les-modes-de-representation-_-croquis-schema-graphique-algorithme-modelisation-1.docx.pdf"
   }
 ];
 ---
@@ -16,10 +34,10 @@ const documents = [
 <ClassLayout title="Activité 2 - Séquence 3 - 4ème" level={level}>
   <BackButton href={`/${level}/sequence-3/`} />
   <h1>Activité 2 - Comment fonctionne un éclairage connecté ?</h1>
-  
+
   <ActivitySection
-    title="Comment piloter une ampoule à distance"
-    description="Identifier les interacteurs et représenter le fonctionnement d’un système d’éclairage connecté."
+    title="Comprendre comment fonctionne l'éclairage connecté"
+    description="Durée : 1h — Vous avez à disposition le système domotique Tapo, qui peut piloter les ampoules connectées. Ce système permet-il de piloter toutes les lampes disposées dans la salle de technologie ?"
     documents={documents}
     activityNumber={2}
     totalActivities={5}
@@ -27,39 +45,122 @@ const documents = [
     sequenceLabel="Séquence 3 — Maison connectée — Éclairage"
     retenir={{
       definitions: [
-        { term: "Protocole WiFi", def: "Protocole de communication sans fil (IEEE 802.11) permettant de relier des appareils à Internet via une box." },
-        { term: "Application TAPO", def: "Application de TP-Link permettant de piloter les équipements connectés TAPO (ampoules, prises, caméras)." },
-        { term: "Scénario domotique", def: "Séquence d'actions automatiques déclenchées par une condition (heure, présence, température…)." },
+        { term: "Interacteurs extérieurs", def: "Éléments avec lesquels un OST est toujours en interaction : les usagers, les données, les autres objets et les éléments de l'environnement (fiche OST2a)." },
+        { term: "Croquis", def: "Dessin rapide et simplifié réalisé à main levée, qui représente une idée ou un concept de manière générale (fiche OST2b)." },
+        { term: "Schéma", def: "Représentation simplifiée, symbolique et normalisée d'un objet ou d'un système, qui met en évidence les éléments importants et leurs relations (fiche OST2b)." },
       ],
       points: [
-        "L'ampoule connectée reçoit les commandes via le WiFi depuis l'application → cloud → ampoule.",
-        "On peut créer des scénarios : allumer à 18h, éteindre à 23h, s'allumer quand on entre dans la pièce.",
-        "Avantage : pilotage à distance même hors du logement (si WiFi actif).",
+        "Un objet ou système technique ne fonctionne jamais seul : identifier et décrire ses interactions est essentiel pour le comprendre et l'utiliser.",
+        "Croquis, schéma, graphique, algorithme et modélisation permettent de décrire un fonctionnement autrement qu'avec un texte ; on choisit le mode le plus adapté.",
+        "Une lampe non connectée peut être pilotée par le système Tapo si l'on intercale une prise connectée entre la prise électrique et la lampe.",
       ],
     }}
   >
     <div class="activity-content">
-      <h3>Les interacteurs d'un système d'éclairage connecté</h3>
-      <p>
-        Un <strong>interacteur</strong> est toute personne ou système qui utilise ou est en relation avec un objet technique. Dans un système d'éclairage connecté, on distingue : l'utilisateur (contrôle via smartphone), la passerelle/hub (centre de commande), l'ampoule connectée (actionneur), les capteurs (présence, luminosité), et les services cloud (stockage des paramètres, contrôle à distance).
-      </p>
 
-      <h3>Architecture d'un système d'éclairage connecté</h3>
-      <p>
-        Un système d'éclairage connecté repose sur plusieurs couches technologiques :
-      </p>
-      <ul>
-        <li><strong>L'ampoule connectée</strong> : récepteur des commandes, elle peut changer de couleur, d'intensité et s'allumer/s'éteindre à distance.</li>
-        <li><strong>Le hub / passerelle</strong> : boîtier central qui coordonne tous les équipements connectés de la maison (ex. : box TAPO, Philips Hue Bridge).</li>
-        <li><strong>Le protocole de communication</strong> : WiFi, Zigbee, Z-Wave ou Bluetooth selon les systèmes.</li>
-        <li><strong>L'application mobile</strong> : interface utilisateur permettant de contrôler l'ensemble du système.</li>
-        <li><strong>Le service cloud</strong> : permet le contrôle à distance même hors du réseau local.</li>
-      </ul>
+      <!-- ══════════ COMPÉTENCES ══════════ -->
+      <div class="competences-box">
+        <span class="competences-titre">Compétences travaillées</span>
+        <span class="competence-tag">T3 — L'OST dans son environnement</span>
+        <span class="competence-tag">OST21 — Décrire l'expérience de l'utilisateur</span>
+        <span class="competence-tag">OST2a — Les interacteurs extérieurs</span>
+        <span class="competence-tag">OST2b — Les modes de représentation</span>
+      </div>
 
-      <h3>La chaîne d'information dans l'éclairage connecté</h3>
-      <p>
-        Quand l'utilisateur appuie sur « Allumer » dans l'application : <strong>Acquérir</strong> (l'appli détecte la commande) → <strong>Traiter</strong> (le hub interprète la commande et choisit l'ampoule cible) → <strong>Communiquer</strong> (l'ordre est envoyé à l'ampoule via WiFi ou Zigbee) → l'ampoule s'allume (action sur la chaîne d'énergie). C'est la chaîne d'information complète du système.
-      </p>
+      <!-- ══════════ OBJECTIF ══════════ -->
+      <div class="section-bloc objectif">
+        <h3>🎯 Objectif</h3>
+        <p>Dans cette activité, tu vas comprendre <strong>comment on pilote un éclairage connecté</strong>, repérer tout ce qui agit sur une lampe, puis apprendre à <strong>représenter ce fonctionnement par un schéma</strong>.</p>
+        <div class="problematique-box">
+          <strong>Problématique :</strong> le système Tapo permet-il de piloter toutes les lampes disposées dans la salle de technologie ?
+        </div>
+      </div>
+
+      <!-- ══════════ 1. OBJET CONNECTÉ ══════════ -->
+      <div class="section-bloc">
+        <h3>📶 Commander un objet sans le toucher</h3>
+        <p>Pour la première partie, tu testes les lampes de la salle avec l'application Tapo, en suivant le document ressource « Pilotage des ampoules connectées ».</p>
+        <p>Un <strong>objet connecté</strong> possède un petit module de communication sans fil : il peut recevoir des ordres envoyés depuis une application, à travers un réseau. Un objet classique, lui, ne réagit qu'à une action directe sur sa commande (bouton, interrupteur).</p>
+        <div class="exemple-box">
+          <strong>Exemple :</strong> une télévision ordinaire s'allume avec son bouton ou sa télécommande, dans la pièce. Une télévision connectée peut aussi recevoir l'ordre d'un smartphone, et l'application affiche si elle est allumée ou éteinte.
+        </div>
+        <p class="section-info">En testant, observe pour chaque lampe : <strong>répond-elle à l'application ?</strong> Sinon, <strong>comment l'allume-t-on ?</strong> Note aussi comment l'application montre l'état de chaque lampe.</p>
+      </div>
+
+      <!-- ══════════ 2. INTERACTEURS ══════════ -->
+      <div class="section-bloc">
+        <h3>👥 Les interacteurs extérieurs</h3>
+        <p>Un objet technique ne fonctionne jamais seul : il est en interaction avec des éléments qui l'entourent. La fiche <a href="/4eme/sequence-3/activite-4/#ost2a">OST2a</a> les classe en quatre familles :</p>
+        <div class="notions-grille">
+          <div class="notion-carte">
+            <div class="notion-icone" aria-hidden="true">🧑</div>
+            <div class="notion-nom">Usagers</div>
+            <div class="notion-def">Les personnes qui utilisent l'objet.</div>
+          </div>
+          <div class="notion-carte">
+            <div class="notion-icone" aria-hidden="true">🔢</div>
+            <div class="notion-nom">Données</div>
+            <div class="notion-def">Les informations utilisées pour fonctionner : stockées dans l'objet (un GPS) ou venues de l'extérieur (la météo d'une application).</div>
+          </div>
+          <div class="notion-carte">
+            <div class="notion-icone" aria-hidden="true">🔌</div>
+            <div class="notion-nom">Autres objets</div>
+            <div class="notion-def">Les objets techniques en contact avec lui : l'unité centrale avec son clavier, sa souris, son écran.</div>
+          </div>
+          <div class="notion-carte">
+            <div class="notion-icone" aria-hidden="true">🌬️</div>
+            <div class="notion-nom">Éléments de l'environnement</div>
+            <div class="notion-def">Les éléments naturels ou artificiels qui l'entourent : une éolienne est en interaction avec le vent.</div>
+          </div>
+        </div>
+        <p class="section-info">Pour chaque type de lampe, pose-toi quatre questions : <strong>qui l'utilise ?</strong> <strong>de quelles informations a-t-elle besoin ?</strong> <strong>avec quels autres objets est-elle en lien ?</strong> <strong>qu'est-ce qui, autour d'elle, intervient dans son fonctionnement ?</strong></p>
+      </div>
+
+      <!-- ══════════ 3. CROQUIS OU SCHÉMA ══════════ -->
+      <div class="section-bloc">
+        <h3>✏️ Croquis ou schéma ?</h3>
+        <p>Pour expliquer un fonctionnement, un texte ne suffit pas toujours : on le représente. La fiche <a href="/4eme/sequence-3/activite-4/#ost2b">OST2b</a> distingue notamment :</p>
+        <ul>
+          <li>le <strong>croquis</strong> : un dessin rapide et simplifié, fait à main levée, qui donne une idée générale de l'objet ;</li>
+          <li>le <strong>schéma</strong> : une représentation simplifiée, symbolique et normalisée, qui montre les éléments importants et leurs relations.</li>
+        </ul>
+        <div class="exemple-box">
+          <strong>Exemple :</strong> pour indiquer le chemin du collège à un ami, tu peux dessiner rapidement les rues et quelques repères : c'est un croquis. Le plan du métro, lui, utilise des symboles et des codes toujours identiques (lignes de couleur, ronds pour les stations) : c'est un schéma.
+        </div>
+        <p>La capsule vidéo t'aide à faire la différence. Regarde-la si possible avant la séance :</p>
+        <video class="video-ressource" controls preload="none" src={u('Capsule vidéo- croquis-schéma.mp4')} aria-label="Capsule vidéo : schéma ou croquis">
+          Ton navigateur ne peut pas lire cette vidéo : <a href={u('Capsule vidéo- croquis-schéma.mp4')}>ouvrir la capsule vidéo</a>.
+        </video>
+        <p class="legende">Aussi en ligne sur <a href="https://tube-sciences-technologies.apps.education.fr/videos/embed/823d6c82-4be1-470d-830f-e81b4dd5c2f5" target="_blank" rel="noopener noreferrer">Tube Sciences &amp; Technologies<span class="sr-only"> (nouvel onglet)</span></a>.</p>
+      </div>
+
+      <!-- ══════════ 4. SCHÉMA D'UN FONCTIONNEMENT ══════════ -->
+      <div class="section-bloc">
+        <h3>🔗 Expliquer un fonctionnement par un schéma</h3>
+        <p>Un schéma de fonctionnement montre <strong>les éléments</strong> du système et <strong>ce qui circule entre eux</strong>. Chaque flèche représente une interaction ; sa légende dit ce qu'elle transporte : une information, un ordre, de l'énergie…</p>
+        <div class="exemple-box">
+          <strong>Exemple :</strong> pour une sonnette sans fil, on dessine le bouton et le carillon, puis une flèche légendée « signal radio » du bouton vers le carillon. Celui qui lit le schéma comprend tout de suite qui envoie quoi, et à qui.
+        </div>
+        <p class="section-info">Tu réalises ton schéma avec l'application <a href="https://ladigitale.dev/digicard/#/" target="_blank" rel="noopener noreferrer">Digicard<span class="sr-only"> (nouvel onglet)</span></a> : la procédure (ouvrir le fichier, ajouter textes et flèches, enregistrer) est sur ton document ressource. Avant d'ajouter une flèche, demande-toi : <strong>d'où part-elle, où arrive-t-elle, que transporte-t-elle ?</strong></p>
+      </div>
+
+      <!-- ══════════ 5. PRISE CONNECTÉE ══════════ -->
+      <div class="section-bloc">
+        <h3>🔌 Piloter une lampe classique</h3>
+        <p>Une <strong>prise connectée</strong> se place entre la prise électrique et l'appareil : c'est elle qui reçoit les ordres de l'application et qui laisse passer, ou non, le courant. Elle rend « pilotable » un appareil qui ne l'est pas.</p>
+        <p>Pour légender ton schéma, utilise le vocabulaire des systèmes techniques :</p>
+        <div class="notions-grille">
+          <div class="notion-carte"><div class="notion-nom">Source</div><div class="notion-def">D'où vient l'énergie.</div></div>
+          <div class="notion-carte"><div class="notion-nom">Commande</div><div class="notion-def">Ce qui décide d'agir et envoie l'ordre.</div></div>
+          <div class="notion-carte"><div class="notion-nom">Actionneur</div><div class="notion-def">Ce qui produit l'effet voulu.</div></div>
+          <div class="notion-carte"><div class="notion-nom">Liaison</div><div class="notion-def">Ce qui relie deux éléments : un câble, une onde…</div></div>
+        </div>
+        <div class="exemple-box">
+          <strong>Exemple :</strong> pour un ventilateur de bureau, la source est la prise de courant, la commande est l'interrupteur, l'actionneur est le moteur qui fait tourner les pales, et la liaison est le câble électrique.
+        </div>
+        <p class="section-info">Pour ta synthèse, réutilise le vocabulaire des fiches <a href="/4eme/sequence-3/activite-4/#ost2a">OST2a</a> et <a href="/4eme/sequence-3/activite-4/#ost2b">OST2b</a> : les quatre familles d'interacteurs et les différents modes de représentation.</p>
+      </div>
+
     </div>
   </ActivitySection>
 </ClassLayout>
