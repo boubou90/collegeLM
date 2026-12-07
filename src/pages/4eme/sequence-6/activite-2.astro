@@ -2,13 +2,19 @@
 import ClassLayout from '../../../layouts/ClassLayout.astro';
 import ActivitySection from '../../../components/ActivitySection.astro';
 import BackButton from '../../../components/BackButton.astro';
+import '../../../styles/fiche-activite.css';
 
 const level = "4eme";
+const sfc1i = "/documents/4eme/sequence-5/SFC1i-Les-fonctions-des-constituants-suivants.pdf";
 
 const documents = [
   {
-    title: "Fiche de lancement de séquence",
+    title: "Identifier les composants de la station météo",
     pdfUrl: "/documents/4eme/sequence_6/4ème - Séquence 6-Activité 1- Fiche d_activité - Identifier les composants de la station météo.pdf"
+  },
+  {
+    title: "Fiche de connaissances SFC1i — Les fonctions des constituants : capteurs, microcontrôleur, IHM",
+    pdfUrl: sfc1i
   }
 ];
 ---
@@ -16,11 +22,11 @@ const documents = [
 <ClassLayout title="Activité 2 - Séquence 6 - 4ème" level={level}>
   <BackButton href={`/${level}/sequence-6/`} />
 
-  <h1>Activité 2 - Comment faire fonctionner la station météo Weather:bit ?</h1>
-  
+  <h1>Activité 2 - Comment faire fonctionner la station météo Weather:bit ?</h1>
+
   <ActivitySection
-    title="Comment faire fonctionner la station météo Weather:bit ?"
-    description="Cette activité consiste à faire un rappel sur les différents constituants de la maquette météo Weather:Bit abordée en classe de 5°."
+    title="Comment faire fonctionner la station météo Weather:bit ?"
+    description="Cette activité consiste à faire un rappel sur les différents constituants de la maquette météo Weather:bit abordée en classe de 5e."
     documents={documents}
     activityNumber={2}
     totalActivities={5}
@@ -28,40 +34,90 @@ const documents = [
     sequenceLabel="Séquence 6 — Station météo et données"
     retenir={{
       definitions: [
-        { term: "micro:bit", def: "Microcontrôleur éducatif (carte électronique programmable) développé par la BBC pour enseigner l'informatique." },
-        { term: "MakeCode", def: "IDE (Environnement de Développement Intégré) en blocs pour programmer le micro:bit, accessible en ligne." },
-        { term: "Calibration", def: "Réglage d'un capteur pour qu'il donne des mesures précises et fiables, souvent comparées à une valeur de référence." },
+        { term: "Capteur", def: "Constituant qui acquiert une information sur l'environnement : il transforme une grandeur physique en signal électrique, transmis au microcontrôleur (fiche SFC1i)." },
+        { term: "Microcontrôleur", def: "Circuit électronique programmable qui reçoit les signaux des capteurs, les traite selon son programme et envoie des ordres (fiche SFC1i)." },
+        { term: "IHM (interface humain-machine)", def: "Composants qui permettent à l'utilisateur d'échanger avec l'objet : boutons pour envoyer une information, afficheurs pour en recevoir (fiche SFC1i)." },
+        { term: "Nomenclature", def: "Liste des éléments d'un objet : à chaque repère de la notice correspond le nom de l'élément." },
+        { term: "Fonction technique", def: "Ce que fait un élément dans l'objet ; elle s'écrit avec un verbe à l'infinitif." },
       ],
       points: [
-        "Programmer la Weather:Bit avec MakeCode (blocs) : initialiser les capteurs → lire les valeurs → afficher sur l'écran LED.",
-        "Les blocs de code correspondent à des instructions : 'lire température' → valeur en °C.",
-        "Toujours vérifier la cohérence des mesures (ex: T° = -50°C = erreur de capteur ou de code).",
+        "Chaque instrument de mesure correspond à une grandeur : on classe les instruments selon la grandeur qu'ils mesurent.",
+        "Une chaîne d'information se représente par trois blocs fonctionnels : Acquérir → Traiter → Communiquer.",
+        "Sous chaque bloc, on indique le constituant réel qui réalise la fonction ; sur les flèches, ce qui circule d'un bloc à l'autre.",
       ],
     }}
   >
     <div class="activity-content">
-      <h3>Présentation de la Weather:Bit</h3>
-      <p>
-        La <strong>Weather:Bit</strong> est une carte d'extension qui se connecte sur le port edge du micro:bit. Elle embarque plusieurs capteurs de haute qualité :
-      </p>
-      <ul>
-        <li><strong>BME280</strong> : capteur de température (°C), humidité relative (%) et pression atmosphérique (hPa).</li>
-        <li><strong>VEML6075</strong> : capteur UV (indice UV) et luminosité visible (lux).</li>
-        <li><strong>Connecteur Grove</strong> : pour brancher des capteurs supplémentaires (vent, pluviomètre…).</li>
-      </ul>
 
-      <h3>Programmer la Weather:Bit avec MakeCode</h3>
-      <p>
-        <strong>MakeCode</strong> est l'environnement de programmation officiel du micro:bit, accessible depuis un navigateur web. Il propose une interface par blocs glisser-déposer, idéale pour débuter. Pour utiliser la Weather:Bit, on ajoute l'extension « Weather » dans MakeCode, ce qui donne accès aux blocs de lecture des capteurs météo.
-      </p>
-      <p>
-        Programme de base : dans la boucle « toujours », lire la température → afficher sur l'écran LED → attendre 1 seconde. On peut aussi envoyer les données via la liaison série (USB) pour les récupérer sur l'ordinateur.
-      </p>
+      <!-- ══════════ COMPÉTENCES ══════════ -->
+      <div class="competences-box">
+        <span class="competences-titre">Compétences travaillées</span>
+        <span class="competence-tag">SFC1 — Organisation interne d'un OST et échanges avec son environnement</span>
+        <span class="competence-tag">T8 — Constituants de la chaîne d'information</span>
+        <span class="competence-tag">SFC1i — Capteurs, microcontrôleur, IHM</span>
+      </div>
 
-      <h3>Vérifier la cohérence des mesures</h3>
-      <p>
-        Avant d'analyser les données, il faut vérifier leur cohérence. Une température de -50°C en classe est évidemment une erreur (capteur mal initialisé, bug dans le code ou unité incorrecte). Une pression de 1013 hPa correspond à la pression atmosphérique standard au niveau de la mer. Comparer ses mesures avec celles de Météo France pour la même heure permet de valider le bon fonctionnement de la station.
-      </p>
+      <!-- ══════════ OBJECTIF ══════════ -->
+      <div class="section-bloc objectif">
+        <h3>🎯 Objectif</h3>
+        <p>En une heure, tu vas identifier les éléments de la <strong>station météo Weather:bit</strong> et le rôle de chacun, puis représenter le trajet des informations dans sa <strong>chaîne d'information</strong>. Pour aider le club jardin, il faut en effet pouvoir prévoir le temps des prochains jours.</p>
+        <div class="problematique-box">
+          <strong>Problématique :</strong> comment faire fonctionner la station météo Weather:bit ?
+        </div>
+      </div>
+
+      <!-- ══════════ 1. INSTRUMENTS ══════════ -->
+      <div class="section-bloc">
+        <h3>🎬 À chaque grandeur son instrument</h3>
+        <p>Pour la situation de départ, tu regardes <a href="https://youtu.be/G04CAaMA-qM" target="_blank" rel="noopener noreferrer">la vidéo de ta fiche<span class="sr-only"> (YouTube, nouvel onglet)</span></a> et tu relèves les instruments de mesure qu'elle présente.</p>
+        <p>Pour les classer, distingue bien deux choses : la <strong>grandeur</strong>, c'est ce que l'on mesure ; l'<strong>instrument</strong>, c'est l'outil qui la mesure. Plusieurs instruments différents peuvent mesurer la même grandeur.</p>
+        <div class="exemple-box">
+          <strong>Exemple, en cuisine :</strong> la balance mesure une masse, le minuteur une durée, le verre doseur un volume. Pour classer ces ustensiles, on fait une colonne par grandeur et on range chaque instrument dans la bonne colonne.
+        </div>
+      </div>
+
+      <!-- ══════════ 2. REPÈRES ══════════ -->
+      <div class="section-bloc">
+        <h3>🔢 Repères, nomenclature et fonction technique</h3>
+        <p>Dans la première partie, tu retrouves les éléments de la station. Sur une <strong>notice de montage</strong>, chaque élément porte un numéro : son <strong>repère</strong>. La <strong>nomenclature</strong> est la liste qui associe à chaque repère le nom de l'élément.</p>
+        <p>La <strong>fonction technique</strong> d'un élément dit <strong>ce qu'il fait</strong> dans l'objet. On l'écrit avec un verbe à l'infinitif.</p>
+        <div class="exemple-box">
+          <strong>Exemple, sur la notice d'un vélo :</strong> le repère 2 désigne le guidon, dont la fonction technique est « diriger le vélo » ; le repère 5 désigne les freins : « ralentir et arrêter le vélo ».
+        </div>
+        <p class="section-info">Si la notice ne suffit pas, observe la station réelle ou sa photo : <strong>où l'élément est-il placé ?</strong> <strong>à quoi est-il relié ?</strong> <strong>que se passerait-il s'il manquait ?</strong></p>
+      </div>
+
+      <!-- ══════════ 3. CAPTEURS ══════════ -->
+      <div class="section-bloc">
+        <h3>📡 Les capteurs de la station</h3>
+        <p>Dans la deuxième partie, tu t'intéresses à la carte Weather:bit et aux capteurs qui lui sont reliés. D'après la fiche <a href={sfc1i} target="_blank" rel="noopener noreferrer">SFC1i<span class="sr-only"> (PDF, nouvel onglet)</span></a>, un <strong>capteur</strong> sert à acquérir une information sur l'environnement : il transforme une grandeur physique en <strong>signal électrique</strong>, ensuite transmis au microcontrôleur.</p>
+        <p>Sur une carte électronique, de petites inscriptions imprimées à côté des connecteurs indiquent ce que l'on doit y brancher. Lis-les sur la photo de ta fiche, en t'aidant de la documentation technique.</p>
+        <div class="exemple-box">
+          <strong>Exemple :</strong> à l'arrière d'un ordinateur, de petits symboles ou mots à côté de chaque prise indiquent où brancher l'écran, le casque ou le câble réseau.
+        </div>
+        <p>Beaucoup d'instruments de mesure ont un nom en <strong>« -mètre »</strong> (« mesure ») : le début du mot dit ce qui est mesuré. Un <em>chronomètre</em> mesure le temps (<em>chronos</em>), un <em>altimètre</em> l'altitude, un <em>sonomètre</em> le niveau sonore.</p>
+        <p class="section-info">Pour chaque nom de ton tableau, cherche le sens du début du mot (dictionnaire), puis écris la fonction du capteur avec un verbe à l'infinitif.</p>
+      </div>
+
+      <!-- ══════════ 4. CHAÎNE D'INFORMATION ══════════ -->
+      <div class="section-bloc">
+        <h3>🔗 La chaîne d'information</h3>
+        <p>Dans les parties 3 et 4, tu relies tes observations. Dans un système technique, l'information suit toujours le même chemin, représenté par trois <strong>blocs fonctionnels</strong> :</p>
+        <div class="chaine">
+          <div class="chaine-etape"><strong>Acquérir</strong><br><span>prélever l'information grâce aux capteurs</span></div>
+          <div class="chaine-fleche" aria-hidden="true">→</div>
+          <div class="chaine-etape"><strong>Traiter</strong><br><span>le microcontrôleur la traite selon son programme</span></div>
+          <div class="chaine-fleche" aria-hidden="true">→</div>
+          <div class="chaine-etape"><strong>Communiquer</strong><br><span>la transmettre à l'utilisateur (IHM)</span></div>
+        </div>
+        <div class="exemple-box">
+          <strong>Exemple, un pèse-personne électronique :</strong> sous le plateau, un capteur détecte la force exercée par la personne (Acquérir) ; un microcontrôleur la convertit en kilogrammes (Traiter) ; l'écran affiche le résultat (Communiquer).
+        </div>
+        <p>Sur ton schéma, écris sous chaque bloc le <strong>constituant réel</strong> qui réalise cette fonction. Les flèches montrent ce qui circule : ce qui entre dans la chaîne depuis l'environnement, ce qui passe d'un bloc à l'autre, et ce qui en sort vers l'utilisateur.</p>
+        <p class="section-info">Sur le schéma de la carte Weather:bit, repère d'abord les connecteurs, puis demande-toi pour chaque composant : <strong>prélève-t-il, traite-t-il ou transmet-il une information ?</strong></p>
+        <p class="section-info">Pour ta synthèse, explique le fonctionnement de la station en réutilisant le vocabulaire de la fiche <a href={sfc1i} target="_blank" rel="noopener noreferrer">SFC1i<span class="sr-only"> (PDF, nouvel onglet)</span></a> : capteur, microcontrôleur, IHM, et les trois blocs Acquérir, Traiter, Communiquer.</p>
+      </div>
+
     </div>
   </ActivitySection>
 </ClassLayout>

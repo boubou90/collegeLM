@@ -2,6 +2,7 @@
 import ClassLayout from '../../../layouts/ClassLayout.astro';
 import ActivitySection from '../../../components/ActivitySection.astro';
 import BackButton from '../../../components/BackButton.astro';
+import '../../../styles/fiche-activite.css';
 
 const level = "4eme";
 
@@ -17,9 +18,9 @@ const documents = [
   <BackButton href={`/${level}/sequence-6/`} />
 
   <h1>Activité 1 - Fiche de lancement : la station météo et la gestion des données</h1>
-  
+
   <ActivitySection
-    title="Fiche de lancement de séquence "
+    title="Fiche de lancement de séquence"
     description="Un lancement de séquence pour faire émerger la problématique générale"
     documents={documents}
     activityNumber={1}
@@ -28,37 +29,105 @@ const documents = [
     sequenceLabel="Séquence 6 — Station météo et données"
     retenir={{
       definitions: [
-        { term: "Station météo connectée", def: "Objet technique qui mesure automatiquement des grandeurs météorologiques (T°, humidité, pression, luminosité…) et les transmet via un réseau." },
-        { term: "Weather:Bit", def: "Extension pour carte micro:bit permettant de mesurer température, humidité, pression atmosphérique et intensité lumineuse." },
-        { term: "Donnée brute", def: "Valeur mesurée par un capteur, non encore traitée ni interprétée." },
+        { term: "Donnée", def: "Information que l'on peut enregistrer puis traiter : une valeur mesurée, un mot, un état (oui / non)." },
+        { term: "Capteur", def: "Constituant qui acquiert une information sur l'environnement : il transforme une grandeur physique (température, présence…) en signal électrique (fiche SFC1i)." },
+        { term: "CVC", def: "Conseil de la vie collégienne : instance où des élèves élus font des propositions pour améliorer la vie au collège." },
       ],
       points: [
-        "La station Weather:bit mesure simultanément plusieurs grandeurs météorologiques.",
-        "Les données brutes doivent être traitées (arrondies, converties, moyennées) pour être exploitables.",
-        "Contexte : suivre la météo pour optimiser la croissance d'un jardin scolaire.",
+        "Le besoin de départ : les élèves du club jardin veulent suivre la croissance des cultures en fonction de la météo.",
+        "Problématique de la séquence : comment capter, collecter, analyser et interpréter des données issues de l'environnement ?",
+        "Démarche : observer (constats), formuler le problème, proposer des idées, puis retenir celles que la classe va mettre à l'épreuve dans les activités suivantes.",
       ],
     }}
   >
     <div class="activity-content">
-      <h3>Pourquoi mesurer les données météorologiques ?</h3>
-      <p>
-        La météorologie est la science qui étudie l'atmosphère et ses phénomènes. Mesurer la température, l'humidité, la pression atmosphérique ou la luminosité permet de comprendre l'environnement, d'optimiser des cultures, de gérer la consommation énergétique d'un bâtiment, ou simplement de savoir s'il faut prendre un parapluie. Dans le cadre d'un jardin scolaire ou d'une serre, ces données sont précieuses pour optimiser les conditions de croissance des plantes.
-      </p>
 
-      <h3>La station météo connectée : un système technique complet</h3>
-      <p>
-        Une <strong>station météo connectée</strong> est un système technique qui mesure automatiquement des grandeurs météorologiques et les transmet via un réseau. Elle intègre plusieurs capteurs, un microcontrôleur pour traiter les données, un module de communication et souvent une interface d'affichage. C'est un excellent exemple de système alliant chaîne d'information et chaîne d'énergie.
-      </p>
+      <!-- ══════════ COMPÉTENCES ══════════ -->
+      <div class="competences-box">
+        <span class="competences-titre">Compétences de la séquence</span>
+        <span class="competence-tag">SFC1 — Organisation interne d'un OST et échanges avec son environnement</span>
+        <span class="competence-tag">T8 — Constituants de la chaîne d'information</span>
+        <span class="competence-tag">T9 — Structuration et traitement des données</span>
+      </div>
 
-      <h3>La Weather:Bit et le micro:bit</h3>
-      <p>
-        La <strong>Weather:Bit</strong> est une extension pour la carte <strong>micro:bit</strong> qui ajoute des capteurs météo : température, humidité relative, pression atmosphérique, luminosité UV et visible. Le micro:bit est un microcontrôleur éducatif développé par la BBC, programmable en blocs (MakeCode) ou en Python. Ensemble, ils forment une station météo complète et programmable, parfaite pour un usage scolaire.
-      </p>
+      <!-- ══════════ OBJECTIF ══════════ -->
+      <div class="section-bloc objectif">
+        <h3>🎯 Objectif</h3>
+        <p>Pendant cette courte séance (30 minutes), tu découvres la demande des élèves du <strong>club jardin</strong> et tu formules, avec ton groupe, le problème que la séquence va permettre de résoudre.</p>
+        <div class="problematique-box">
+          <strong>Problématique :</strong> comment capter, collecter, analyser et interpréter des données issues de l'environnement ?
+        </div>
+      </div>
 
-      <h3>De la donnée brute à l'information exploitable</h3>
-      <p>
-        Les capteurs produisent des <strong>données brutes</strong> (valeurs numériques brutes issues de la conversion physique). Pour les rendre exploitables, on les traite : arrondi, conversion d'unités, calcul de moyennes, détection d'anomalies. Ce travail de traitement est au cœur de la séquence.
-      </p>
+      <!-- ══════════ SITUATION ══════════ -->
+      <div class="section-bloc">
+        <h3>🌱 La demande du club jardin</h3>
+        <p>Ta fiche part d'une proposition faite lors de la dernière réunion du <strong>CVC</strong> (conseil de la vie collégienne) : des élèves souhaitent créer un <strong>club jardin</strong> pendant la pause méridienne, et pouvoir suivre la croissance des cultures en fonction de la météo.</p>
+        <p>Avant d'écrire, relis la situation et repère trois choses : <strong>qui</strong> fait la demande, <strong>ce que</strong> les élèves veulent suivre, et <strong>de quoi ils auront besoin</strong> pour y parvenir.</p>
+        <p class="section-info">Observe aussi la photo de ta fiche : demande-toi ce qui, autour de ces cultures, change d'un jour à l'autre et pourrait influencer leur croissance.</p>
+      </div>
+
+      <!-- ══════════ DÉMARCHE ══════════ -->
+      <div class="section-bloc">
+        <h3>🔎 Passer d'une situation à un problème</h3>
+        <p>En technologie, on ne se précipite pas sur une solution : on part de ce que l'on observe pour arriver à une question précise, puis on cherche des pistes.</p>
+        <div class="chaine">
+          <div class="chaine-etape"><strong>Constats</strong><br><span>ce que j'observe, sans l'expliquer</span></div>
+          <div class="chaine-fleche" aria-hidden="true">→</div>
+          <div class="chaine-etape"><strong>Problème</strong><br><span>une question qui commence par « Comment… ? »</span></div>
+          <div class="chaine-fleche" aria-hidden="true">→</div>
+          <div class="chaine-etape"><strong>Idées</strong><br><span>toutes les pistes du groupe</span></div>
+          <div class="chaine-fleche" aria-hidden="true">→</div>
+          <div class="chaine-etape"><strong>Idées retenues</strong><br><span>celles que la classe choisit de tester</span></div>
+        </div>
+        <div class="exemple-box">
+          <strong>Exemple, dans une autre situation :</strong> au gymnase, pendant un match, les joueurs ne savent jamais combien de temps il reste (<em>constat</em>). Problème : <em>comment informer tous les joueurs du temps restant ?</em> Idées : un grand chronomètre, un coup de sifflet toutes les cinq minutes, un tableau d'affichage… La classe retient celles qu'elle peut réaliser avec le matériel disponible.
+        </div>
+      </div>
+
+      <!-- ══════════ NOTIONS ══════════ -->
+      <div class="section-bloc">
+        <h3>📊 Quatre verbes pour traiter des données</h3>
+        <p>La problématique contient quatre verbes. Ils décrivent le chemin d'une donnée, depuis la mesure jusqu'à la décision :</p>
+        <div class="notions-grille">
+          <div class="notion-carte">
+            <div class="notion-icone" aria-hidden="true">📡</div>
+            <div class="notion-nom">Capter</div>
+            <div class="notion-def">Mesurer une grandeur de l'environnement grâce à un capteur.</div>
+          </div>
+          <div class="notion-carte">
+            <div class="notion-icone" aria-hidden="true">🗄️</div>
+            <div class="notion-nom">Collecter</div>
+            <div class="notion-def">Rassembler et conserver les mesures au fil du temps.</div>
+          </div>
+          <div class="notion-carte">
+            <div class="notion-icone" aria-hidden="true">🔍</div>
+            <div class="notion-nom">Analyser</div>
+            <div class="notion-def">Organiser les données, les comparer, repérer comment elles évoluent.</div>
+          </div>
+          <div class="notion-carte">
+            <div class="notion-icone" aria-hidden="true">💡</div>
+            <div class="notion-nom">Interpréter</div>
+            <div class="notion-def">En tirer une conclusion utile pour comprendre ou décider.</div>
+          </div>
+        </div>
+        <div class="exemple-box">
+          <strong>Exemple :</strong> un podomètre <em>capte</em> chacun de tes pas ; l'application <em>collecte</em> le total de chaque jour ; elle <em>analyse</em> la semaine en comparant les jours entre eux ; tu <em>interprètes</em> le résultat : « je marche beaucoup moins le mercredi ».
+        </div>
+      </div>
+
+      <!-- ══════════ DÉROULEMENT ══════════ -->
+      <div class="section-bloc">
+        <h3>🗺️ La suite de la séquence</h3>
+        <p>Pour répondre au besoin du club jardin, la classe travaille avec une <strong>station météo Weather:bit</strong>. Les activités suivantes reprennent les quatre verbes, étape par étape :</p>
+        <ul>
+          <li><strong>Activité 2</strong> : identifier les composants de la station météo et suivre le trajet de l'information, de la mesure jusqu'à l'utilisateur ;</li>
+          <li><strong>Activité 3</strong> : relever les données de la station, comprendre comment elles sont codées en binaire, puis les représenter sous forme de graphique ;</li>
+          <li><strong>Activité 4</strong> : structurer et exploiter des données météo avec un tableur.</li>
+        </ul>
+        <p class="section-info">Garde en tête les idées retenues par la classe : au fil des activités, tu vérifieras si elles permettent vraiment au club jardin de suivre l'influence de la météo sur ses cultures.</p>
+      </div>
+
     </div>
   </ActivitySection>
 </ClassLayout>

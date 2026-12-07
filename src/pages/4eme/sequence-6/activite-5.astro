@@ -2,6 +2,13 @@
 import ClassLayout from '../../../layouts/ClassLayout.astro';
 import ActivitySection from '../../../components/ActivitySection.astro';
 import BackButton from '../../../components/BackButton.astro';
+import '../../../styles/fiche-activite.css';
+
+const u = (f: string) => encodeURI('/documents/4eme/sequence_6/' + f);
+const sfc1i = "/documents/4eme/sequence-5/SFC1i-Les-fonctions-des-constituants-suivants.pdf";
+const sfc1k = "/documents/3eme/sequence-9/activite-1/SFC1k-Representation-des-donnees-_-le-bit-_-element-minimum-dinformation-representation-par-les-symboles-0-et-1.pdf";
+const sfc1l = "/documents/3eme/sequence-9/activite-1/SFC1l-Representation-des-donnees-_-representation-des-booleens-des-mots-code-ASCII-etendu-des-nombres-entiers-naturels.pdf";
+const sfc1m = "/documents/3eme/sequence-9/activite-1/SFC1m-Traitement-des-donnees-_-mise-en-forme-et-traitement-de-donnees-calculs-filtre-tri-dans-un-logiciel-tableur.pdf";
 
 const documents = [
   {
@@ -13,7 +20,7 @@ const documents = [
     pdfUrl: "/documents/4eme/sequence_6/Données météo Lyon Paris Marseille.ods"
   },
   {
-    title: "Documents ressources - Livret_meteo",
+    title: "Documents ressources - Livret « La station météo » (guide d'utilisation du kit Vittascience)",
     pdfUrl: "/documents/4eme/sequence_6/Livret_meteo.pdf"
   }
 ];
@@ -22,7 +29,7 @@ const documents = [
 <ClassLayout title="Documents ressources - Séquence 6 - 4ème" level="4eme">
   <BackButton href="/4eme/sequence-6/" />
   <h1>Documents ressources – Séquence 6</h1>
-  
+
   <ActivitySection
     title="Documents ressources - Séquence 6"
     description="Documents ressources à exploiter pour bien répondre aux questions de l'activité."
@@ -31,36 +38,56 @@ const documents = [
     totalActivities={5}
     sequenceHref="/4eme/sequence-6/"
     sequenceLabel="Séquence 6 — Station météo et données"
-    retenir={{
-      definitions: [
-        { term: "CSV (Comma-Separated Values)", def: "Format de fichier texte simple stockant des données tabulaires séparées par des virgules, importable dans un tableur." },
-      ],
-      points: [
-        "Ressources complémentaires sur la Weather:Bit et les tableurs disponibles.",
-        "Lien avec la séquence 5 : les données récoltées proviennent des capteurs de la chaîne d'information.",
-      ],
-    }}
   >
     <div class="activity-content">
-      <h3>Les données météo de Lyon, Paris et Marseille</h3>
-      <p>
-        Les fichiers ressources de cette séquence contiennent des données météorologiques réelles enregistrées dans trois grandes villes françaises : Lyon, Paris et Marseille. Comparer ces données permet de comprendre les différences climatiques entre le nord et le sud de la France, et d'observer l'impact de la latitude, de l'altitude et de la proximité de la mer sur les conditions météo.
-      </p>
 
-      <h3>Le format ODS et les tableurs libres</h3>
-      <p>
-        Les fichiers ressources sont au format <strong>ODS</strong> (OpenDocument Spreadsheet), le format ouvert des tableurs. Il est compatible avec LibreOffice Calc (gratuit), Google Sheets et Microsoft Excel. Ce format respecte les standards ouverts et peut être utilisé sans licence payante, ce qui en fait un choix privilégié dans l'enseignement public.
-      </p>
+      <p>Ces ressources accompagnent tes fiches d'activité. Ouvre celle qui est indiquée dans ton activité, puis reviens à ta fiche. Les fichiers <strong>.ods</strong> s'ouvrent avec un tableur, par exemple LibreOffice Calc.</p>
 
-      <h3>Le livret météo : lire une carte météorologique</h3>
-      <p>
-        Le livret météo fourni en ressource explique comment lire une <strong>carte météorologique</strong> : les isobares (lignes de même pression), les fronts (chauds et froids), les anticyclones (hautes pressions = beau temps) et les dépressions (basses pressions = mauvais temps). Ces notions sont utiles pour comprendre les données de pression enregistrées par la station et les mettre en contexte météorologique.
-      </p>
+      <div class="section-bloc">
+        <h3>Activité 2 — Identifier les composants de la station météo</h3>
+        <ul>
+          <li><a href={sfc1i} target="_blank" rel="noopener noreferrer">Fiche de connaissances SFC1i<span class="sr-only"> (PDF, nouvel onglet)</span></a> : le rôle des capteurs, du microcontrôleur et des composants d'interface (boutons, afficheurs).</li>
+          <li>La notice de montage et la nomenclature de la station Weather:bit ne sont pas en ligne : utilise celles fournies en classe, ou la station réelle.</li>
+        </ul>
+      </div>
 
-      <h3>Lien avec la chaîne d'information</h3>
-      <p>
-        Les données présentes dans ces fichiers ont toutes été <strong>acquises</strong> par des capteurs (stations Météo France), <strong>traitées</strong> par des serveurs informatiques, puis <strong>communiquées</strong> et diffusées. C'est exactement le schéma ATC (Acquérir → Traiter → Communiquer) de la chaîne d'information, appliqué à l'échelle nationale.
-      </p>
+      <div class="section-bloc">
+        <h3>Activité 3 — Relevés et analyses des données de la station météo</h3>
+        <ul>
+          <li><a href="https://makecode.microbit.org/_eDj95p4X87hv" target="_blank" rel="noopener noreferrer">Programme du fabricant sur MakeCode<span class="sr-only"> (nouvel onglet)</span></a> : le programme qui produit le relevé de données de la partie N1.</li>
+          <li><a href={u('Livret_meteo.pdf')} target="_blank" rel="noopener noreferrer">Livret « La station météo »<span class="sr-only"> (PDF, nouvel onglet)</span></a>, à partir de la page 21 : tracer des graphes en temps réel avec le mode graphique de <a href="https://fr.vittascience.com/" target="_blank" rel="noopener noreferrer">Vittascience<span class="sr-only"> (nouvel onglet)</span></a> (partie N4).</li>
+          <li>Fiches de connaissances <a href={sfc1k} target="_blank" rel="noopener noreferrer">SFC1k<span class="sr-only"> (PDF, nouvel onglet)</span></a> (le bit) et <a href={sfc1l} target="_blank" rel="noopener noreferrer">SFC1l<span class="sr-only"> (PDF, nouvel onglet)</span></a> (booléens, code ASCII étendu, nombres entiers).</li>
+        </ul>
+      </div>
+
+      <div class="section-bloc">
+        <h3>Activité 4 — Structurer et exploiter des données météo avec un tableur</h3>
+        <ul>
+          <li><a href={u('Données météo Lyon Paris Marseille.ods')} target="_blank" rel="noopener noreferrer">Données météo Lyon Paris Marseille<span class="sr-only"> (tableur .ods, nouvel onglet)</span></a> : un petit tableau de relevés pour trois villes, utilisé dans la partie N2 (entrées, sorties, paramètres).</li>
+          <li><a href={u('Données météo complètes.ods')} target="_blank" rel="noopener noreferrer">Données météo complètes<span class="sr-only"> (tableur .ods, nouvel onglet)</span></a> : une table de relevés plus complète, utilisée dans la partie N3 pour analyser la structure d'une table de données.</li>
+          <li>Le fichier de relevés de la station (LOG00002) utilisé dans la partie N4 n'est pas en ligne : utilise celui fourni en classe.</li>
+          <li><a href={sfc1m} target="_blank" rel="noopener noreferrer">Fiche de connaissances SFC1m<span class="sr-only"> (PDF, nouvel onglet)</span></a> : mise en forme et traitement de données dans un tableur.</li>
+        </ul>
+      </div>
+
+      <div class="section-bloc">
+        <h3>Le livret « La station météo »</h3>
+        <p>Ce livret est le <strong>guide d'utilisation d'un kit de station météo de Vittascience</strong> (édition 2021). Ce n'est pas la même maquette que la station Weather:bit de la classe, mais il explique des manipulations utiles pour la séquence :</p>
+        <ul>
+          <li>le matériel du kit : une carte Arduino Uno ou micro:bit, un capteur BME280 (température, humidité, pression), un écran LCD, un lecteur de carte microSD ;</li>
+          <li>l'atelier 1 : brancher les composants et programmer la carte ;</li>
+          <li>l'atelier 2 : exploiter les données, en traçant des graphes en temps réel avec Vittascience ou en ouvrant le fichier enregistré sur la carte microSD dans un tableur (Excel ou LibreOffice), avec des informations sur la précision des capteurs ;</li>
+          <li>l'atelier 3 : partager ses mesures sur la carte collaborative Vittamap.</li>
+        </ul>
+      </div>
+
+      <div class="section-bloc">
+        <h3>Fiches de la séquence</h3>
+        <ul>
+          <li>Fiches élèves : <a href={u('4ème - Séquence 6-Activité 0- Fiche de lancement de séquence - Station météo_Relevés températures.pdf')} target="_blank" rel="noopener noreferrer">activité 1 (lancement)<span class="sr-only"> (PDF, nouvel onglet)</span></a>, <a href={u('4ème - Séquence 6-Activité 1- Fiche d_activité - Identifier les composants de la station météo.pdf')} target="_blank" rel="noopener noreferrer">activité 2<span class="sr-only"> (PDF, nouvel onglet)</span></a>, <a href={u('4ème - Séquence 6-Activité 2- Fiche d_activité - Relevés et Analyses des données de la station météo.pdf')} target="_blank" rel="noopener noreferrer">activité 3<span class="sr-only"> (PDF, nouvel onglet)</span></a>, <a href={u('4ème - Séquence 6-Activité 3-Fiche d_activité - Exploiter une table de données.pdf')} target="_blank" rel="noopener noreferrer">activité 4<span class="sr-only"> (PDF, nouvel onglet)</span></a>.</li>
+        </ul>
+      </div>
+
     </div>
   </ActivitySection>
 </ClassLayout>

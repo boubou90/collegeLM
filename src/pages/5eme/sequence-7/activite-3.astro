@@ -2,22 +2,20 @@
 import ClassLayout from '../../../layouts/ClassLayout.astro';
 import ActivitySection from '../../../components/ActivitySection.astro';
 import BackButton from '../../../components/BackButton.astro';
+import '../../../styles/fiche-activite.css';
 
-const documents = [
-  {
-    title: "Identifier des constituants de la chaîne d’énergie d’un objet technique",
-    pdfUrl: "/documents/5eme/sequence-7/activite-1/Identifier-des-constituants-de-la-chaine-d-energie-d-un-objet-technique.pdf"
-  }
-];
+// La fiche élève PDF de cette activité contient déjà les réponses de N3 et N4 (en rouge) :
+// elle n'est pas proposée en ligne tant qu'une version vierge n'est pas fournie (fiche papier distribuée en classe).
+const documents: { title: string; pdfUrl?: string; imageUrl?: string }[] = [];
 ---
 
 <ClassLayout title="Activité 3 - Séquence 7 - 5ème" level="5eme">
   <BackButton href="/5eme/sequence-7/" />
-  <h1>Activité 3 - Identifier des constituants de la chaîne d’énergie d’un objet technique </h1>
-  
+  <h1>Activité 3 - Identifier des constituants de la chaîne d’énergie d’un objet technique</h1>
+
   <ActivitySection
-    title=" Identifier des constituants de la chaîne d’énergie d’un objet technique "
-    description="Cette activité consiste à  découvrir les fonctions et solutions techniques des constituants de la chaîne d’énergie d’un objet ou système technique."
+    title="Identifier des constituants de la chaîne d’énergie d’un objet technique"
+    description="Durée : 1h00 — Cette activité consiste à découvrir les fonctions et solutions techniques des constituants de la chaîne d’énergie d’un objet ou système technique."
     documents={documents}
     activityNumber={3}
     totalActivities={4}
@@ -25,41 +23,99 @@ const documents = [
     sequenceLabel="Séquence 7 — Énergie et habitat"
     retenir={{
       definitions: [
-        { term: "Onduleur", def: "Convertisseur transformant le courant continu (DC) produit par les panneaux solaires en courant alternatif (AC) utilisable dans la maison." },
-        { term: "Compteur bidirectionnel", def: "Compteur électrique mesurant à la fois la consommation depuis le réseau ET l'injection vers le réseau." },
-        { term: "kWc (kilowatt-crête)", def: "Puissance maximale d'un panneau solaire dans des conditions d'ensoleillement standardisées." },
+        { term: "Chaîne d'énergie", def: "Suite de différents blocs fonctionnels constitués d'éléments permettant de faire fonctionner un objet technique." },
+        { term: "Fonction technique", def: "Ce que doit faire un élément de l'objet : capter, stocker, distribuer, convertir, transmettre l'énergie…" },
+        { term: "Solution technique", def: "L'élément concret (le composant) choisi pour réaliser une fonction technique." },
       ],
       points: [
-        "Chaîne d'énergie solaire : panneaux PV → courant continu (DC) → onduleur → courant alternatif (AC) → maison.",
-        "L'onduleur = composant clé : il convertit le DC en AC et optimise la production.",
-        "Le surplus d'électricité peut être injecté dans le réseau ou stocké dans des batteries.",
+        "Les blocs fonctionnels peuvent être de différents types : alimenter, distribuer, convertir, transmettre, stocker…",
+        "La chaîne d'énergie se représente par un diagramme : de l'énergie d'entrée à l'énergie de sortie, en passant par chaque bloc.",
+        "Le courant continu circule toujours dans le même sens ; le courant alternatif change de sens régulièrement. Les prises d'une maison, en France, fournissent un courant alternatif de 230 V.",
       ],
     }}
   >
     <div class="activity-content">
-      <h3>La chaîne d'énergie d'un système solaire</h3>
-      <p>Pour alimenter un habitat en énergie solaire, plusieurs composants s'enchaînent : chacun a une fonction précise dans la <strong>chaîne d'énergie</strong>. La chaîne complète suit le schéma : <strong>Alimenter → Distribuer → Convertir → Transmettre</strong>.</p>
 
-      <h3>Les constituants de la chaîne d'énergie solaire</h3>
-      <ul>
-        <li><strong>Panneaux photovoltaïques</strong> (Alimenter) : captent l'énergie lumineuse du soleil et la convertissent en courant continu (DC). Puissance exprimée en Watt-crête (Wc).</li>
-        <li><strong>Onduleur</strong> (Convertir) : transforme le courant continu DC des panneaux en courant alternatif AC (220V, 50Hz) compatible avec le réseau électrique et les appareils domestiques.</li>
-        <li><strong>Tableau de répartition</strong> (Distribuer) : répartit l'électricité vers les différents circuits de la maison (éclairage, prises, chauffage).</li>
-        <li><strong>Batterie de stockage</strong> (optionnel) : stocke le surplus d'électricité produit pour le restituer la nuit ou par temps nuageux.</li>
-        <li><strong>Compteur bidirectionnel</strong> : mesure la consommation depuis le réseau et le surplus réinjecté dans le réseau.</li>
-      </ul>
+      <!-- ══════════ COMPÉTENCES ══════════ -->
+      <div class="competences-box">
+        <span class="competences-titre">Compétences travaillées</span>
+        <span class="competence-tag">SFC11 — Associer solutions et fonctions techniques</span>
+        <span class="competence-tag">SFC12 — Identifier les constituants de la chaîne d'énergie</span>
+        <span class="competence-tag">SFC1c — Fonctions de la batterie, du relais / interrupteur</span>
+      </div>
 
-      <h3>Dimensionner une installation solaire</h3>
-      <p>Pour dimensionner une installation solaire domestique, on calcule :</p>
-      <ol>
-        <li><strong>Consommation annuelle</strong> : lire le compteur ou les factures EDF (exemple : 3500 kWh/an).</li>
-        <li><strong>Production annuelle</strong> : 1 kWc de panneaux produit environ 900-1200 kWh/an en France selon l'ensoleillement.</li>
-        <li><strong>Surface nécessaire</strong> : 1 kWc ≈ 6-7 m² de panneaux.</li>
-        <li>Un foyer de 4 personnes a typiquement besoin d'une installation de 3 kWc (18-21 m²).</li>
-      </ol>
+      <!-- ══════════ OBJECTIF ══════════ -->
+      <div class="section-bloc objectif">
+        <h3>🎯 Objectif</h3>
+        <p>Dans cette activité, tu identifies les éléments d'une installation photovoltaïque, tu associes chacun à sa <strong>fonction technique</strong>, puis tu les places dans une <strong>chaîne d'énergie</strong>. Tu appliques enfin la méthode à une porte de garage automatisée.</p>
+        <div class="problematique-box">
+          <strong>Situation :</strong> la photo de ta fiche montre deux installateurs qui posent des panneaux solaires sur le toit d'une maison.
+        </div>
+      </div>
 
-      <h3>La porte de garage : autre exemple de chaîne d'énergie</h3>
-      <p>La porte de garage automatique est un excellent exemple de chaîne d'énergie dans un habitat : réseau électrique (Alimenter) → motoréducteur (Convertir) → système de levage (Transmettre) → porte (Matière d'œuvre). Un capteur (télécommande, détecteur de présence) fait partie de la chaîne d'information associée.</p>
+      <!-- ══════════ 1. INSTALLATION ══════════ -->
+      <div class="section-bloc">
+        <h3>☀️ Les éléments d'une installation photovoltaïque</h3>
+        <p>Pour la première question, tu observes la ressource de ta fiche et tu listes les éléments qui permettent de fournir de l'énergie au compteur. Le schéma et son descriptif t'expliquent ensuite le principe : la lumière du soleil frappe les cellules du panneau, qui produisent un <strong>courant électrique continu</strong>, puis celui-ci est converti en <strong>courant alternatif</strong>.</p>
+        <ul>
+          <li>Le <strong>courant continu</strong> circule toujours dans le même sens.</li>
+          <li>Le <strong>courant alternatif</strong> change de sens régulièrement. C'est celui que fournissent les prises d'une maison : en France, 230 V et 50 Hz.</li>
+        </ul>
+        <p class="section-info">Pour faire ta liste, suis le trajet de l'énergie sur la ressource, depuis le toit jusqu'au compteur : <strong>par quels éléments passe-t-elle ?</strong></p>
+      </div>
+
+      <!-- ══════════ 2. FONCTIONS ══════════ -->
+      <div class="section-bloc">
+        <h3>🧩 Fonctions techniques et solutions techniques</h3>
+        <p>Chaque élément d'un système réalise une <strong>fonction technique</strong> : c'est ce qu'il fait de l'énergie. L'élément lui-même est la <strong>solution technique</strong> choisie pour réaliser cette fonction.</p>
+        <div class="notions-grille">
+          <div class="notion-carte"><div class="notion-nom">Capter</div><div class="notion-def">Recueillir une énergie présente dans l'environnement.</div></div>
+          <div class="notion-carte"><div class="notion-nom">Stocker</div><div class="notion-def">Garder de l'énergie en réserve pour l'utiliser plus tard.</div></div>
+          <div class="notion-carte"><div class="notion-nom">Distribuer</div><div class="notion-def">Laisser passer ou non l'énergie, et la répartir vers les éléments qui l'utilisent.</div></div>
+          <div class="notion-carte"><div class="notion-nom">Convertir</div><div class="notion-def">Changer la forme de l'énergie.</div></div>
+          <div class="notion-carte"><div class="notion-nom">Transmettre</div><div class="notion-def">Faire parvenir l'énergie jusqu'à l'élément qui réalise l'action.</div></div>
+        </div>
+        <div class="exemple-box">
+          <strong>Exemple :</strong> dans un jardin, un récupérateur d'eau de pluie fonctionne de la même façon. La gouttière <em>capte</em> l'eau du toit, la cuve la <em>stocke</em>, le robinet la <em>distribue</em> (il la laisse passer ou non) et le tuyau la <em>transmet</em> jusqu'aux plantes.
+        </div>
+        <p class="section-info">Relis les quatre phrases du descriptif de ta fiche : pour chaque élément, cherche <strong>le verbe qui dit ce qu'il fait</strong>, puis rapproche-le de l'une des cinq fonctions.</p>
+      </div>
+
+      <!-- ══════════ 3. CHAÎNE D'ÉNERGIE ══════════ -->
+      <div class="section-bloc">
+        <h3>🔗 La chaîne d'énergie</h3>
+        <p>Pour la troisième question, tu complètes la chaîne d'énergie de l'installation. La <strong>chaîne d'énergie</strong> est une suite de <strong>blocs fonctionnels</strong> constitués d'éléments permettant de faire fonctionner un objet technique. On la représente par un diagramme qui suit le trajet de l'énergie :</p>
+        <div class="chaine">
+          <div class="chaine-etape"><strong>Énergie d'entrée</strong></div>
+          <div class="chaine-fleche" aria-hidden="true">→</div>
+          <div class="chaine-etape"><strong>Alimenter</strong></div>
+          <div class="chaine-fleche" aria-hidden="true">→</div>
+          <div class="chaine-etape"><strong>Distribuer</strong></div>
+          <div class="chaine-fleche" aria-hidden="true">→</div>
+          <div class="chaine-etape"><strong>Convertir</strong></div>
+          <div class="chaine-fleche" aria-hidden="true">→</div>
+          <div class="chaine-etape"><strong>Transmettre</strong></div>
+          <div class="chaine-fleche" aria-hidden="true">→</div>
+          <div class="chaine-etape"><strong>Énergie de sortie</strong></div>
+        </div>
+        <p class="legende">Diagramme type d'une chaîne d'énergie (ressource « Chaîne d'énergie »).</p>
+        <p>Les blocs peuvent être de différents types, et leur nombre et leur ordre dépendent de l'objet : suis toujours les blocs dessinés sur ta fiche. Sous chaque bloc, on écrit l'<strong>élément</strong> qui réalise cette action.</p>
+        <p class="section-info">Avant de remplir un bloc, demande-toi : <strong>quel élément de l'installation fait exactement ce que dit le verbe du bloc ?</strong></p>
+      </div>
+
+      <!-- ══════════ 4. PORTE DE GARAGE ══════════ -->
+      <div class="section-bloc">
+        <h3>🚪 Application : la porte de garage</h3>
+        <p>Pour la dernière question, le propriétaire veut utiliser l'énergie produite pour automatiser sa porte de garage. Tu appliques la même méthode à partir du schéma légendé de la porte, disponible sur la <a href="/5eme/sequence-7/activite-4/">page Ressources</a>.</p>
+        <p class="section-info">Pour chaque élément légendé, demande-toi ce qu'il fait de l'énergie : <strong>la fournit-il ?</strong> <strong>la laisse-t-il passer ?</strong> <strong>la transforme-t-il ?</strong> <strong>la fait-il parvenir jusqu'à la porte ?</strong> Attention : un élément peut envoyer une <strong>information</strong> plutôt que de l'énergie.</p>
+      </div>
+
+      <!-- ══════════ SYNTHÈSE ══════════ -->
+      <div class="section-bloc">
+        <h3>📝 Pour ta synthèse</h3>
+        <p>Dans « Ce que j'ai appris », réutilise le vocabulaire de l'activité : <strong>fonction technique</strong>, <strong>solution technique</strong>, <strong>bloc fonctionnel</strong>, <strong>chaîne d'énergie</strong>, <strong>énergie d'entrée</strong> et <strong>énergie de sortie</strong>.</p>
+      </div>
+
     </div>
   </ActivitySection>
 </ClassLayout>

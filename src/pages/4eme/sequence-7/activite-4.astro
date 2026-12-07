@@ -2,18 +2,22 @@
 import ClassLayout from '../../../layouts/ClassLayout.astro';
 import ActivitySection from '../../../components/ActivitySection.astro';
 import BackButton from '../../../components/BackButton.astro';
+import '../../../styles/fiche-activite.css';
+
+const u = (f: string) => encodeURI('/documents/4eme/sequence-7/' + f);
+const u5 = (f: string) => encodeURI('/documents/5eme/sequence-1/activite-4/' + f);
 
 const documents = [
   {
-    title: "Documents ressources - Activite 2 reseau classe techno",
+    title: "Fichier Filius de l'activité 2 (.fls, s'ouvre uniquement avec Filius)",
     pdfUrl: "/documents/4eme/sequence-7/activite2_reseau_classe_techno.fls"
   },
   {
-    title: "Documents ressources - Activite 3 reseau classe techno",
+    title: "Fichier Filius de l'activité 3 (.fls, s'ouvre uniquement avec Filius)",
     pdfUrl: "/documents/4eme/sequence-7/activite3_reseau_classe_techno.fls"
   },
   {
-    title: "Documents ressources - Resources filius",
+    title: "Document ressource — Tutoriel Filius",
     pdfUrl: "/documents/4eme/sequence-7/Resources filius.pdf"
   }
 ];
@@ -22,7 +26,7 @@ const documents = [
 <ClassLayout title="Documents ressources - Séquence 7 - 4ème" level="4eme">
   <BackButton href="/4eme/sequence-7/" />
   <h1>Documents ressources – Séquence 7</h1>
-  
+
   <ActivitySection
     title="Documents ressources - Séquence 7"
     description="Documents ressources à exploiter pour bien répondre aux questions de l'activité."
@@ -33,34 +37,50 @@ const documents = [
     sequenceLabel="Séquence 7 — Réseau local WiFi"
     retenir={{
       definitions: [
-        { term: "Documentation réseau", def: "Ensemble des fiches et schémas décrivant l'architecture, l'adressage et la configuration d'un réseau." },
-      ],
-      points: [
-        "Fiches réseau et tutoriels de configuration IP disponibles dans les ressources.",
-        "Synthèse de la séquence : schéma du réseau, plan d'adressage, test de connectivité.",
+        { term: "Fichier .fls", def: "Fichier de projet du simulateur Filius : il contient un réseau déjà dessiné et configuré." },
+        { term: "Mode conception", def: "Mode de Filius (icône du marteau) dans lequel on place les éléments, on les relie et on règle leurs paramètres." },
+        { term: "Mode simulation", def: "Mode de Filius (flèche verte) dans lequel le réseau fonctionne : on y installe des logiciels et on teste les échanges." },
       ],
     }}
   >
     <div class="activity-content">
-      <h3>Filius : simuler un réseau informatique</h3>
-      <p>
-        <strong>Filius</strong> est un logiciel gratuit et open-source de simulation de réseaux informatiques. Il permet de créer virtuellement des réseaux (switches, routeurs, ordinateurs, serveurs) et de les configurer sans avoir besoin de matériel réel. C'est un outil pédagogique idéal pour comprendre l'adressage IP, les protocoles de communication et le routage, avant de les mettre en œuvre sur le réseau réel.
-      </p>
 
-      <h3>Les ressources Filius de la séquence</h3>
-      <p>
-        Les fichiers <strong>.fls</strong> (extension Filius) fournis en ressource contiennent des réseaux pré-configurés correspondant aux activités 2 et 3. On peut les ouvrir dans Filius pour visualiser l'architecture du réseau, modifier les adresses IP, tester la connectivité par ping et observer le cheminement des paquets de données entre les équipements.
-      </p>
+      <p>Ces ressources accompagnent tes fiches d'activité. Ouvre celle qui est indiquée dans ton activité, puis reviens à ta fiche.</p>
 
-      <h3>Schéma d'un réseau : comment le représenter</h3>
-      <p>
-        Un schéma réseau utilise des symboles standardisés : ordinateur (écran), switch (boîtier avec plusieurs ports), routeur (cercle avec flèches), borne WiFi (antenne), serveur (tour). Les connexions filaires sont représentées par des lignes pleines, le WiFi par des lignes ondulées. Chaque équipement est annoté avec son adresse IP et son nom.
-      </p>
+      <div class="section-bloc">
+        <h3>Avant de commencer : le logiciel Filius</h3>
+        <p>Les fichiers <strong>.fls</strong> ne s'ouvrent qu'avec le simulateur <strong>Filius</strong> : ni le navigateur, ni un lecteur PDF, ni un téléphone ne peuvent les afficher. Un clic sur leur lien les télécharge.</p>
+        <ul>
+          <li>En classe, tu démarres Filius sur ton poste, comme l'indique ta fiche d'activité.</li>
+          <li>À la maison, Filius est gratuit : il se télécharge sur son <a href="https://www.lernsoftware-filius.de/Herunterladen" target="_blank" rel="noopener noreferrer">site officiel<span class="sr-only"> (nouvel onglet)</span></a>, pour ordinateur uniquement.</li>
+          <li>Pour ouvrir un fichier, lance Filius, clique sur l'icône du dossier jaune dans la barre d'outils, puis choisis le fichier .fls téléchargé.</li>
+        </ul>
+      </div>
 
-      <h3>Synthèse de la séquence réseau</h3>
-      <p>
-        À l'issue de la séquence, vous devez être capables de : lire et compléter un plan d'adressage IP, configurer une adresse IP statique sur un ordinateur Windows, tester la connectivité avec la commande ping, et représenter l'architecture d'un réseau local mixte filaire/WiFi sur un schéma.
-      </p>
+      <div class="section-bloc">
+        <h3>Activité 2 — Analyser le réseau existant</h3>
+        <ul>
+          <li><a href={u('activite2_reseau_classe_techno.fls')} download>activite2_reseau_classe_techno.fls<span class="sr-only"> (fichier Filius, téléchargement)</span></a> : le réseau de la salle, dans lequel tu ajoutes et configures les postes.</li>
+          <li><a href={u('Resources filius.pdf')} target="_blank" rel="noopener noreferrer">Tutoriel Filius<span class="sr-only"> (PDF, nouvel onglet)</span></a> : mode conception, mode simulation, réglage de la vitesse, installation de la « Ligne de commandes ».</li>
+          <li>Révisions de 5ème : fiches de connaissances <a href={u5('fiche-1-reseaux.pdf')} target="_blank" rel="noopener noreferrer">SFC1n — Réseau local et Internet<span class="sr-only"> (PDF, nouvel onglet)</span></a> et <a href={u5('fiche-2-composants.pdf')} target="_blank" rel="noopener noreferrer">SFC1o — Les composants d'un réseau<span class="sr-only"> (PDF, nouvel onglet)</span></a>.</li>
+        </ul>
+      </div>
+
+      <div class="section-bloc">
+        <h3>Activité 3 — Relier la classe mobile au réseau</h3>
+        <ul>
+          <li><a href={u('activite3_reseau_classe_techno.fls')} download>activite3_reseau_classe_techno.fls<span class="sr-only"> (fichier Filius, téléchargement)</span></a> : le réseau de la salle avec la classe mobile, à relier et à configurer.</li>
+          <li><a href={u('Resources filius.pdf')} target="_blank" rel="noopener noreferrer">Tutoriel Filius<span class="sr-only"> (PDF, nouvel onglet)</span></a> : le même document, utile pour le test en mode simulation.</li>
+        </ul>
+      </div>
+
+      <div class="section-bloc">
+        <h3>Fiches de la séquence</h3>
+        <ul>
+          <li>Fiches d'activité élèves : <a href={u('4ème - Séquence 7-Activité 1- Fiche de lancement de séquence -  Créer un réseau local associé à une borne Wifi.pdf')} target="_blank" rel="noopener noreferrer">activité 1<span class="sr-only"> (PDF, nouvel onglet)</span></a>, <a href={u('4ème - Séquence 7-Activité 2- Fiche d_activité -  Créer un réseau local associé à une borne Wifi.pdf')} target="_blank" rel="noopener noreferrer">activité 2<span class="sr-only"> (PDF, nouvel onglet)</span></a>, <a href={u('4ème - Séquence 7-Activité 3- Fiche d_activité -  Créer un réseau local associé à une borne Wifi.pdf')} target="_blank" rel="noopener noreferrer">activité 3<span class="sr-only"> (PDF, nouvel onglet)</span></a>.</li>
+        </ul>
+      </div>
+
     </div>
   </ActivitySection>
 </ClassLayout>

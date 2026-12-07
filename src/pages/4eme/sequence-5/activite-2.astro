@@ -2,13 +2,18 @@
 import ClassLayout from '../../../layouts/ClassLayout.astro';
 import ActivitySection from '../../../components/ActivitySection.astro';
 import BackButton from '../../../components/BackButton.astro';
+import '../../../styles/fiche-activite.css';
 
 const level = "4eme";
 
 const documents = [
   {
-    title: "Identifier les constituants d’une chaîne d’information et comprendre leur rôle.",
+    title: "Comment circule l'information dans une maison domotique ?",
     pdfUrl: "/documents/4eme/sequence-5/4ème - Séquence 5-Activité 2- Fiche d_activité - Maison domotique - Comment circule l_information.pdf"
+  },
+  {
+    title: "Fiche de connaissances SFC1i — Les fonctions des capteurs, du microcontrôleur et de l'IHM",
+    pdfUrl: "/documents/4eme/sequence-5/SFC1i-Les-fonctions-des-constituants-suivants.pdf"
   }
 ];
 ---
@@ -16,11 +21,11 @@ const documents = [
 <ClassLayout title="Activité 2 - Séquence 5 - 4ème" level={level}>
   <BackButton href={`/${level}/sequence-5/`} />
 
-  <h1>Activité 2 - A quoi sert une chaîne d’information et de quoi se compose t-elle ?</h1>
-  
+  <h1>Activité 2 - À quoi sert une chaîne d'information et de quoi se compose-t-elle ?</h1>
+
   <ActivitySection
-    title="Identifier les constituants d’une chaîne d’information et comprendre leur rôle."
-    description="Léo rentre à la maison. Il n’appuie sur aucun interrupteur : la lumière du couloir s’allume automatiquement, une alerte s’affiche sur la tablette des parents Léo est bien rentré !»"
+    title="Identifier les constituants d'une chaîne d'information et comprendre leur rôle"
+    description="Durée : 1h — Léo rentre à la maison. Il n'appuie sur aucun interrupteur : la lumière du couloir s'allume automatiquement, une alerte « Léo est bien rentré » s'affiche sur la tablette des parents, et le chauffage s'enclenche dans sa chambre. Comment la maison comprend-elle ce qui se passe ?"
     documents={documents}
     activityNumber={2}
     totalActivities={5}
@@ -28,41 +33,97 @@ const documents = [
     sequenceLabel="Séquence 5 — Maison connectée — Structure et fonctionnement"
     retenir={{
       definitions: [
-        { term: "Chaîne d'information", def: "Succession de blocs qui permettent d'acquérir, traiter et communiquer des informations pour commander un système." },
-        { term: "Acquérir", def: "Premier maillon : recueillir une information de l'environnement via un capteur (température, présence, lumière…)." },
-        { term: "Traiter", def: "Deuxième maillon : analyser et prendre une décision à partir de l'information reçue (microcontrôleur, smartphone)." },
-        { term: "Communiquer", def: "Troisième maillon : transmettre l'ordre à l'actionneur (signal WiFi, câble, infrarouge…)." },
+        { term: "Capteur", def: "Constituant qui transforme une grandeur physique (température, présence, distance, lumière…) en un signal électrique, transmis au microcontrôleur (fiche SFC1i)." },
+        { term: "Microcontrôleur", def: "Circuit électronique programmable : il reçoit les signaux des capteurs, les exploite selon sa programmation et envoie des signaux de commande aux actionneurs (fiche SFC1i)." },
+        { term: "IHM (interface humain-machine)", def: "Ensemble des composants qui permettent à l'utilisateur d'interagir avec l'objet : boutons, afficheurs, écrans tactiles, haut-parleurs, LED… (fiche SFC1i)." },
       ],
       points: [
-        "ATC = Acquérir → Traiter → Communiquer : les 3 fonctions de la chaîne d'information.",
-        "Capteur = Acquérir ; microcontrôleur/smartphone = Traiter ; signal/câble = Communiquer.",
-        "Lier avec la séquence 1 (3ème) ou 7 (5ème) : même concept, appliqué à la maison domotique.",
+        "Les capteurs, le microcontrôleur et les composants de l'IHM travaillent ensemble pour que l'objet fonctionne et interagisse avec son environnement.",
+        "Avec l'IHM, l'utilisateur peut envoyer des informations au microcontrôleur (appuyer sur un bouton) ou en recevoir (lire un message sur un afficheur).",
+        "Pour identifier les constituants d'un système réel, on suit le trajet de l'information, de l'événement extérieur jusqu'à la réaction du système.",
       ],
     }}
   >
     <div class="activity-content">
-      <h3>La chaîne d'information : le cerveau du système</h3>
-      <p>
-        Quand Léo rentre chez lui, la lumière du couloir s'allume automatiquement et ses parents reçoivent une alerte. Tout cela est géré par la <strong>chaîne d'information</strong>, qui se compose de trois blocs successifs : <strong>Acquérir → Traiter → Communiquer</strong>.
-      </p>
 
-      <h3>Les trois maillons de la chaîne d'information</h3>
-      <ul>
-        <li><strong>Acquérir</strong> : un capteur de présence (infrarouge passif) détecte le mouvement de Léo dans le couloir. D'autres exemples : capteur de température, de luminosité, bouton poussoir, microphone, caméra.</li>
-        <li><strong>Traiter</strong> : le microcontrôleur (ou le serveur domotique) reçoit le signal du capteur, l'analyse et prend une décision : « Présence détectée → allumer la lumière + envoyer alerte ».</li>
-        <li><strong>Communiquer</strong> : l'ordre est transmis à l'ampoule via WiFi (allumage) et une notification push est envoyée sur la tablette des parents via Internet.</li>
-      </ul>
+      <!-- ══════════ COMPÉTENCES ══════════ -->
+      <div class="competences-box">
+        <span class="competences-titre">Compétences travaillées</span>
+        <span class="competence-tag">T8 — Chaîne d'information</span>
+        <span class="competence-tag">SFC14 — Identifier les constituants de la chaîne d'information</span>
+        <span class="competence-tag">SFC1i — Capteurs, microcontrôleur, IHM</span>
+      </div>
 
-      <h3>Les capteurs dans la maison domotique</h3>
-      <p>
-        Les capteurs sont les « sens » du système domotique. Ils convertissent une grandeur physique en signal électrique interprétable par le microcontrôleur :
-      </p>
-      <ul>
-        <li>Capteur de <strong>présence / mouvement</strong> (PIR) : détecte la chaleur émise par un corps humain.</li>
-        <li>Capteur de <strong>température</strong> : mesure la température ambiante pour réguler le chauffage.</li>
-        <li>Capteur de <strong>luminosité</strong> : adapte l'éclairage artificiel à la lumière naturelle disponible.</li>
-        <li>Capteur d'<strong>ouverture</strong> (porte/fenêtre) : déclenche une alerte si une fenêtre est ouverte alors que l'alarme est activée.</li>
-      </ul>
+      <!-- ══════════ OBJECTIF ══════════ -->
+      <div class="section-bloc objectif">
+        <h3>🎯 Objectif</h3>
+        <p>Dans cette activité, tu vas comprendre <strong>comment l'information circule dans une maison domotique</strong>, puis retrouver les constituants qui la font circuler, d'abord dans des vidéos, ensuite sur la maquette de la salle.</p>
+        <div class="problematique-box">
+          <strong>Problématique :</strong> comment la maison comprend-elle ce qui se passe et déclenche-t-elle automatiquement les bons dispositifs ?
+        </div>
+      </div>
+
+      <!-- ══════════ 1. SITUATION ══════════ -->
+      <div class="section-bloc">
+        <h3>🏠 Ce que la maison a « compris »</h3>
+        <p>Pour commencer, tu relis la situation de Léo et tu notes tes constats. Léo n'a rien fait, et pourtant trois dispositifs ont réagi au bon moment.</p>
+        <p class="section-info">Pour chaque réaction de la maison, demande-toi : <strong>quel événement s'est produit ?</strong> <strong>comment la maison a-t-elle pu le savoir ?</strong> <strong>qui ou quoi a décidé de réagir ?</strong> <strong>par quel moyen la réaction a-t-elle été envoyée ?</strong></p>
+      </div>
+
+      <!-- ══════════ 2. LA CHAÎNE D'INFORMATION ══════════ -->
+      <div class="section-bloc">
+        <h3>🔗 Suivre le trajet d'une information</h3>
+        <p>Pour les niveaux 1 et 2, tu réponds à partir des vidéos indiquées sur ta fiche. Une <strong>chaîne d'information</strong> décrit le chemin d'une information dans un système : elle part d'un événement de l'environnement et aboutit à une décision, qui est ensuite transmise. Ta fiche nomme ses trois fonctions : <strong>acquérir</strong>, <strong>traiter</strong>, <strong>communiquer</strong>.</p>
+        <div class="exemple-box">
+          <strong>Exemple, sur un terrain de football :</strong> l'arbitre voit un joueur en bousculer un autre. Il réfléchit à la règle et décide qu'il y a faute. Il siffle et montre un carton, pour que tous les joueurs le sachent. Trois moments différents, trois rôles différents.
+        </div>
+        <p class="section-info">Pour l'exemple de l'arbitre, demande-toi lequel des trois verbes de ta fiche correspond à chaque moment. Fais ensuite le même travail avec le système d'alarme de la vidéo : pour chaque fonction, cherche <strong>quel élément</strong> de l'alarme la réalise.</p>
+      </div>
+
+      <!-- ══════════ 3. LES CONSTITUANTS ══════════ -->
+      <div class="section-bloc">
+        <h3>🧠 Les constituants de la chaîne d'information</h3>
+        <p>La fiche <a href="/4eme/sequence-5/activite-5/#sfc1i">SFC1i</a> présente les constituants que l'on retrouve dans la plupart des systèmes automatisés :</p>
+        <div class="notions-grille">
+          <div class="notion-carte">
+            <div class="notion-icone" aria-hidden="true">🌡️</div>
+            <div class="notion-nom">Capteur</div>
+            <div class="notion-def">Transforme une grandeur physique (température, présence, distance, lumière, son…) en signal électrique envoyé au microcontrôleur.</div>
+          </div>
+          <div class="notion-carte">
+            <div class="notion-icone" aria-hidden="true">🔲</div>
+            <div class="notion-nom">Microcontrôleur</div>
+            <div class="notion-def">Circuit électronique programmable : il reçoit les signaux, les exploite selon son programme et envoie des ordres.</div>
+          </div>
+          <div class="notion-carte">
+            <div class="notion-icone" aria-hidden="true">🖐️</div>
+            <div class="notion-nom">IHM</div>
+            <div class="notion-def">Boutons, afficheurs, écrans tactiles, LED, haut-parleurs : ce qui permet à l'utilisateur de donner ou de recevoir des informations.</div>
+          </div>
+        </div>
+        <p class="section-info">Un même système peut contenir plusieurs capteurs ou plusieurs composants d'IHM. Ne t'arrête pas au premier élément trouvé.</p>
+      </div>
+
+      <!-- ══════════ 4. SYSTÈME RÉEL ══════════ -->
+      <div class="section-bloc">
+        <h3>🔍 Retrouver la chaîne dans un système réel</h3>
+        <p>Pour les niveaux 3 et 4, tu appliques la même démarche au store automatique de la vidéo, puis à la <strong>maquette de maison domotique</strong> de la salle. Sur un objet réel, les constituants ne portent pas d'étiquette : il faut <strong>suivre l'information</strong> d'un élément à l'autre.</p>
+        <div class="chaine">
+          <div class="chaine-etape"><strong>Événement</strong><br><span>qu'est-ce qui change autour du système ?</span></div>
+          <div class="chaine-fleche" aria-hidden="true">→</div>
+          <div class="chaine-etape"><strong>Détection</strong><br><span>quel élément le repère ?</span></div>
+          <div class="chaine-fleche" aria-hidden="true">→</div>
+          <div class="chaine-etape"><strong>Décision</strong><br><span>où arrive le signal ?</span></div>
+          <div class="chaine-fleche" aria-hidden="true">→</div>
+          <div class="chaine-etape"><strong>Transmission</strong><br><span>vers qui part l'ordre ou le message ?</span></div>
+        </div>
+        <div class="exemple-box">
+          <strong>Exemple :</strong> sur un distributeur de savon automatique, une main passe sous le bec ; un petit composant électronique repère sa présence ; une carte électronique décide de lancer la pompe ; un voyant clignote quand le réservoir est presque vide, pour prévenir l'utilisateur.
+        </div>
+        <p class="section-info">Sur la maquette, observe les cartes, les modules et les câbles, et appuie-toi sur la fiche <a href="/4eme/sequence-5/activite-5/#sfc1i">SFC1i</a>. Attention : tous les éléments de la maquette ne font pas forcément partie de la chaîne d'information. Pour chacun, demande-toi s'il <strong>repère</strong> quelque chose, s'il <strong>décide</strong>, ou s'il <strong>échange</strong> une information avec l'utilisateur.</p>
+        <p class="section-info">Pour ta synthèse, réutilise le vocabulaire de la fiche <a href="/4eme/sequence-5/activite-5/#sfc1i">SFC1i</a> : capteur, grandeur physique, signal, microcontrôleur, programme, IHM.</p>
+      </div>
+
     </div>
   </ActivitySection>
 </ClassLayout>

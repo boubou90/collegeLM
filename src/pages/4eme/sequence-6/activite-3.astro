@@ -2,13 +2,29 @@
 import ClassLayout from '../../../layouts/ClassLayout.astro';
 import ActivitySection from '../../../components/ActivitySection.astro';
 import BackButton from '../../../components/BackButton.astro';
+import '../../../styles/fiche-activite.css';
 
 const level = "4eme";
+const sfc1k = "/documents/3eme/sequence-9/activite-1/SFC1k-Representation-des-donnees-_-le-bit-_-element-minimum-dinformation-representation-par-les-symboles-0-et-1.pdf";
+const sfc1l = "/documents/3eme/sequence-9/activite-1/SFC1l-Representation-des-donnees-_-representation-des-booleens-des-mots-code-ASCII-etendu-des-nombres-entiers-naturels.pdf";
+const livret = "/documents/4eme/sequence_6/Livret_meteo.pdf";
 
 const documents = [
   {
-    title: "Fiche de lancement de séquence",
+    title: "Relevés et analyses des données de la station météo",
     pdfUrl: "/documents/4eme/sequence_6/4ème - Séquence 6-Activité 2- Fiche d_activité - Relevés et Analyses des données de la station météo.pdf"
+  },
+  {
+    title: "Fiche de connaissances SFC1k — Le bit, élément minimum d'information",
+    pdfUrl: sfc1k
+  },
+  {
+    title: "Fiche de connaissances SFC1l — Booléens, mots (code ASCII étendu), nombres entiers naturels",
+    pdfUrl: sfc1l
+  },
+  {
+    title: "Livret « La station météo » (Vittascience) — graphes en temps réel, à partir de la page 21",
+    pdfUrl: livret
   }
 ];
 ---
@@ -17,10 +33,10 @@ const documents = [
   <BackButton href={`/${level}/sequence-6/`} />
 
   <h1>Activité 3 - Relevés et Analyses des données de la station météo</h1>
-  
+
   <ActivitySection
     title="Relevés et Analyses des données de la station météo"
-    description="Cette activité consiste à décrire et analyser la transformation des données téléchargées ou issues la station weather:bit."
+    description="Cette activité consiste à décrire et analyser la transformation des données téléchargées ou issues de la station Weather:bit."
     documents={documents}
     activityNumber={3}
     totalActivities={5}
@@ -28,35 +44,110 @@ const documents = [
     sequenceLabel="Séquence 6 — Station météo et données"
     retenir={{
       definitions: [
-        { term: "Tableau de données", def: "Organisation structurée de données en lignes (observations) et colonnes (variables) facilitant l'analyse." },
-        { term: "Variable mesurée", def: "Grandeur que l'on observe et enregistre lors d'une expérience (température, humidité, pression…)." },
-        { term: "Unité de mesure", def: "Référence standardisée permettant d'exprimer une grandeur (°C pour la température, % pour l'humidité, hPa pour la pression)." },
+        { term: "Bit", def: "Élément minimum d'information numérique ; il ne peut prendre que deux valeurs, symbolisées par 0 et 1 (fiche SFC1k)." },
+        { term: "Octet", def: "Groupe de 8 bits. Il permet d'écrire 2⁸ = 256 valeurs différentes, les nombres entiers de 0 à 255." },
+        { term: "Poids d'un bit", def: "Valeur d'un bit selon sa place dans le nombre binaire : 1, 2, 4, 8… en partant de la droite ; chaque poids est le double du précédent." },
+        { term: "Booléen", def: "Donnée qui ne peut être que vraie ou fausse (fiche SFC1l)." },
+        { term: "Code ASCII étendu", def: "Système qui attribue un nombre à chaque caractère : par exemple, la lettre « A » est codée par 65 (fiche SFC1l)." },
       ],
       points: [
-        "Consigner les relevés dans un tableau : date/heure, T°(°C), humidité(%), pression(hPa), luminosité(lux).",
-        "Identifier les tendances : T° qui monte le matin, humidité qui baisse par temps sec…",
-        "Repérer les anomalies : valeurs aberrantes pouvant indiquer une erreur de mesure ou un bug.",
+        "Une donnée a un type : texte (chaîne de caractères), nombre ou booléen.",
+        "Pour être stocké et transmis, un mot est codé lettre par lettre en nombres (code ASCII étendu), puis chaque nombre est écrit en binaire.",
+        "Pour écrire un nombre en binaire, on le décompose en somme de poids (128, 64, 32… 1) : un 1 sous chaque poids utilisé, un 0 ailleurs.",
+        "Un graphique tracé en temps réel montre l'évolution d'une mesure bien plus clairement qu'une liste de valeurs.",
       ],
     }}
   >
     <div class="activity-content">
-      <h3>Collecter et organiser les données météo</h3>
-      <p>
-        Une fois la station Weather:Bit programmée, elle produit des relevés réguliers. Ces données doivent être organisées dans un <strong>tableau structuré</strong> pour être analysées. Chaque ligne représente un relevé (une observation à un instant t), chaque colonne représente une variable mesurée (température, humidité, pression, luminosité). On note toujours l'unité de mesure en en-tête de colonne.
-      </p>
 
-      <h3>Les grandeurs météorologiques et leurs unités</h3>
-      <ul>
-        <li><strong>Température</strong> : en degrés Celsius (°C). Varie typiquement entre -10°C et +40°C en France métropolitaine.</li>
-        <li><strong>Humidité relative</strong> : en pourcentage (%). 0 % = air parfaitement sec, 100 % = air saturé en vapeur d'eau (brouillard, pluie).</li>
-        <li><strong>Pression atmosphérique</strong> : en hectopascals (hPa). La valeur standard au niveau de la mer est 1013,25 hPa. Une pression basse annonce souvent la pluie, une pression haute annonce le beau temps.</li>
-        <li><strong>Luminosité</strong> : en lux (lx). L'éclairage d'un bureau est d'environ 500 lx, le soleil direct dépasse 100 000 lx.</li>
-      </ul>
+      <!-- ══════════ COMPÉTENCES ══════════ -->
+      <div class="competences-box">
+        <span class="competences-titre">Compétences travaillées</span>
+        <span class="competence-tag">SFC1 — Organisation interne d'un OST et échanges (données)</span>
+        <span class="competence-tag">T9 — Structuration et traitement des données</span>
+        <span class="competence-tag">SFC1k — Le bit</span>
+        <span class="competence-tag">SFC1l — Booléens, code ASCII étendu, entiers</span>
+      </div>
 
-      <h3>Analyser les tendances et détecter les anomalies</h3>
-      <p>
-        L'analyse des données consiste à repérer des <strong>tendances</strong> (la température qui monte progressivement le matin, l'humidité qui baisse par temps ensoleillé) et des <strong>anomalies</strong> (valeur aberrante soudaine pouvant signaler une erreur de mesure ou un bug). Une anomalie peut aussi être réelle : un pic de température dû à l'ouverture d'une fenêtre, ou une chute de pression avant un orage.
-      </p>
+      <!-- ══════════ OBJECTIF ══════════ -->
+      <div class="section-bloc objectif">
+        <h3>🎯 Objectif</h3>
+        <p>En une heure, tu vas lire les données relevées automatiquement par la station Weather:bit, comprendre de quel <strong>type</strong> elles sont et comment un système numérique les <strong>code en binaire</strong>, puis les <strong>représenter sous forme de graphique</strong>.</p>
+        <div class="problematique-box">
+          <strong>Situation :</strong> les élèves du club jardin veulent automatiser les relevés météo pour mieux suivre les conditions de culture : il faut exploiter les données de la station, les interpréter, puis les représenter graphiquement.
+        </div>
+      </div>
+
+      <!-- ══════════ 1. LIRE UN RELEVÉ ══════════ -->
+      <div class="section-bloc">
+        <h3>📋 Lire un relevé de données</h3>
+        <p>Pour la première partie, tu observes les lignes envoyées par la station quand elle exécute le <a href="https://makecode.microbit.org/_eDj95p4X87hv" target="_blank" rel="noopener noreferrer">programme du fabricant<span class="sr-only"> (MakeCode, nouvel onglet)</span></a>. Chaque ligne d'un relevé associe trois éléments : le <strong>nom</strong> de la donnée, sa <strong>valeur</strong> et, pour une mesure, son <strong>unité</strong>.</p>
+        <div class="exemple-box">
+          <strong>Exemple :</strong> le compteur d'un vélo affiche « Vitesse = 18 km/h ». Le nom est <em>Vitesse</em>, la valeur est <em>18</em>, l'unité est <em>km/h</em> (kilomètres par heure).
+        </div>
+        <p class="section-info">Pour chaque ligne du relevé, sépare le nom, la valeur et l'unité. Attention : certaines lignes ne contiennent pas de mesure chiffrée, mais un état.</p>
+      </div>
+
+      <!-- ══════════ 2. TYPES DE DONNÉES ══════════ -->
+      <div class="section-bloc">
+        <h3>🏷️ Les types de données</h3>
+        <p>Dans la deuxième partie, tu expliques ce que signifient ces données. Un programme range chaque donnée dans un <strong>type</strong> :</p>
+        <div class="notions-grille">
+          <div class="notion-carte">
+            <div class="notion-icone" aria-hidden="true">🔤</div>
+            <div class="notion-nom">Texte (chaîne de caractères)</div>
+            <div class="notion-def">Une suite de lettres, de chiffres ou de symboles, comme « Lyon » ou « bonjour ».</div>
+          </div>
+          <div class="notion-carte">
+            <div class="notion-icone" aria-hidden="true">🔢</div>
+            <div class="notion-nom">Nombre</div>
+            <div class="notion-def">Une valeur numérique avec laquelle on peut calculer : 12, 3,5…</div>
+          </div>
+          <div class="notion-carte">
+            <div class="notion-icone" aria-hidden="true">⚖️</div>
+            <div class="notion-nom">Booléen</div>
+            <div class="notion-def">Une donnée qui n'a que deux valeurs possibles : vrai ou faux (fiche SFC1l).</div>
+          </div>
+        </div>
+        <div class="exemple-box">
+          <strong>Exemple, une porte de garage automatique :</strong> son programme utilise une donnée « porte_ouverte » qui ne peut valoir que <em>vrai</em> ou <em>faux</em>, et une donnée « nombre_ouvertures » qui compte les passages de la journée.
+        </div>
+        <p class="section-info">Pour trouver le type d'une donnée, demande-toi : <strong>peut-on faire un calcul avec ?</strong> <strong>Est-ce un mot ?</strong> <strong>N'a-t-elle que deux valeurs possibles ?</strong> <a href="https://youtu.be/gW7R7bRTMVk" target="_blank" rel="noopener noreferrer">La vidéo citée sur ta fiche<span class="sr-only"> (YouTube, nouvel onglet)</span></a> peut t'aider.</p>
+      </div>
+
+      <!-- ══════════ 3. ASCII ══════════ -->
+      <div class="section-bloc">
+        <h3>🔡 Des lettres aux nombres : le code ASCII étendu</h3>
+        <p>Pour la troisième partie, souviens-toi qu'un système numérique ne manipule que des nombres écrits en binaire. Pour écrire un mot, il utilise un tableau de correspondance : le <strong>code ASCII étendu</strong>, qui attribue à chaque caractère un nombre compris entre 0 et 255 (fiche <a href={sfc1l} target="_blank" rel="noopener noreferrer">SFC1l<span class="sr-only"> (PDF, nouvel onglet)</span></a>). Un mot est codé <strong>lettre par lettre</strong>.</p>
+        <p>Une majuscule et une minuscule n'ont <strong>pas le même code</strong> : la table distingue « A » et « a ».</p>
+        <div class="exemple-box">
+          <strong>Exemple :</strong> le mot « Ok » se code en deux nombres : <strong>79</strong> pour le « O » majuscule, puis <strong>107</strong> pour le « k » minuscule.
+        </div>
+        <p class="section-info">Dans la table ASCII étendu donnée en ressource sur ta fiche, vérifie pour chaque lettre si elle est en majuscule ou en minuscule avant de lire son code.</p>
+      </div>
+
+      <!-- ══════════ 4. BINAIRE ══════════ -->
+      <div class="section-bloc">
+        <h3>0️⃣1️⃣ Des nombres au binaire : bits et octets</h3>
+        <p>Le <strong>bit</strong> est l'élément minimum d'information : il vaut 0 ou 1 (fiche <a href={sfc1k} target="_blank" rel="noopener noreferrer">SFC1k<span class="sr-only"> (PDF, nouvel onglet)</span></a>). Un <strong>octet</strong> est un groupe de <strong>8 bits</strong>.</p>
+        <p>Dans un nombre binaire, chaque bit a un <strong>poids</strong> qui dépend de sa place : en partant de la droite, 1, 2, 4, 8, 16, 32, 64, puis 128 pour le huitième bit (2<sup>7</sup>). Un octet peut donc écrire tous les nombres de 0 (00000000) à 255 (11111111), soit 2<sup>8</sup> = <strong>256 valeurs différentes</strong> : assez pour tous les caractères de la table ASCII étendu. Les poids plus grands du tableau de ta fiche (256, 512…) ne servent pas ici.</p>
+        <div class="exemple-box">
+          <strong>Exemple, coder 79 sur un octet :</strong> on cherche le plus grand poids qui « rentre » dans 79, puis on recommence avec le reste : 79 = 64 + 8 + 4 + 2 + 1. On écrit 1 pour chaque poids utilisé et 0 pour les autres, du plus grand au plus petit : 128 → 0 ; 64 → 1 ; 32 → 0 ; 16 → 0 ; 8 → 1 ; 4 → 1 ; 2 → 1 ; 1 → 1. Sur un octet, 79 s'écrit donc <strong>01001111</strong>.
+        </div>
+        <p class="section-info">Vérifie toujours ton résultat : additionne les poids des bits à 1, tu dois retrouver le nombre de départ.</p>
+      </div>
+
+      <!-- ══════════ 5. GRAPHIQUE ══════════ -->
+      <div class="section-bloc">
+        <h3>📈 Représenter les données en temps réel</h3>
+        <p>Dans la dernière partie, une longue liste de valeurs est difficile à lire. Un <strong>graphique</strong> montre d'un coup d'œil comment une mesure évolue dans le temps : chaque nouvelle mesure ajoute un point à la courbe.</p>
+        <div class="exemple-box">
+          <strong>Exemple :</strong> une montre de sport mesure le rythme cardiaque chaque seconde ; sa courbe montre aussitôt les moments d'effort et de récupération.
+        </div>
+        <p>Sur <a href="https://fr.vittascience.com/" target="_blank" rel="noopener noreferrer">Vittascience<span class="sr-only"> (nouvel onglet)</span></a>, le bloc « tracer le graphe », placé dans une boucle « répéter indéfiniment », envoie une nouvelle valeur à chaque tour. Le <a href={livret} target="_blank" rel="noopener noreferrer">livret « La station météo »<span class="sr-only"> (PDF, nouvel onglet)</span></a>, à partir de la page 21, explique l'affichage : relier la carte à l'ordinateur en USB, se connecter, passer en <strong>mode graphique</strong>, puis choisir la donnée à afficher.</p>
+        <p class="section-info">Avant d'imprimer ton graphe, demande-toi : <strong>que représente chaque axe ?</strong> <strong>ma courbe a-t-elle un nom et une unité ?</strong> Pour ta synthèse, réutilise le vocabulaire des fiches SFC1k et SFC1l : type de donnée, booléen, code ASCII étendu, bit, octet, binaire.</p>
+      </div>
+
     </div>
   </ActivitySection>
 </ClassLayout>

@@ -2,6 +2,7 @@
 import ClassLayout from '../../../layouts/ClassLayout.astro';
 import ActivitySection from '../../../components/ActivitySection.astro';
 import BackButton from '../../../components/BackButton.astro';
+import '../../../styles/fiche-activite.css';
 
 const level = "4eme";
 
@@ -16,10 +17,10 @@ const documents = [
 <ClassLayout title="Activité 1 - Séquence 4 - 4ème" level={level}>
   <BackButton href={`/${level}/sequence-4/`} />
   <h1>Activité 1 - Lancement de séquence : quel type de chauffage pour mon habitation domotisée ?</h1>
-  
+
   <ActivitySection
-    title="Fiche de lancement de séquence "
-    description="Dans le laboratoire de technologie, il fait très froid en hiver. L’établissement souhaite installer un système de chauffage d’appoint."
+    title="Fiche de lancement de séquence"
+    description="Durée : 0h20 — Lancement de la séquence. Dans le laboratoire de technologie, il fait très froid en hiver. L'établissement souhaite installer un système de chauffage d'appoint, que le professeur propose de piloter avec le système domotique Tapo, déjà utilisé pour l'éclairage."
     documents={documents}
     activityNumber={1}
     totalActivities={5}
@@ -27,40 +28,70 @@ const documents = [
     sequenceLabel="Séquence 4 — Maison connectée — Chauffage"
     retenir={{
       definitions: [
-        { term: "Chauffage d'appoint", def: "Radiateur ou convecteur non fixe utilisé pour chauffer ponctuellement une pièce en complément du chauffage principal." },
-        { term: "Prise connectée TAPO", def: "Prise intelligente permettant d'allumer/éteindre à distance tout appareil branché dessus, via WiFi." },
-        { term: "Thermostat intelligent", def: "Thermostat connecté programmable à distance pour réguler la température d'une pièce automatiquement." },
+        { term: "Chauffage d'appoint", def: "Appareil de chauffage utilisé en complément du chauffage principal, pour chauffer une pièce qui en manque." },
+        { term: "Système domotique Tapo", def: "Ensemble d'objets connectés (prises, ampoules, capteurs) pilotés avec une application, en local ou à distance. La classe l'a déjà utilisé pour l'éclairage en séquence 3." },
+        { term: "Économe en énergie", def: "Qui consomme peu d'énergie pour rendre le service attendu. L'étiquette énergie permet de comparer les appareils sur ce point (fiche OST3b)." },
       ],
       points: [
-        "Un chauffage d'appoint peut être rendu 'intelligent' simplement via une prise connectée TAPO.",
-        "Objectif : chauffer uniquement quand c'est nécessaire → économies d'énergie et confort.",
-        "Comparer les types : convecteur (chauffe vite), radiateur à inertie (chauffe doucement mais garde la chaleur), soufflant (chauffe très vite mais bruyant).",
+        "Le choix d'un appareil ne se fait pas sur un seul critère : il doit répondre au besoin, respecter des contraintes et limiter son impact sur l'environnement.",
+        "Démarche de la séquence : observer, formuler le problème, proposer des idées, puis les vérifier dans les activités 2 et 3.",
       ],
     }}
   >
     <div class="activity-content">
-      <h3>Problématique : le laboratoire de technologie est trop froid</h3>
-      <p>
-        En hiver, certaines salles de collège peuvent être difficiles à chauffer. Lorsque le chauffage central est insuffisant, l'établissement doit choisir un <strong>chauffage d'appoint</strong>. Ce choix doit tenir compte du coût, de la performance, de la sécurité et de la possibilité de le rendre connecté pour l'automatiser.
-      </p>
 
-      <h3>Les différents types de chauffage d'appoint</h3>
-      <ul>
-        <li><strong>Convecteur électrique</strong> : chauffe l'air rapidement par convection. Économique à l'achat, mais consomme beaucoup et dessèche l'air.</li>
-        <li><strong>Radiateur à inertie</strong> : accumule la chaleur dans une masse (pierre, fonte, fluide). Montée en température lente mais chaleur douce et durable, idéale pour une occupation régulière.</li>
-        <li><strong>Soufflant</strong> : ventilateur couplé à une résistance. Très rapide mais bruyant et peu efficace sur la durée.</li>
-        <li><strong>Infrarouge</strong> : chauffe directement les personnes et les objets par rayonnement, sans chauffer l'air. Silencieux et efficace dans les grandes surfaces.</li>
-      </ul>
+      <!-- ══════════ COMPÉTENCES ══════════ -->
+      <div class="competences-box">
+        <span class="competences-titre">Thématiques de la séquence</span>
+        <span class="competence-tag">T4 — Le choix d'un OST et le développement durable</span>
+        <span class="competence-tag">T5 — La performance d'un OST</span>
+      </div>
 
-      <h3>Rendre un chauffage « intelligent » avec la prise TAPO</h3>
-      <p>
-        Il n'est pas nécessaire d'acheter un radiateur connecté coûteux. En branchant n'importe quel chauffage sur une <strong>prise connectée TAPO P100</strong>, on peut le programmer à distance via smartphone, définir des horaires d'allumage automatique et même surveiller sa consommation électrique en temps réel.
-      </p>
+      <!-- ══════════ OBJECTIF ══════════ -->
+      <div class="section-bloc objectif">
+        <h3>🎯 Objectif</h3>
+        <p>Dans cette courte séance de lancement, tu découvres la situation du <strong>laboratoire de technologie</strong> et tu formules, avec ton groupe, le problème que la séquence va permettre de résoudre.</p>
+        <div class="problematique-box">
+          <strong>Problématique :</strong> quel type de chauffage pour mon habitation domotisée ?
+        </div>
+      </div>
 
-      <h3>Enjeux énergétiques</h3>
-      <p>
-        Le chauffage représente environ 60 % de la consommation énergétique d'un bâtiment. Programmer le chauffage uniquement pendant les heures de cours permet de réduire significativement les factures et l'empreinte carbone de l'établissement.
-      </p>
+      <!-- ══════════ SITUATION ══════════ -->
+      <div class="section-bloc">
+        <h3>🥶 La situation du laboratoire</h3>
+        <p>Ta fiche décrit un laboratoire trop froid en hiver et un projet : installer un chauffage d'appoint que l'on pourrait piloter avec le système Tapo. Elle se termine par <strong>deux questions</strong> que se pose l'établissement.</p>
+        <p>Avant d'écrire, relis la situation et observe l'illustration. Repère : <strong>le besoin</strong> (ce qui ne va pas aujourd'hui), <strong>la contrainte imposée</strong> par le projet, et <strong>les deux qualités</strong> attendues du futur chauffage.</p>
+        <p class="section-info">Sur l'illustration, regarde ce que représentent les différents appareils, et l'étiquette colorée à droite : tu la retrouveras dans la fiche de connaissances <a href="/4eme/sequence-4/activite-5/#ost3b">OST3b</a>.</p>
+      </div>
+
+      <!-- ══════════ DÉMARCHE ══════════ -->
+      <div class="section-bloc">
+        <h3>🔎 Passer d'une situation à un problème</h3>
+        <p>Comme dans la séquence précédente, on ne cherche pas tout de suite la solution : on part de ce que l'on observe pour arriver à une question précise.</p>
+        <div class="chaine">
+          <div class="chaine-etape"><strong>Constat</strong><br><span>ce que j'observe, sans l'expliquer</span></div>
+          <div class="chaine-fleche" aria-hidden="true">→</div>
+          <div class="chaine-etape"><strong>Problème</strong><br><span>une question qui commence par « Comment… ? »</span></div>
+          <div class="chaine-fleche" aria-hidden="true">→</div>
+          <div class="chaine-etape"><strong>Idées</strong><br><span>des pistes à vérifier ensuite</span></div>
+        </div>
+        <div class="exemple-box">
+          <strong>Exemple, dans une autre situation :</strong> le CDI est bruyant pendant les heures de travail (<em>constat</em>). Problème : <em>comment permettre aux élèves de lire au calme sans fermer le CDI ?</em> Idées : un espace réservé à la lecture, des horaires calmes, des panneaux qui absorbent le bruit… Chaque idée devra ensuite être comparée aux autres avant d'être retenue.
+        </div>
+      </div>
+
+      <!-- ══════════ CONTEXTE ══════════ -->
+      <div class="section-bloc">
+        <h3>🔥 Choisir un chauffage, une question à plusieurs critères</h3>
+        <p>Les deux questions de la fiche ne portent pas sur la même chose :</p>
+        <ul>
+          <li><strong>la compatibilité</strong> : l'appareil peut-il fonctionner avec le système Tapo, que tu connais depuis la séquence 3 ?</li>
+          <li><strong>l'impact</strong> : l'appareil consomme-t-il peu d'énergie, et rejette-t-il peu de gaz à effet de serre ?</li>
+        </ul>
+        <p>Pour répondre aux deux à la fois, on compare plusieurs appareils, critère par critère.</p>
+        <p class="section-info">Les idées retenues par la classe seront vérifiées ensuite : dans l'activité 2, tu chercheras quels chauffages sont compatibles avec Tapo et respectueux de l'environnement ; dans l'activité 3, tu mesureras la performance d'un système de chauffage avec un protocole et le système Tapo.</p>
+      </div>
+
     </div>
   </ActivitySection>
 </ClassLayout>

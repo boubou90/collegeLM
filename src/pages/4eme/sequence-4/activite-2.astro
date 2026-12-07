@@ -2,13 +2,35 @@
 import ClassLayout from '../../../layouts/ClassLayout.astro';
 import ActivitySection from '../../../components/ActivitySection.astro';
 import BackButton from '../../../components/BackButton.astro';
+import '../../../styles/fiche-activite.css';
 
 const level = "4eme";
+const u = (f: string) => encodeURI('/documents/4eme/sequence-4/' + f);
 
 const documents = [
   {
     title: "Choisir le type de chauffage compatible avec le système TAPO",
     pdfUrl: "/documents/4eme/sequence-4/Seq4-gestion chauffage-Activité 2- Fiche d_activité - Choisir le type de chauffage compatible avec le système TAPO.pdf"
+  },
+  {
+    title: "Document ressource — Sources et formes d'énergie",
+    pdfUrl: "/documents/4eme/sequence-4/Seq.4 Sources et formes d_energie.pdf"
+  },
+  {
+    title: "Document ressource — La conversion d'énergie",
+    pdfUrl: "/documents/4eme/sequence-4/Seq.4-Conversion d_energie.pdf"
+  },
+  {
+    title: "Fiche de connaissances OST3a — Notice et documentation technique",
+    pdfUrl: "/documents/4eme/sequence-4/OST3a-les-composantes-dune-notice-et-dune-documentation-technique-et-leur-organisation-1.docx.pdf"
+  },
+  {
+    title: "Fiche de connaissances OST3b — Indice énergétique et indice de réparabilité",
+    pdfUrl: "/documents/4eme/sequence-4/OST3b-lindice-energetique-et-lindice-de-reparabilite-1.docx.pdf"
+  },
+  {
+    title: "Fiche de connaissances OST3e — Les critères de choix",
+    pdfUrl: "/documents/4eme/sequence-4/OST3e-les-criteres-de-choix-_-la-qualite-lefficacite-energetique-la-durabilite-la-recyclabilite.docx.pdf"
   }
 ];
 ---
@@ -16,10 +38,10 @@ const documents = [
 <ClassLayout title="Activité 2 - Séquence 4 - 4ème" level={level}>
   <BackButton href={`/${level}/sequence-4/`} />
   <h1>Activité 2 - Choisir le chauffage compatible avec le système TAPO</h1>
-  
+
   <ActivitySection
     title="Choisir le type de chauffage compatible avec le système TAPO"
-    description="Le professeur souhaite installer un chauffage d’appoint programmable dans la réserve du laboratoire."
+    description="Durée : 1h20 — Le professeur souhaite installer un chauffage d'appoint programmable dans la réserve du laboratoire. L'objectif est qu'il soit à la fois pilotable à distance via Tapo et respectueux de l'environnement. Plusieurs modèles sont proposés, mais tous ne remplissent pas les critères attendus."
     documents={documents}
     activityNumber={2}
     totalActivities={5}
@@ -27,35 +49,100 @@ const documents = [
     sequenceLabel="Séquence 4 — Maison connectée — Chauffage"
     retenir={{
       definitions: [
-        { term: "Puissance nominale (W)", def: "Puissance électrique consommée par un appareil en fonctionnement normal, indiquée sur l'étiquette." },
-        { term: "Inertie thermique", def: "Capacité d'un radiateur à accumuler la chaleur et à la restituer progressivement après extinction." },
-        { term: "Compatibilité TAPO", def: "La prise TAPO P100 supporte jusqu'à 2300 W : seuls les appareils < 2300 W peuvent y être branchés." },
+        { term: "Source d'énergie", def: "Ressource dont on tire l'énergie utilisée par un objet ou un système technique." },
+        { term: "Forme d'énergie", def: "Façon dont l'énergie se présente : électrique, mécanique, thermique, chimique, lumineuse… Un convertisseur d'énergie la fait passer d'une forme à une autre." },
+        { term: "Indice énergétique", def: "Note sur une échelle de A à G qui indique la consommation d'énergie d'un appareil et permet de comparer les appareils entre eux (fiche OST3b)." },
+        { term: "CO₂e (équivalent CO₂)", def: "Quantité de gaz à effet de serre rejetée, exprimée comme si c'était du dioxyde de carbone, pour pouvoir comparer des appareils différents." },
       ],
       points: [
-        "Vérifier la puissance de l'appareil (en watts) : elle doit être inférieure à la limite de la prise TAPO.",
-        "Radiateur à inertie = confort thermique supérieur car la chaleur reste même après extinction.",
-        "Comparer les options selon : puissance, inertie, bruit, compatibilité TAPO, coût d'achat.",
+        "La notice est un document court : installation, mode d'emploi, consignes de sécurité… La documentation technique est plus détaillée (fiche OST3a).",
+        "Quatre critères de choix d'un objet durable : la qualité, l'efficacité énergétique, la durabilité et la recyclabilité (fiche OST3e).",
+        "Un produit ne convient que s'il respecte toutes les contraintes : une seule contrainte non respectée suffit à l'écarter.",
       ],
     }}
   >
     <div class="activity-content">
-      <h3>Le système TAPO de TP-Link</h3>
-      <p>
-        La <strong>prise connectée TAPO P100</strong> de TP-Link permet de transformer n'importe quel appareil électrique en appareil connecté. Elle se branche entre la prise murale et le chauffage, et se contrôle via l'application TAPO sur smartphone. Elle supporte une puissance maximale de <strong>2300 W</strong> : tout chauffage dont la puissance dépasse cette limite est incompatible.
-      </p>
 
-      <h3>Comparer les types de chauffage selon les critères TAPO</h3>
-      <ul>
-        <li><strong>Puissance (W)</strong> : doit être inférieure à 2300 W pour être compatible avec la prise TAPO P100.</li>
-        <li><strong>Inertie thermique</strong> : un radiateur à inertie garde la chaleur après extinction → moins de cycles allumage/extinction → meilleure durée de vie et confort supérieur.</li>
-        <li><strong>Bruit</strong> : le soufflant est bruyant (déconseillé en classe), l'infrarouge et l'inertie sont silencieux.</li>
-        <li><strong>Coût d'achat</strong> : le convecteur est le moins cher, le radiateur à inertie fluide est le plus coûteux mais aussi le plus confortable.</li>
-      </ul>
+      <!-- ══════════ COMPÉTENCES ══════════ -->
+      <div class="competences-box">
+        <span class="competences-titre">Compétences travaillées</span>
+        <span class="competence-tag">OST31 — Identifier les caractéristiques pour choisir un OST</span>
+        <span class="competence-tag">OST32 — Comparer plusieurs OST et arrêter un choix</span>
+        <span class="competence-tag">OST3b — Indice énergétique</span>
+        <span class="competence-tag">OST3e — Les critères de choix</span>
+      </div>
 
-      <h3>Critères de choix pour la réserve du laboratoire</h3>
-      <p>
-        Pour un local occupé régulièrement (quelques heures par jour), le <strong>radiateur à inertie</strong> est souvent le meilleur compromis : il chauffe progressivement, garde la chaleur et s'adapte bien à une programmation par prise TAPO. Pour un local utilisé très ponctuellement, le convecteur ou le soufflant sont plus adaptés grâce à leur montée en température rapide.
-      </p>
+      <!-- ══════════ OBJECTIF ══════════ -->
+      <div class="section-bloc objectif">
+        <h3>🎯 Objectif</h3>
+        <p>Dans cette activité, tu compares <strong>cinq appareils de chauffage</strong> : d'où vient leur énergie, ce qu'ils consomment, ce qu'ils rejettent, et s'ils conviennent à la réserve du laboratoire. Tu arrêtes ensuite un choix justifié.</p>
+        <div class="problematique-box">
+          <strong>Problématique :</strong> quel chauffage d'appoint installer dans la réserve, pour qu'il soit à la fois pilotable à distance avec Tapo et respectueux de l'environnement ?
+        </div>
+      </div>
+
+      <!-- ══════════ 1. SOURCES ET FORMES ══════════ -->
+      <div class="section-bloc">
+        <h3>⚡ Sources et formes d'énergie</h3>
+        <p>Pour la première partie, tu t'appuies sur le document « Sources et formes d'énergie » et sur la vidéo « Conversion d'énergie ».</p>
+        <p>Il ne faut pas confondre deux mots :</p>
+        <ul>
+          <li>la <strong>source d'énergie</strong> : la ressource d'où l'on tire l'énergie (le Soleil, le vent, le charbon…). L'infographie classe les sources en <strong>trois grandes familles</strong> : chaque bloc coloré porte un titre ;</li>
+          <li>la <strong>forme d'énergie</strong> : la façon dont l'énergie se présente quand elle est utilisée ou transportée : électrique, mécanique, thermique, chimique, lumineuse…</li>
+        </ul>
+        <p>Un objet technique est un <strong>convertisseur d'énergie</strong> : il reçoit de l'énergie sous une forme et la rend sous une autre. L'énergie ne disparaît pas et n'apparaît pas de nulle part : elle se transforme.</p>
+        <div class="exemple-box">
+          <strong>Exemple :</strong> un mixeur reçoit de l'énergie <em>électrique</em> par sa prise et la transforme en énergie <em>mécanique</em> : les lames tournent. On l'écrit : énergie électrique → mixeur → énergie mécanique.
+        </div>
+        <video class="video-ressource" controls preload="none" src={u('Seq.4-Conversion d_energie.mp4')} aria-label="Vidéo : la conversion d'énergie">
+          Ton navigateur ne peut pas lire cette vidéo : <a href={u('Seq.4-Conversion d_energie.mp4')}>ouvrir la vidéo</a>.
+        </video>
+        <p class="section-info">Pour le schéma de ta fiche, demande-toi : <strong>qu'est-ce qui entre dans l'appareil pour le faire fonctionner ?</strong> <strong>Qu'est-ce qu'il produit, puisqu'il doit chauffer ?</strong></p>
+      </div>
+
+      <!-- ══════════ 2. CARACTÉRISTIQUES ══════════ -->
+      <div class="section-bloc">
+        <h3>📖 Retrouver les caractéristiques dans une notice</h3>
+        <p>Pour compléter ton tableau, tu cherches les informations dans les notices des appareils (document « Notices des modes de chauffage » cité sur ta fiche). D'après la fiche <a href="/4eme/sequence-4/activite-5/#ost3a">OST3a</a>, une notice est organisée en parties : introduction, instructions d'installation, mode d'emploi, <strong>consignes de sécurité</strong>, dépannage… Chaque information se trouve dans une partie précise.</p>
+        <p>La <strong>classe énergétique</strong> se lit sur l'étiquette énergie (fiche <a href="/4eme/sequence-4/activite-5/#ost3b">OST3b</a>) : une lettre de A à G, la plus économe étant en haut de l'échelle.</p>
+        <div class="exemple-box">
+          <strong>Exemple :</strong> dans la notice d'un sèche-cheveux, la phrase « ne pas utiliser près d'une baignoire » se trouve dans les consignes de sécurité, alors que le poids et la longueur du câble se trouvent dans les caractéristiques techniques.
+        </div>
+        <p class="section-info">Pour la dernière ligne du tableau, souviens-toi de la séquence 3 : la prise connectée Tapo agit en laissant passer, ou non, le <strong>courant électrique</strong> vers l'appareil qui y est branché. Vérifie aussi dans chaque notice comment l'appareil se met en marche et s'arrête.</p>
+      </div>
+
+      <!-- ══════════ 3. CO2e ══════════ -->
+      <div class="section-bloc">
+        <h3>🌍 Estimer les rejets de gaz à effet de serre</h3>
+        <p>Pour comparer l'impact des appareils sur le climat, on utilise une même unité : le <strong>kilogramme d'équivalent CO₂</strong> (kg CO₂e). Elle regroupe tous les gaz à effet de serre rejetés, comme s'il s'agissait de dioxyde de carbone. Ces rejets dépendent de la source d'énergie, mais aussi de la façon dont on la produit.</p>
+        <p>Le <a href="https://agirpourlatransition.ademe.fr/particuliers/maison/chauffage/simulateur-impact-carbone-chauffage" target="_blank" rel="noopener noreferrer">simulateur de l'ADEME<span class="sr-only"> (nouvel onglet)</span></a> calcule une estimation à partir des informations que tu lui donnes. Pour que la comparaison soit juste, saisis <strong>la même surface pour tous les appareils</strong> : celle qui est indiquée sur ta fiche.</p>
+        <div class="exemple-box">
+          <strong>Exemple :</strong> pour comparer deux façons d'aller en vacances, en voiture ou en train, on calcule les kg CO₂e pour <em>le même trajet</em>. Comparer un long trajet en train à un court trajet en voiture n'aurait aucun sens.
+        </div>
+        <p class="section-info">Note toujours le résultat <strong>avec son unité</strong>, et vérifie s'il s'agit d'une valeur par an.</p>
+      </div>
+
+      <!-- ══════════ 4. DIAGRAMME D'EXIGENCES ══════════ -->
+      <div class="section-bloc">
+        <h3>🧭 Choisir avec un diagramme d'exigences</h3>
+        <p>Le <strong>diagramme d'exigences</strong> se lit de haut en bas : l'exigence principale dit ce que le système doit faire ; elle se divise en exigences, qui se terminent par des <strong>contraintes précises</strong>, que l'on peut vérifier sur un produit.</p>
+        <div class="exemple-box">
+          <strong>Exemple, pour un sac à dos :</strong> exigence principale « transporter les affaires d'une journée de randonnée » → exigence « contenance suffisante » → contrainte « au moins 20 litres » ; exigence « protéger les affaires » → contrainte « tissu imperméable ». Le sac le plus léger du magasin sera écarté s'il n'est pas imperméable, même s'il est le meilleur sur un autre point.
+        </div>
+        <p>Pour choisir, on confronte chaque appareil aux contraintes, une par une, en utilisant ton tableau de caractéristiques. Il suffit d'<strong>une seule contrainte non respectée</strong> pour écarter un appareil.</p>
+        <p class="section-info">Pour justifier un choix ou un rejet, cite <strong>la contrainte</strong> concernée et <strong>l'information du tableau</strong> qui la respecte ou non.</p>
+      </div>
+
+      <!-- ══════════ 5. NOUVEAUX CRITÈRES ══════════ -->
+      <div class="section-bloc">
+        <h3>➕ Proposer de nouveaux critères de choix</h3>
+        <p>Un appareil conforme peut tout de même présenter des <strong>inconvénients à l'usage</strong>. Pour les éviter lors d'un prochain achat, on les transforme en nouveaux critères de choix. La fiche <a href="/4eme/sequence-4/activite-5/#ost3e">OST3e</a> en donne quatre (qualité, efficacité énergétique, durabilité, recyclabilité) ; la fiche <a href="/4eme/sequence-4/activite-5/#ost3f">OST3f</a> en cite d'autres, comme la fiabilité, la sécurité ou le confort.</p>
+        <div class="exemple-box">
+          <strong>Exemple :</strong> après quelques sorties, on remarque que le sac à dos choisi fait mal aux épaules (<em>inconvénient</em>). Nouveau critère : « bretelles larges et rembourrées », que l'on pourra vérifier sur les prochains modèles.
+        </div>
+        <p class="section-info">Pour ta synthèse, explique comment on choisit un appareil adapté à un besoin, en réutilisant le vocabulaire des fiches <a href="/4eme/sequence-4/activite-5/#ost3a">OST3a</a>, <a href="/4eme/sequence-4/activite-5/#ost3b">OST3b</a> et <a href="/4eme/sequence-4/activite-5/#ost3e">OST3e</a> : notice, indice énergétique, critères de choix, contraintes.</p>
+      </div>
+
     </div>
   </ActivitySection>
 </ClassLayout>

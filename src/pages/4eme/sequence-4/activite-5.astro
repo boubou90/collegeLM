@@ -2,10 +2,11 @@
 import ClassLayout from '../../../layouts/ClassLayout.astro';
 import ActivitySection from '../../../components/ActivitySection.astro';
 import BackButton from '../../../components/BackButton.astro';
+import '../../../styles/fiche-activite.css';
 
 const documents = [
   {
-    title: "Les composantes dune notice et d'une documentation technique et leur organisation",
+    title: "Les composantes d'une notice et d'une documentation technique et leur organisation",
     pdfUrl: "/documents/4eme/sequence-4/OST3a-les-composantes-dune-notice-et-dune-documentation-technique-et-leur-organisation-1.docx.pdf"
   },
   {
@@ -30,10 +31,10 @@ const documents = [
 <ClassLayout title="Fiches de connaissances - Séquence 4 - 4ème" level="4eme">
   <BackButton href="/4eme/sequence-4/" />
   <h1>Fiches de connaissances – Séquence 4</h1>
-  
+
   <ActivitySection
     title="Fiches de connaissances - Séquence 4"
-    description="Ces fiches de connaissances vous aides à approfondir vos connaissances sur les éléments à retenir."
+    description="Ces fiches de connaissances vous aident à approfondir vos connaissances sur les éléments à retenir."
     documents={documents}
     activityNumber={5}
     totalActivities={5}
@@ -41,35 +42,88 @@ const documents = [
     sequenceLabel="Séquence 4 — Maison connectée — Chauffage"
     retenir={{
       definitions: [
-        { term: "Effet Joule", def: "Dégagement de chaleur produit par le passage d'un courant électrique dans un résistance. Base du fonctionnement des convecteurs." },
-        { term: "kWh (kilowattheure)", def: "Unité d'énergie = 1000 W pendant 1 heure. Unité utilisée sur les factures d'électricité." },
+        { term: "Notice / documentation technique", def: "La notice est un document court (installation, utilisation, dépannage) ; la documentation technique est plus détaillée (maintenance, réparation, schémas, glossaire) (OST3a)." },
+        { term: "Indice énergétique", def: "Note de A à G qui indique la consommation d'énergie d'un appareil (OST3b)." },
+        { term: "Indice de réparabilité", def: "Note de 1 à 10 qui indique la facilité de réparation d'un appareil, 10 étant le plus facile à réparer (OST3b)." },
+        { term: "Performance d'un OST", def: "Capacité d'un objet ou système technique à répondre à un besoin de manière efficace, évaluée à partir de critères mesurables (OST3f)." },
       ],
       points: [
-        "Fiches de connaissances sur les systèmes de chauffage électrique disponibles.",
-        "Retenir : E (kWh) = P (kW) × t (h) ; si P = 2 kW pendant 3 h → E = 6 kWh.",
+        "Quatre critères pour choisir un objet durable : la qualité, l'efficacité énergétique, la durabilité, la recyclabilité (OST3e).",
+        "Pour comparer des OST : identifier les critères adaptés à l'usage, mesurer leurs valeurs, comparer et choisir (OST3f).",
+        "Les capteurs acquièrent les informations, le microcontrôleur les traite et commande les actionneurs, l'IHM permet à l'utilisateur d'interagir avec l'objet (SFC1i).",
       ],
     }}
   >
     <div class="activity-content">
-      <h3>Les objets et systèmes techniques : notions clés</h3>
-      <p>
-        Un <strong>objet technique</strong> est un objet fabriqué par l'être humain pour répondre à un besoin. Un <strong>système technique</strong> est un ensemble d'objets qui fonctionnent ensemble pour accomplir une fonction globale. Le chauffage électrique est un système technique qui transforme l'énergie électrique en énergie thermique grâce à <strong>l'effet Joule</strong>.
-      </p>
 
-      <h3>L'effet Joule : principe du chauffage électrique</h3>
-      <p>
-        Quand un courant électrique traverse une résistance, il produit de la chaleur. C'est l'<strong>effet Joule</strong>, découvert par le physicien James Prescott Joule. Tous les chauffages électriques (convecteurs, soufflants, radiateurs à inertie) utilisent ce principe : une résistance électrique chauffe grâce au courant qui la traverse, puis diffuse la chaleur dans la pièce par convection, rayonnement ou conduction.
-      </p>
+      <p class="section-info">Les cinq connaissances de la séquence. Lis celle qui est indiquée dans ton activité, puis appuie-toi sur son vocabulaire pour rédiger ta synthèse. Les fiches complètes sont disponibles en PDF en bas de page.</p>
 
-      <h3>Calcul de l'énergie consommée</h3>
-      <p>
-        La formule fondamentale est : <strong>E (kWh) = P (kW) × t (h)</strong>. Exemple : un convecteur de 2 kW allumé pendant 3 heures consomme E = 2 × 3 = <strong>6 kWh</strong>. Si le prix du kWh est 0,20 €, cela coûte 1,20 €. Comprendre ce calcul permet de choisir judicieusement ses appareils et de maîtriser sa facture d'électricité.
-      </p>
+      <!-- ══════════ OST3a ══════════ -->
+      <div class="section-bloc" id="ost3a">
+        <h3>OST3a — Les composantes d'une notice et d'une documentation technique</h3>
+        <p>Pour utiliser un objet ou un système technique efficacement et en toute sécurité, il faut connaître son fonctionnement : c'est le rôle de la notice et de la documentation technique.</p>
+        <p>La <strong>notice</strong> est un document court et concis. On y trouve :</p>
+        <ul>
+          <li>la <strong>couverture</strong> : le produit, le nom du fabricant et le numéro de modèle ;</li>
+          <li>la <strong>table des matières</strong>, pour trouver rapidement une information ;</li>
+          <li>l'<strong>introduction</strong>, qui présente le produit et ses principales fonctionnalités ;</li>
+          <li>les <strong>instructions d'installation</strong>, étape par étape ;</li>
+          <li>le <strong>mode d'emploi</strong>, qui explique chaque fonctionnalité ;</li>
+          <li>les <strong>consignes de sécurité</strong> : les précautions à prendre ;</li>
+          <li>le <strong>dépannage</strong> : des solutions aux problèmes courants ;</li>
+          <li>la <strong>garantie</strong> et les <strong>informations de contact</strong> du fabricant ou du service après-vente.</li>
+        </ul>
+        <p>La <strong>documentation technique</strong> est plus détaillée : elle reprend les éléments de la notice et ajoute un guide de maintenance (entretien, remplacement des pièces), un guide de réparation, des schémas et diagrammes, un glossaire et un index. <a href="/4eme/sequence-4/activite-2/">Utilisée dans l'activité 2.</a></p>
+      </div>
 
-      <h3>L'indice énergétique et l'indice de réparabilité</h3>
-      <p>
-        L'<strong>indice énergétique</strong> (ou étiquette énergie, de A+++ à G) indique la consommation d'un appareil. Plus la lettre est proche de A, plus l'appareil est économe. L'<strong>indice de réparabilité</strong> (de 1 à 10) indique la facilité à réparer un appareil plutôt que de le jeter. Ces deux indices sont obligatoires sur les appareils électriques vendus en France depuis 2021.
-      </p>
+      <!-- ══════════ OST3b ══════════ -->
+      <div class="section-bloc" id="ost3b">
+        <h3>OST3b — L'indice énergétique et l'indice de réparabilité</h3>
+        <p>Pour acheter un appareil électrique ou électronique à la fois performant et durable, deux indices aident à choisir.</p>
+        <ul>
+          <li>L'<strong>indice énergétique</strong> est une note sur une échelle de <strong>A à G</strong> qui indique la consommation d'énergie de l'appareil. Plus la classe est proche du haut de l'échelle, plus l'appareil est économe ; sur certaines étiquettes, des classes A+, A++ et A+++ s'ajoutent au-dessus de A. Cet indice permet de comparer les appareils entre eux.</li>
+          <li>L'<strong>indice de réparabilité</strong> est une note de <strong>1 à 10</strong> (10 étant le plus facile à réparer). Il aide à choisir un appareil que l'on pourra réparer en cas de panne, et encourage les fabricants à concevoir des produits plus réparables, pour réduire les déchets électroniques.</li>
+        </ul>
+        <p>Pour choisir un appareil performant et durable, on privilégie les appareils <strong>les mieux classés</strong> en énergie, un indice de réparabilité <strong>supérieur à 7</strong>, et on se renseigne sur la disponibilité des pièces détachées et le coût des réparations. On réduit ainsi son impact environnemental tout en faisant des économies. <a href="/4eme/sequence-4/activite-2/">Utilisée dans l'activité 2.</a></p>
+      </div>
+
+      <!-- ══════════ OST3e ══════════ -->
+      <div class="section-bloc" id="ost3e">
+        <h3>OST3e — Les critères de choix : qualité, efficacité énergétique, durabilité, recyclabilité</h3>
+        <p>Pour faire un choix responsable et durable, on se pose quatre questions :</p>
+        <ul>
+          <li><strong>La qualité</strong> : l'objet est-il robuste, fiable et conçu pour durer ? On regarde les matériaux (durables, recyclables, non toxiques), les conditions de fabrication (labels comme Fair Trade ou FSC) et la garantie (2 ans minimum).</li>
+          <li><strong>L'efficacité énergétique</strong> : l'objet consomme-t-il peu d'énergie ? On regarde les labels d'efficacité énergétique (A, Energy Star), on compare la consommation des modèles (en kWh/an) et on adopte des gestes éco-responsables (mode économie d'énergie, éteindre l'appareil inutilisé).</li>
+          <li><strong>La durabilité</strong> : l'objet a-t-il une longue durée de vie et peut-il être réparé ? On regarde la réparabilité et les pièces détachées, l'évolutivité (ajouter de la mémoire, changer la batterie facilement) et on entretient correctement l'objet.</li>
+          <li><strong>La recyclabilité</strong> : l'objet peut-il être recyclé en fin de vie ? On privilégie les matériaux recyclables (bois, aluminium) et on respecte les consignes de tri.</li>
+        </ul>
+        <p>Pour choisir, on analyse ces quatre critères selon les besoins et les priorités du client, on compare plusieurs modèles (fiches techniques, avis des consommateurs), on privilégie les produits durables (d'occasion, reconditionnés, éco-labellisés) et on utilise l'objet de manière responsable. <a href="/4eme/sequence-4/activite-2/">Utilisée dans l'activité 2.</a></p>
+      </div>
+
+      <!-- ══════════ OST3f ══════════ -->
+      <div class="section-bloc" id="ost3f">
+        <h3>OST3f — Les critères de performance d'un OST</h3>
+        <p>Un objet ou système technique est conçu pour répondre à un besoin. Sa <strong>performance</strong> est sa capacité à répondre à ce besoin de manière efficace. On l'évalue à partir de critères, qui sont généralement des <strong>grandeurs mesurables</strong> :</p>
+        <ul>
+          <li>la <strong>vitesse</strong>, exprimée en km/h, en m/s… ;</li>
+          <li>l'<strong>autonomie énergétique</strong> : la durée pendant laquelle l'objet peut fonctionner sans être rechargé, exprimée en heures, en minutes…</li>
+        </ul>
+        <p>D'autres critères peuvent compter : la fiabilité, la sécurité, le confort, l'impact environnemental…</p>
+        <p>Pour comparer les performances d'au moins deux OST : 1) identifier les critères adaptés à l'usage que l'on veut faire de l'objet ; 2) mesurer les valeurs de ces critères pour chaque objet ; 3) comparer les valeurs mesurées et choisir celui qui répond le mieux au besoin. <a href="/4eme/sequence-4/activite-3/">Utilisée dans l'activité 3.</a></p>
+      </div>
+
+      <!-- ══════════ SFC1i ══════════ -->
+      <div class="section-bloc" id="sfc1i">
+        <h3>SFC1i — Les fonctions des capteurs, du microcontrôleur et de l'IHM</h3>
+        <p>Les capteurs, le microcontrôleur et les composants de l'interface entre l'humain et la machine forment la <strong>chaîne d'information</strong> d'un objet technique.</p>
+        <ul>
+          <li>Les <strong>capteurs</strong> acquièrent des informations sur l'environnement : ils transforment une grandeur physique en signal électrique, transmis au microcontrôleur. Il existe des capteurs de température, de présence, de distance, de lumière, de son, de pression…</li>
+          <li>Le <strong>microcontrôleur</strong> est un circuit électronique programmable : il reçoit les signaux des capteurs, les traite selon sa programmation et envoie des signaux de commande aux actionneurs.</li>
+          <li>Les composants de l'<strong>IHM</strong> (interface humain-machine) permettent à l'utilisateur d'envoyer des informations au microcontrôleur ou d'en recevoir : boutons, afficheurs, écrans tactiles, haut-parleurs, LED…</li>
+        </ul>
+        <p>Ces constituants travaillent ensemble : les capteurs acquièrent les informations, le microcontrôleur les traite, l'IHM les affiche à l'utilisateur, qui peut à son tour agir sur l'objet. <a href="/4eme/sequence-4/activite-3/">Utilisée dans l'activité 3.</a></p>
+      </div>
+
     </div>
   </ActivitySection>
 </ClassLayout>
@@ -81,4 +135,3 @@ const documents = [
     margin-bottom: 2rem;
   }
 </style>
-

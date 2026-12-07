@@ -2,6 +2,7 @@
 import ClassLayout from '../../../layouts/ClassLayout.astro';
 import ActivitySection from '../../../components/ActivitySection.astro';
 import BackButton from '../../../components/BackButton.astro';
+import '../../../styles/fiche-activite.css';
 
 const level = "4eme";
 
@@ -20,10 +21,10 @@ const documents = [
 <ClassLayout title="Activité 1 - Séquence 1 - 4ème" level={level}>
   <BackButton href={`/${level}/sequence-1/`} />
   <h1>Activité 1 - Utiliser l'IA générative comme assistant personnel</h1>
-  
+
   <ActivitySection
-    title="Comment faire bon usage de l'IAG (Intelligence Artificiel Générative) ?"
-    description="Dans cette première séquence, nous découvrons l'utilisation de  l’IA Générative comme assistant personnel."
+    title="Comment faire bon usage de l'IAG (Intelligence Artificielle Générative) ?"
+    description="Durée : 55 min — Dans cette première séquence, nous découvrons l'utilisation de l'IA générative comme assistant personnel."
     documents={documents}
     activityNumber={1}
     totalActivities={3}
@@ -31,44 +32,112 @@ const documents = [
     sequenceLabel="Séquence 1 — L'Intelligence Artificielle"
     retenir={{
       definitions: [
-        { term: "IAG (Intelligence Artificielle Générative)", def: "Type d'IA capable de créer du contenu original : textes, images, musiques, codes… à partir d'une simple instruction." },
-        { term: "Prompt", def: "Instruction ou question précise donnée à une IA pour obtenir le résultat souhaité." },
-        { term: "Hallucination (IA)", def: "Erreur d'une IA qui invente des informations fausses mais présentées avec assurance." },
+        { term: "IAG (Intelligence Artificielle Générative)", def: "Intelligence artificielle capable de générer du contenu (texte, image, son…) à partir d'une consigne. Elle fonctionne grâce à des algorithmes entraînés sur de grandes quantités de données (fiche OST1w)." },
+        { term: "Prompt", def: "Consigne que l'on donne à l'IA pour orienter précisément la réponse qu'elle doit produire (fiche OST1w)." },
+        { term: "Hallucination", def: "Erreur d'une IAG qui invente des informations qui semblent vraies mais ne le sont pas (fiche OST1w)." },
+        { term: "Méthode ACTIF", def: "Cinq éléments pour construire un prompt efficace : Identité, Contexte, Action, Tonalité, Format." },
       ],
       points: [
-        "L'IA générative crée du contenu (texte, image, code…) ; elle ne 'pense' pas, elle prédit.",
-        "Un bon prompt = contexte + tâche + format souhaité + exemples si besoin.",
-        "Toujours vérifier les informations produites par une IA avec des sources fiables.",
+        "Une IAG peut aider à résumer, trouver des idées, expliquer une notion ou préparer un exposé.",
+        "Elle peut se tromper, elle consomme beaucoup de ressources (énergie, données) et elle ne remplace pas le travail personnel.",
+        "On vérifie et on reformule toujours la réponse obtenue : jamais de copier-coller sans comprendre.",
       ],
     }}
   >
     <div class="activity-content">
-      <h3>Qu'est-ce qu'une Intelligence Artificielle Générative ?</h3>
-      <p>
-        Une <strong>Intelligence Artificielle Générative (IAG)</strong> est un logiciel capable de créer du contenu original : textes, images, musiques, codes informatiques… à partir d'une simple instruction écrite appelée <strong>prompt</strong>. Contrairement aux logiciels classiques qui suivent des règles fixes, l'IAG a été entraînée sur des milliards de données pour apprendre à prédire le mot, la phrase ou l'image le plus probable en réponse à une demande.
-      </p>
 
-      <h3>La méthode ACTIF pour créer un prompt efficace</h3>
-      <p>
-        Un bon prompt ne s'improvise pas. La méthode <strong>ACTIF</strong> permet de structurer ses instructions pour obtenir des résultats précis et utiles :
-      </p>
-      <ul>
-        <li><strong>A – Agis comme</strong> : donner un rôle à l'IA (ex. : « Tu es un professeur de technologie… »)</li>
-        <li><strong>C – Contexte</strong> : expliquer la situation ou le sujet (ex. : « Je suis en 4ème et je dois… »)</li>
-        <li><strong>T – Tâche</strong> : préciser ce que l'on veut obtenir (ex. : « Explique-moi… »)</li>
-        <li><strong>I – Instructions</strong> : ajouter des contraintes de format, longueur, style (ex. : « En 5 points simples »)</li>
-        <li><strong>F – Format</strong> : indiquer la présentation souhaitée (liste, tableau, texte…)</li>
-      </ul>
+      <!-- ══════════ COMPÉTENCES ══════════ -->
+      <div class="competences-box">
+        <span class="competences-titre">Compétences travaillées</span>
+        <span class="competence-tag">T2 — Usages et impacts sociétaux du numérique</span>
+        <span class="competence-tag">OST10 — Usage raisonné des IA</span>
+        <span class="competence-tag">OST1w — IAG, prompts, avantages et biais</span>
+      </div>
 
-      <h3>Exemples d'utilisation de l'IAG au collège</h3>
-      <p>
-        L'IA générative peut aider à : résumer un texte long, expliquer un concept difficile, générer des idées de projet, corriger l'orthographe d'un texte, créer un plan de travail, ou encore écrire du code simple. Elle peut aussi créer des images ou générer de la musique à partir de mots-clés.
-      </p>
+      <!-- ══════════ OBJECTIF ══════════ -->
+      <div class="section-bloc objectif">
+        <h3>🎯 Objectif</h3>
+        <p>Dans cette activité, tu découvres ce qu'est une <strong>intelligence artificielle générative</strong>, ce qu'elle sait faire et ses limites, puis tu apprends à lui écrire une <strong>consigne claire</strong> avec la méthode ACTIF.</p>
+        <div class="problematique-box">
+          <strong>Situation :</strong> un élève a fait rédiger tout son devoir par ChatGPT, un autre a cherché et comparé des informations sur Internet. Le professeur propose d'apprendre à bien utiliser ces outils pour qu'ils aident vraiment à progresser en Technologie.
+        </div>
+      </div>
 
-      <h3>Les limites : hallucinations et vérification des sources</h3>
-      <p>
-        L'IA peut se tromper ou inventer des informations fausses en les présentant avec assurance : c'est ce qu'on appelle une <strong>hallucination</strong>. Il est donc indispensable de toujours vérifier les réponses de l'IA avec des sources fiables (manuels, sites officiels, professeurs). L'IA est un assistant, pas une vérité absolue.
-      </p>
+      <!-- ══════════ 1. SITUATION ══════════ -->
+      <div class="section-bloc">
+        <h3>💬 Lire la situation</h3>
+        <p>Pour commencer, relis le dialogue de ta fiche et repère : <strong>ce que chaque élève a fait</strong>, <strong>le détail qui paraît étrange</strong> dans le devoir du premier élève, et <strong>ce que propose le professeur</strong>.</p>
+        <p class="section-info">Un constat décrit ce que tu observes, sans le juger. Le problème se formule ensuite sous forme de question : « Comment… ? »</p>
+      </div>
+
+      <!-- ══════════ 2. IAG ══════════ -->
+      <div class="section-bloc">
+        <h3>🤖 Qu'est-ce qu'une IA générative ?</h3>
+        <p>Pour les questions des niveaux 1 et 2, appuie-toi sur la fiche <a href="/4eme/sequence-1/activite-3/#ost1w">OST1w</a>. Une IAG, comme ChatGPT, Mistral ou Gemini, <strong>produit un contenu nouveau</strong> (texte, image, son…) à partir de la consigne qu'on lui donne, le <strong>prompt</strong>. Elle fonctionne grâce à des <strong>algorithmes</strong> entraînés sur de très grandes quantités de données.</p>
+        <p>Un algorithme est une suite d'instructions ordonnées : une recette de cuisine en est un bon exemple, puisqu'elle décrit pas à pas comment obtenir un plat.</p>
+        <div class="exemple-box">
+          <strong>Exemple :</strong> on demande à une IAG la liste des romans d'un écrivain. Elle répond avec assurance… et ajoute un titre que cet auteur n'a jamais écrit. La phrase a l'air vraie, mais l'information est inventée : c'est une <strong>hallucination</strong>.
+        </div>
+        <p>Deux vidéos de ta fiche complètent ces notions : <a href="https://nuage01.apps.education.fr/index.php/s/QWzgtgcTNcPdmqz" target="_blank" rel="noopener noreferrer">les grands types d'apprentissage des IA et leurs usages<span class="sr-only"> (vidéo, nouvel onglet)</span></a> et <a href="https://nuage01.apps.education.fr/index.php/s/cfzDMcJJwjQcXtR" target="_blank" rel="noopener noreferrer">les incidences sociétales et les biais de l'IA<span class="sr-only"> (vidéo, nouvel onglet)</span></a>.</p>
+      </div>
+
+      <!-- ══════════ 3. IAG / MOTEUR DE RECHERCHE ══════════ -->
+      <div class="section-bloc">
+        <h3>🔍 Une IAG n'est pas un moteur de recherche</h3>
+        <p>Les deux outils répondent à une question, mais pas de la même manière. Pour comprendre la différence, pense à deux façons de trouver ton chemin dans une ville inconnue.</p>
+        <div class="exemple-box">
+          <strong>Exemple :</strong> tu peux demander ta route à un passant : il te répond tout de suite, en une phrase, même s'il n'est pas sûr de lui. Tu peux aussi ouvrir un plan : il ne choisit pas pour toi, mais il te montre les rues et tu peux comparer plusieurs trajets.
+        </div>
+        <p class="section-info">Demande-toi lequel des deux outils ressemble au passant et lequel ressemble au plan. Puis, pour expliquer pourquoi il est risqué de faire une confiance totale à une IAG, réutilise le mot <strong>hallucination</strong> et ce que montre l'extrait vidéo.</p>
+      </div>
+
+      <!-- ══════════ 4. ACTIF ══════════ -->
+      <div class="section-bloc">
+        <h3>🧩 Écrire un prompt avec la méthode ACTIF</h3>
+        <p>Pour les niveaux 3 et 4, tu utilises la fiche « Créer un prompt efficace avec la méthode ACTIF ». Un bon prompt contient cinq éléments :</p>
+        <div class="notions-grille">
+          <div class="notion-carte">
+            <div class="notion-icone" aria-hidden="true">🧑</div>
+            <div class="notion-nom">Identité</div>
+            <div class="notion-def">Quel rôle veux-tu que l'IA joue ?</div>
+          </div>
+          <div class="notion-carte">
+            <div class="notion-icone" aria-hidden="true">🧭</div>
+            <div class="notion-nom">Contexte</div>
+            <div class="notion-def">Dans quelle situation, et à quoi va servir sa réponse ?</div>
+          </div>
+          <div class="notion-carte">
+            <div class="notion-icone" aria-hidden="true">🛠️</div>
+            <div class="notion-nom">Action</div>
+            <div class="notion-def">Que veux-tu que l'IA fasse, et quelle réponse dois-tu obtenir ?</div>
+          </div>
+          <div class="notion-carte">
+            <div class="notion-icone" aria-hidden="true">🎯</div>
+            <div class="notion-nom">Tonalité</div>
+            <div class="notion-def">Quel style : sérieux, amusant, simple, détaillé ?</div>
+          </div>
+          <div class="notion-carte">
+            <div class="notion-icone" aria-hidden="true">🧾</div>
+            <div class="notion-nom">Format</div>
+            <div class="notion-def">Quelle forme : une liste, un paragraphe, des exemples ?</div>
+          </div>
+        </div>
+        <div class="exemple-box">
+          <strong>Exemple, pour réviser un autre cours :</strong> « Tu es mon assistant de révision <em>(Identité)</em>. Je prépare un contrôle d'histoire sur les châteaux forts <em>(Contexte)</em>. Pose-moi des questions sur leur construction <em>(Action)</em>, avec un ton encourageant <em>(Tonalité)</em>, sous forme de quiz de 5 questions numérotées, sans donner les réponses <em>(Format)</em>. »
+        </div>
+        <p class="section-info">Une fois ton prompt écrit, relis-le en vérifiant qu'aucun des cinq éléments ne manque. S'il en manque un, l'IA devinera à ta place… et risque de se tromper sur ce que tu attends.</p>
+      </div>
+
+      <!-- ══════════ 5. USAGE RESPONSABLE ══════════ -->
+      <div class="section-bloc">
+        <h3>⚖️ Un outil d'aide, pas de triche</h3>
+        <p>La fiche OST1w le rappelle : une IAG <strong>ne remplace pas le travail personnel</strong>. On l'utilise pour progresser, puis on <strong>vérifie</strong> et on <strong>reformule</strong> ce qu'elle produit.</p>
+        <div class="exemple-box">
+          <strong>Exemple :</strong> un conducteur qui suit son GPS sans jamais regarder la route peut se retrouver dans une rue fermée. Le GPS aide beaucoup, à condition de garder les yeux ouverts et de savoir où l'on va.
+        </div>
+        <p class="section-info">Pour la question d'analyse, demande-toi : <strong>qu'est-ce que l'élève a appris ?</strong> <strong>que risque-t-il de rendre sans le savoir ?</strong> <strong>que pense le professeur en le lisant ?</strong> Pour ta synthèse, réutilise les mots IAG, prompt, hallucination, vérifier et reformuler.</p>
+      </div>
+
     </div>
   </ActivitySection>
 </ClassLayout>

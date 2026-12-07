@@ -2,10 +2,13 @@
 import ClassLayout from '../../../layouts/ClassLayout.astro';
 import ActivitySection from '../../../components/ActivitySection.astro';
 import BackButton from '../../../components/BackButton.astro';
+import '../../../styles/fiche-activite.css';
+
+const u = (f: string) => encodeURI('/documents/5eme/sequence-6/activite-4/' + f);
 
 const documents = [
   {
-    title: "Ressources",
+    title: "Planche ressource — Critères de choix (activité 3)",
     pdfUrl: "/documents/5eme/sequence-6/activite-4/Fiche-ressource-criteres.pdf"
   }
 ];
@@ -14,9 +17,9 @@ const documents = [
 <ClassLayout title="Activité 4 - Séquence 6 - 5ème" level="5eme">
   <BackButton href="/5eme/sequence-6/" />
   <h1>Activité 4 - Ressources</h1>
-  
+
   <ActivitySection
-    title="Fiche ressource Activité 3 Critères 5emes "
+    title="Fiche ressource de l'activité 3 — Critères de choix"
     description="Caractériser et choisir un objet ou un système technique selon différents critères."
     documents={documents}
     activityNumber={4}
@@ -25,39 +28,67 @@ const documents = [
     sequenceLabel="Séquence 6 — Choisir un OST"
     retenir={{
       definitions: [
-        { term: "Fiche technique (datasheet)", def: "Document officiel du fabricant listant toutes les caractéristiques mesurables d'un produit." },
-        { term: "Label énergie", def: "Étiquette normalisée (A+++ à G) indiquant la classe d'efficacité énergétique d'un appareil électrique." },
+        { term: "Critère de choix", def: "Caractéristique que l'on peut lire ou mesurer et qui permet de comparer plusieurs objets pour en choisir un." },
+        { term: "Choix argumenté", def: "Choix justifié en comparant les objets critère par critère, à partir de valeurs lues dans des documents ou mesurées." },
       ],
       points: [
-        "Fiche ressource Critères disponible dans les ressources de cette séquence.",
-        "Utiliser les fiches techniques pour remplir les tableaux comparatifs des activités 1 à 3.",
+        "On ne compare que des valeurs qui portent sur la même caractéristique, exprimées dans la même unité.",
+        "Un seul critère ne suffit pas : un choix argumenté s'appuie sur plusieurs critères.",
+        "Les étiquettes, logos et tableaux de caractéristiques sont des sources d'information pour comparer des objets techniques.",
       ],
     }}
   >
     <div class="activity-content">
-      <h3>Bilan — Choisir un OST selon des critères</h3>
-      <p>Cette séquence t'a appris à analyser et comparer des objets techniques selon des critères objectifs. Cette méthode s'applique à tout achat ou choix technologique : pas seulement les ampoules, mais aussi les téléphones, ordinateurs, appareils électroménagers...</p>
 
-      <h3>La démarche de choix d'un OST</h3>
-      <ol>
-        <li><strong>Analyser le besoin</strong> : quelle fonction doit remplir l'objet ? Dans quel contexte ?</li>
-        <li><strong>Identifier les critères pertinents</strong> : fonctionnel, économique, environnemental, sécurité.</li>
-        <li><strong>Collecter les données</strong> : fiches techniques, mesures, étiquettes énergie.</li>
-        <li><strong>Comparer dans un tableau</strong> : mettre en regard les valeurs pour chaque critère.</li>
-        <li><strong>Décider</strong> : choisir le meilleur compromis selon les priorités.</li>
-        <li><strong>Justifier</strong> : expliquer le choix en s'appuyant sur le tableau comparatif.</li>
-      </ol>
+      <p>La planche ressource rassemble les documents dont tu as besoin pour répondre aux questions des niveaux 1 et 2 de l'activité 3. Ouvre-la en bas de page, puis reviens à ta fiche.</p>
 
-      <h3>L'étiquette énergie européenne</h3>
-      <p>L'étiquette énergie (classes A à G, anciennement A+++ à G) permet une comparaison rapide des appareils électriques. Elle indique :</p>
-      <ul>
-        <li>La classe d'efficacité énergétique (A = le plus efficace).</li>
-        <li>La consommation annuelle en kWh (pour les réfrigérateurs, lave-linge...).</li>
-        <li>D'autres critères spécifiques (bruit, capacité, durée de vie des lampes...).</li>
-      </ul>
+      <div class="section-bloc">
+        <h3>Activité 3 — Identifier et mesurer les critères de performance</h3>
+        <ul>
+          <li><a href={u('Fiche-ressource-criteres.pdf')} target="_blank" rel="noopener noreferrer">Planche ressource « Critères »<span class="sr-only"> (PDF, nouvel onglet)</span></a> : les documents à observer pour les niveaux 1 et 2.</li>
+          <li><a href="https://www.ecologie.gouv.fr/politiques-publiques/indice-reparabilite" target="_blank" rel="noopener noreferrer">Site du ministère de la Transition écologique<span class="sr-only"> (nouvel onglet)</span></a> : la ressource indiquée sur ta fiche pour les niveaux 3 et 4.</li>
+        </ul>
+      </div>
 
-      <h3>Fiche ressource — Critères de choix</h3>
-      <p>La fiche ressource disponible dans cette activité récapitule les critères standards pour comparer des objets techniques, avec des exemples d'application à différents OST. Elle est un outil de référence pour les activités d'analyse fonctionnelle et de choix technique.</p>
+      <div class="section-bloc">
+        <h3>🖼️ Ce que contient la planche</h3>
+        <p>La planche est une image sans texte à sélectionner. Elle regroupe :</p>
+        <ul>
+          <li>deux <strong>étiquettes énergie</strong>, celle d'un lave-linge et celle d'une lampe ; sur l'étiquette de la lampe, des légendes nomment chaque zone ;</li>
+          <li>deux logos <strong>« indice de réparabilité »</strong> avec une note sur 10, l'un pour une tondeuse à gazon, l'autre pour un smartphone ;</li>
+          <li>un tableau de la <strong>durée d'autonomie</strong> de cinq smartphones en utilisation intensive ;</li>
+          <li>un tableau de la <strong>durée de vie</strong> de quatre types d'ampoules (incandescente, halogène, basse consommation, LED), en heures puis en années pour une utilisation de 60 heures par semaine ;</li>
+          <li>les caractéristiques de quatre <strong>voitures électriques</strong> : puissance maximale, capacité de la batterie et autonomie électrique (norme WLTP) ;</li>
+          <li>plusieurs <strong>logos</strong> liés au recyclage des emballages et des matériaux.</li>
+        </ul>
+        <p class="section-info">Pour comprendre une étiquette, commence par celle qui est légendée : les légendes de l'étiquette de la lampe t'aident à lire celle du lave-linge.</p>
+      </div>
+
+      <div class="section-bloc">
+        <h3>📊 Lire et comparer des valeurs</h3>
+        <p>Pour comparer des objets, il faut comparer <strong>la même caractéristique</strong>, dans <strong>la même unité</strong>. Dans un tableau, repère d'abord la ligne ou la colonne qui correspond exactement au mot de la question : une même fiche peut donner plusieurs valeurs proches (une puissance, une capacité, une distance…).</p>
+        <p>Quand une valeur est donnée sous forme d'intervalle (« de … à … »), compare aussi bien la plus petite que la plus grande valeur.</p>
+        <div class="exemple-box">
+          <strong>Exemple :</strong> un paquet de pâtes indique « 4 à 5 portions », un autre « 3 portions ». Même dans le cas le moins favorable, le premier en donne davantage : la comparaison est sûre.
+        </div>
+      </div>
+
+      <div class="section-bloc">
+        <h3>🔎 Repérer des critères communs</h3>
+        <p>Un <strong>critère</strong> est une caractéristique qui permet de comparer des objets. Pour trouver ceux qui servent à plusieurs objets, fais la liste des informations données pour chaque objet, puis cherche celles qui reviennent pour des objets différents.</p>
+        <div class="exemple-box">
+          <strong>Exemple :</strong> sur les étiquettes d'un sac à dos et d'une paire de chaussures de sport, on lit un prix, une taille et une matière. Le prix et la matière apparaissent pour les deux produits : ce sont des critères communs.
+        </div>
+        <p class="section-info">Pour ta réponse, demande-toi : <strong>quelle information revient sur plusieurs documents de la planche, même pour des objets très différents ?</strong></p>
+      </div>
+
+      <div class="section-bloc">
+        <h3>Fiches de la séquence</h3>
+        <ul>
+          <li>Fiches d'activité élèves : <a href={u('Fiche-de-lancement-de-séquence-Choisir-un-objet-technique-Lampes.pdf')} target="_blank" rel="noopener noreferrer">activité 1<span class="sr-only"> (PDF, nouvel onglet)</span></a>, <a href={u('cycle-de-vie.pdf')} target="_blank" rel="noopener noreferrer">activité 2<span class="sr-only"> (PDF, nouvel onglet)</span></a>, <a href={u('Identifier-les-critères-de-choix.pdf')} target="_blank" rel="noopener noreferrer">activité 3<span class="sr-only"> (PDF, nouvel onglet)</span></a>.</li>
+        </ul>
+      </div>
+
     </div>
   </ActivitySection>
 </ClassLayout>

@@ -2,25 +2,32 @@
 import ClassLayout from '../../../layouts/ClassLayout.astro';
 import ActivitySection from '../../../components/ActivitySection.astro';
 import BackButton from '../../../components/BackButton.astro';
+import '../../../styles/fiche-activite.css';
 
 const level = "4eme";
+const u = (f: string) => encodeURI('/documents/4eme/sequence-7/' + f);
+const u5 = (f: string) => encodeURI('/documents/5eme/sequence-1/activite-4/' + f);
 
 const documents = [
   {
     title: "Analyser le réseau existant – Identifier les causes de dysfonctionnement",
     pdfUrl: "/documents/4eme/sequence-7/4ème - Séquence 7-Activité 2- Fiche d_activité -  Créer un réseau local associé à une borne Wifi.pdf"
+  },
+  {
+    title: "Document ressource — Tutoriel Filius",
+    pdfUrl: "/documents/4eme/sequence-7/Resources filius.pdf"
   }
 ];
 ---
 
-<ClassLayout title="Activité 1 - Séquence 7 - 4ème" level={level}>
+<ClassLayout title="Activité 2 - Séquence 7 - 4ème" level={level}>
   <BackButton href={`/${level}/sequence-7/`} />
 
   <h1>Activité 2 - Analyser le réseau existant – Identifier les causes de dysfonctionnement</h1>
-  
+
   <ActivitySection
     title="Analyser le réseau existant – Identifier les causes de dysfonctionnement"
-    description="Une classe mobile est installée, mais les ordinateurs portables ne parviennent pas à se connecter au réseau de la salle."
+    description="Durée : 0h40 — Une classe mobile est installée, mais les ordinateurs portables ne parviennent pas à se connecter au réseau de la salle. Un message d'erreur apparaît. Le professeur demande à votre groupe de résoudre le problème."
     documents={documents}
     activityNumber={2}
     totalActivities={4}
@@ -28,37 +35,91 @@ const documents = [
     sequenceLabel="Séquence 7 — Réseau local WiFi"
     retenir={{
       definitions: [
-        { term: "Adressage IP", def: "Attribution d'une adresse IP unique à chaque équipement d'un réseau pour permettre la communication." },
-        { term: "Plan d'adressage", def: "Tableau listant toutes les adresses IP attribuées aux équipements d'un réseau pour éviter les conflits." },
-        { term: "Conflit d'adresse IP", def: "Problème réseau survenant quand deux équipements partagent la même adresse IP, rendant la communication impossible." },
+        { term: "Masque de sous-réseau", def: "Valeur associée à l'adresse IP qui indique quelle partie de l'adresse désigne le réseau et quelle partie désigne l'appareil." },
+        { term: "Adresse MAC", def: "Identifiant de la carte réseau, inscrit par le fabricant : on ne la choisit pas, on la relève." },
+        { term: "Passerelle", def: "Adresse du routeur, dans le réseau de l'appareil, à laquelle l'appareil confie les données destinées à un autre réseau." },
       ],
       points: [
-        "Relever l'adresse IP de chaque poste (commande ipconfig sous Windows) → vérifier la cohérence.",
-        "Tous les postes d'un même réseau doivent avoir la même partie 'réseau' dans leur adresse IP.",
-        "Un conflit d'adresse IP se traduit par une icône d'erreur réseau ou l'impossibilité de communiquer.",
+        "Dans un même réseau local, les adresses IP ont la même partie réseau et une partie appareil différente pour chaque équipement.",
+        "Deux appareils d'un même réseau ne doivent jamais avoir la même adresse IP.",
+        "Dans Filius, on construit et on configure le réseau en mode conception, puis on le teste en mode simulation.",
       ],
     }}
   >
     <div class="activity-content">
-      <h3>Les adresses IP : comprendre l'adressage réseau</h3>
-      <p>
-        Une <strong>adresse IP</strong> (Internet Protocol) est une suite de 4 nombres séparés par des points (ex. : 192.168.1.10). Elle identifie de façon unique chaque équipement sur un réseau. Pour que deux machines puissent communiquer, elles doivent être sur le même réseau : les 3 premiers nombres de l'adresse IP doivent être identiques (ex. : 192.168.1.X pour tous les équipements de la salle).
-      </p>
 
-      <h3>Analyser le réseau existant avec ipconfig</h3>
-      <p>
-        La commande <strong>ipconfig</strong> (Windows) ou <strong>ifconfig</strong> (Linux/Mac) affiche la configuration réseau d'un ordinateur : adresse IP, masque de sous-réseau, passerelle par défaut. Pour la lancer : touche Windows → taper « cmd » → Entrée → taper « ipconfig » → Entrée. On note l'adresse IP de chaque poste dans un <strong>plan d'adressage</strong>.
-      </p>
+      <!-- ══════════ COMPÉTENCES ══════════ -->
+      <div class="competences-box">
+        <span class="competences-titre">Compétences travaillées</span>
+        <span class="competence-tag">SFC1 — Décrire l'organisation d'un système et ses échanges de données</span>
+        <span class="competence-tag">T10 — La circulation de l'information dans un réseau</span>
+        <span class="competence-tag">SFC1n / SFC1o — Révisions de 5ème</span>
+      </div>
 
-      <h3>Le masque de sous-réseau</h3>
-      <p>
-        Le <strong>masque de sous-réseau</strong> (ex. : 255.255.255.0) indique quelle partie de l'adresse IP identifie le réseau et quelle partie identifie l'équipement. Avec un masque 255.255.255.0 et l'adresse 192.168.1.10 : le réseau est <strong>192.168.1</strong> et l'équipement est <strong>10</strong>. Tous les postes de la salle doivent avoir le même réseau (192.168.1) et des numéros différents (de 1 à 254).
-      </p>
+      <!-- ══════════ OBJECTIF ══════════ -->
+      <div class="section-bloc objectif">
+        <h3>🎯 Objectif</h3>
+        <p>Dans cette activité, tu analyses le réseau de la salle dans le simulateur <strong>Filius</strong>, tu y ajoutes deux postes, puis tu les configures pour qu'ils soient reconnus sur le réseau.</p>
+        <div class="problematique-box">
+          <strong>Problématique :</strong> comment est paramétré le réseau actuel, et pourquoi de nouveaux ordinateurs n'arrivent-ils pas à s'y connecter ?
+        </div>
+      </div>
 
-      <h3>Identifier et résoudre les conflits d'adresse IP</h3>
-      <p>
-        Un <strong>conflit d'adresse IP</strong> survient quand deux équipements ont la même adresse. Windows affiche alors une icône d'erreur sur la connexion réseau et la communication est impossible. Pour résoudre : identifier les adresses en double dans le plan d'adressage et en modifier une manuellement.
-      </p>
+      <!-- ══════════ 1. SITUATION ══════════ -->
+      <div class="section-bloc">
+        <h3>⚠️ Lire un message d'erreur</h3>
+        <p>Ta fiche montre la fenêtre d'erreur qui s'affiche sur un portable : l'ordinateur essaie d'atteindre un appareil du réseau et n'y parvient pas. La fiche t'indique trois endroits où chercher : <strong>le message affiché</strong>, <strong>la configuration réseau</strong> de la machine et <strong>les branchements</strong>.</p>
+        <div class="exemple-box">
+          <strong>Exemple, dans un autre domaine :</strong> un appel téléphonique échoue. On lit d'abord le message (« numéro non attribué », « pas de réseau »…), on vérifie ensuite le numéro composé, puis l'état du téléphone (batterie, signal). Chaque indice élimine certaines causes.
+        </div>
+        <p class="section-info">Note tes constats sans les expliquer tout de suite : que dit le message ? que cherchait à atteindre l'ordinateur ? Les causes possibles viendront dans la case « Mes idées ».</p>
+      </div>
+
+      <!-- ══════════ 2. RÉVISIONS ══════════ -->
+      <div class="section-bloc">
+        <h3>📚 Réviser les notions de 5ème</h3>
+        <p>Les trois premières questions de ta fiche reprennent le programme de 5ème. Les réponses se construisent à partir des fiches de connaissances <a href={u5('fiche-1-reseaux.pdf')} target="_blank" rel="noopener noreferrer">SFC1n — Réseau local et Internet<span class="sr-only"> (PDF, nouvel onglet)</span></a> et <a href={u5('fiche-2-composants.pdf')} target="_blank" rel="noopener noreferrer">SFC1o — Les composants d'un réseau<span class="sr-only"> (PDF, nouvel onglet)</span></a>.</p>
+        <p class="section-info">En relisant ces fiches, demande-toi : <strong>qu'est-ce qui relie les appareils entre eux ?</strong> <strong>sous quelles formes peut se faire cette liaison ?</strong> <strong>comment un message trouve-t-il le bon destinataire parmi tous les appareils ?</strong></p>
+      </div>
+
+      <!-- ══════════ 3. FILIUS ══════════ -->
+      <div class="section-bloc">
+        <h3>🧩 Construire dans Filius</h3>
+        <p>Pour les niveaux 1 et 2, tu ouvres le fichier <a href={u('activite2_reseau_classe_techno.fls')} download>activite2_reseau_classe_techno.fls</a> dans Filius. Le <a href={u('Resources filius.pdf')} target="_blank" rel="noopener noreferrer">tutoriel Filius<span class="sr-only"> (PDF, nouvel onglet)</span></a> présente les deux modes du logiciel :</p>
+        <ul>
+          <li>le <strong>mode conception</strong> (icône du marteau) : on fait glisser les éléments depuis la colonne de gauche vers la zone centrale, on les relie, puis on clique sur un appareil pour afficher et modifier ses paramètres (nom, adresses…) ;</li>
+          <li>le <strong>mode simulation</strong> (flèche verte) : on fait fonctionner le réseau et on installe des logiciels sur les machines.</li>
+        </ul>
+        <div class="exemple-box">
+          <strong>Exemple, dans un autre domaine :</strong> une seule prise murale ne permet de brancher qu'un appareil. Pour en alimenter plusieurs, on intercale une multiprise : chaque appareil a sa propre prise, et tous partagent la même source.
+        </div>
+        <p class="section-info">Observe d'abord le réseau existant : combien de prises chaque appareil peut-il accueillir ? Demande-toi ensuite <strong>quel élément de la liste joue, pour les données, un rôle comparable à la multiprise</strong>, et vers quoi il doit lui-même être relié.</p>
+      </div>
+
+      <!-- ══════════ 4. CONFIGURATION ══════════ -->
+      <div class="section-bloc">
+        <h3>⚙️ Configurer un poste</h3>
+        <p>Pour les niveaux 3 et 4, chaque nouveau poste doit recevoir des paramètres réseau. Ce sont ceux du tableau de ta fiche :</p>
+        <div class="notions-grille">
+          <div class="notion-carte"><div class="notion-nom">Adresse IP</div><div class="notion-def">Quatre nombres de 0 à 255 séparés par des points. Une partie désigne le réseau, l'autre l'appareil.</div></div>
+          <div class="notion-carte"><div class="notion-nom">Masque</div><div class="notion-def">Indique quelle partie de l'adresse IP désigne le réseau. Il est le même pour tous les appareils d'un réseau.</div></div>
+          <div class="notion-carte"><div class="notion-nom">Adresse MAC</div><div class="notion-def">Identifiant fixé par le fabricant de la carte réseau : on la relève, on ne l'invente pas.</div></div>
+          <div class="notion-carte"><div class="notion-nom">Passerelle</div><div class="notion-def">Adresse du routeur, du côté du réseau de l'appareil : c'est par lui que passent les données vers un autre réseau.</div></div>
+        </div>
+        <div class="exemple-box">
+          <strong>Exemple, dans un autre réseau :</strong> dans une médiathèque, les postes ont les adresses 10.0.0.11 et 10.0.0.12, l'imprimante 10.0.0.50. Ici, les trois premiers nombres (indiqués par le masque) désignent le réseau : ils sont identiques partout. Le dernier nombre change pour chaque appareil ; 0 et 255 sont réservés.
+        </div>
+        <p class="section-info">Dans Filius, clique sur les appareils déjà configurés, en particulier le <strong>routeur</strong> : il possède une adresse pour chaque réseau qu'il relie. Demande-toi <strong>de quel côté du routeur tu as branché tes postes</strong>, quels numéros sont déjà pris, et où lire l'adresse MAC.</p>
+      </div>
+
+      <!-- ══════════ 5. ALLER PLUS LOIN ══════════ -->
+      <div class="section-bloc">
+        <h3>📡 Pour aller plus loin : tester la liaison</h3>
+        <p>En mode simulation, un clic droit sur une machine permet d'installer l'application <strong>« Ligne de commandes »</strong> (voir le tutoriel). La commande <strong>ping</strong> envoie alors de petits messages à l'adresse IP indiquée et attend la réponse de l'appareil.</p>
+        <p class="section-info">Avant de lancer le test vers le serveur, compare son adresse à celle de ton poste : <strong>sont-ils dans le même réseau ?</strong> Si ce n'est pas le cas, par quel appareil le message devra-t-il passer, et quel paramètre de ton poste l'indique ? Règle la vitesse sur 10 ou 20 % pour suivre le trajet des données.</p>
+        <p>Pour ta synthèse, réutilise le vocabulaire de cette page : liaison, adresse IP, masque, passerelle, et les noms des appareils du réseau.</p>
+      </div>
+
     </div>
   </ActivitySection>
 </ClassLayout>
