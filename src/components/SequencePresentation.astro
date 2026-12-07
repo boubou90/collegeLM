@@ -14,6 +14,8 @@ const { title, description, activities, question } = Astro.props;
 import { quizData, extraQuizData } from '../data/quizData';
 import { getQuizScope } from '../data/quizScope';
 import { sequenceDescriptions } from '../data/sequenceDescriptions';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 
 const LEVEL_LABELS: Record<string, string> = { '5eme': '5ème', '4eme': '4ème', '3eme': '3ème' };
 const seqMatch = Astro.url.pathname.match(/^\/(5eme|4eme|3eme)\/sequence-(\d+)\/?$/);
@@ -38,6 +40,16 @@ const seq = seqMatch ? (() => {
     quizSub,
   };
 })() : null;
+
+// Encadré « Activités » : chaque ligne renvoie à la même page que la carte correspondante
+// d'ActivityLinks (/<niveau>/sequence-<n>/activite-<i+1>/), seulement si cette page existe sur le
+// disque (vérification au build, comme ActivitySection). Sinon : ligne non cliquable, sans pastille
+// en forme de bouton.
+const activityHrefs = (activities ?? []).map((_, i) => {
+  if (!seq) return null;
+  const file = join(process.cwd(), 'src/pages', seq.level, `sequence-${seq.n}`, `activite-${i + 1}.astro`);
+  return existsSync(file) ? `/${seq.level}/sequence-${seq.n}/activite-${i + 1}/` : null;
+});
 
 // Process description to add bold to important words
 const enhancedDescription = description
@@ -90,8 +102,17 @@ const enhancedDescription = description
     <div class="activities">
       <h3>Activités</h3>
       <ol>
-        {activities.map(activity => (
-          <li set:html={activity} />
+        {activities.map((activity, i) => (
+          activityHrefs[i] ? (
+            <li class="act-item act-linked">
+              <a class="act-link" href={activityHrefs[i]}>
+                <span class="act-sr">Activité {i + 1} : </span><span class="act-text" set:html={activity} />
+                <svg class="act-chevron" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg>
+              </a>
+            </li>
+          ) : (
+            <li class="act-item act-static" set:html={activity} />
+          )
         ))}
       </ol>
     </div>
@@ -203,6 +224,11 @@ const enhancedDescription = description
     .cart-cell { background: var(--surface-2); border-radius: var(--radius) !important; }
     .cart-level { background: var(--level-soft); }
     .cart-theme { grid-column: 1 / -1; grid-row: 2; }
+    /* Fiche compacte sur smartphone : mêmes informations, espacements et tailles resserrés. */
+    .cartouche { margin-bottom: var(--sp-4); padding: 6px; gap: 6px; }
+    .cart-cell { padding: var(--sp-2) var(--sp-3); gap: 0; }
+    .cart-cell dt { font-size: 0.6875rem; }
+    .cart-level dd, .cart-ref dd { font-size: 1.125rem; }
   }
 
   .seq-title {
@@ -254,6 +280,72 @@ const enhancedDescription = description
   }
 
   li:first-child { border-top: 0; }
+
+  /* Ligne cliquable : toute la ligne est la zone de clic (pastille comprise). */
+  li.act-linked { padding: 0; }
+  li.act-linked::before { content: none; }
+
+  .act-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    min-height: 44px;
+    padding: var(--sp-3) var(--sp-2) var(--sp-3) 52px;
+    margin: 0 calc(-1 * var(--sp-2));
+    border-radius: var(--radius);
+    color: inherit;
+    text-decoration: none;
+    transition: background-color var(--t-fast);
+  }
+
+  .act-link::before {
+    content: counter(act);
+    position: absolute;
+    left: var(--sp-2);
+    top: calc(var(--sp-3) + 0.775em - 18px);
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    background: var(--level-grad);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 0.9375rem;
+  }
+
+  .act-text { flex: 1; min-width: 0; }
+
+  .act-chevron { flex: none; color: var(--level-ink); transition: transform var(--t-fast); }
+
+  .act-link:hover { background: var(--hover); }
+  .act-link:hover .act-text { text-decoration: underline; text-underline-offset: 3px; }
+  .act-link:hover .act-chevron { transform: translateX(2px); }
+  .act-link:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+  .act-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* Ligne sans page : numéro neutre, sans apparence de bouton. */
+  li.act-static::before {
+    background: none;
+    border: 1px solid var(--rule-strong);
+    color: var(--muted);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .act-link, .act-chevron { transition: none; }
+  }
 
   li::before {
     content: counter(act);

@@ -1,6 +1,7 @@
 ---
 import Icon from '../../components/Icon.astro'; // LOT F, phase 4 : icônes SVG de l'interface
 import ClassLayout from '../../layouts/ClassLayout.astro';
+import ResumeActivity from '../../components/ResumeActivity.astro';
 import ProgramPresentation from '../../components/ProgramPresentation.astro';
 import SequenceButtons from '../../components/SequenceButtons.astro';
 
@@ -22,13 +23,16 @@ Séquence 7 : Le fonctionnement d’une station météo connectée`;
 
   <h1>Technologie — 5e</h1>
 
+  <ResumeActivity level="5eme" />
+
+  <h2 class="section-title"><Icon name="book" /> Séquences</h2>
+  <SequenceButtons count={7} level={level} />
+
+  <!-- Lot UX : les cartes des séquences passent avant la présentation du programme (contenu inchangé). -->
   <ProgramPresentation
     title="Présentation du Programme"
     description={programDescription}
   />
-
-  <h2 class="section-title"><Icon name="book" /> Séquences</h2>
-  <SequenceButtons count={7} level={level} />
 
   <section class="mt-12 p-6 bg-blue-50 rounded-xl" id="programme">
     <h2 class="text-xl font-bold text-blue-800 mb-4">

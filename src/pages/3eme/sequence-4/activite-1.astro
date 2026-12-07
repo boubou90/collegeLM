@@ -292,7 +292,7 @@ const documents = [
 
   :global([data-theme="dark"]) .competence-tag {
     background: #1e3a5f;
-    color: var(--primary-dark);
+    color: var(--heading); /* sombre : lisibilité ≥ 6,4:1 (était --primary-dark, 4,5 à 5,8:1) */
   }
 
   .competence-tag.cps {
@@ -320,7 +320,7 @@ const documents = [
   }
 
   :global([data-theme="dark"]) .section-bloc h3 {
-    color: var(--primary-dark);
+    color: var(--heading); /* sombre : lisibilité ≥ 6,4:1 (était --primary-dark, 4,5 à 5,8:1) */
     border-bottom-color: var(--border-color);
   }
 

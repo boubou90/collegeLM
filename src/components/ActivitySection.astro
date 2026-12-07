@@ -460,7 +460,14 @@ if (m && sequenceHref) {
 
   /* Dark mode */
   :global([data-theme="dark"]) .progress-label {
-    color: #94a3b8; /* 5,71:1 sur #1e293b (#64748b = 3,07:1) */
+    color: var(--muted); /* 7,4:1 sur #1e293b (#94a3b8 = 5,71:1 ; #64748b = 3,07:1) */
+  }
+
+  /* Pastille de l'activité en cours : --primary (éclairci en sombre pour les liens) ne peut pas porter
+     du texte blanc ; on garde le bleu plein du mode clair (blanc 5,17:1). */
+  :global([data-theme="dark"]) .progress-step.current {
+    background: var(--primary-solid);
+    border-color: var(--primary-solid);
   }
 
   :global([data-theme="dark"]) .breadcrumb {
@@ -470,7 +477,7 @@ if (m && sequenceHref) {
 
   :global([data-theme="dark"]) .progress-step.upcoming {
     background: #334155;
-    color: #94a3b8;
+    color: #cbd5e1; /* 7,0:1 sur #334155 (#94a3b8 = 4,04:1) */
     border-color: #475569;
   }
 

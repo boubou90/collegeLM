@@ -1,0 +1,20 @@
+---
+/**
+ * « Reprendre mon activité » — enregistrement de la dernière activité consultée.
+ * Rendu par ClassLayout sur les pages d'activité uniquement. Mémorise l'identifiant de l'activité
+ * dans le stockage local du navigateur (localStorage) : aucune donnée n'est envoyée à un serveur.
+ * L'affichage du raccourci est assuré par ResumeActivity (accueil et pages de niveau).
+ */
+interface Props {
+  activityId: string;
+}
+const { activityId } = Astro.props;
+---
+
+<script is:inline define:vars={{ activityId }}>
+  try {
+    localStorage.setItem('collegelm.derniereActivite', JSON.stringify({ id: activityId, t: Date.now() }));
+  } catch (e) {
+    /* stockage indisponible (navigation privée, réglages) : rien à faire */
+  }
+</script>

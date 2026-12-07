@@ -1,6 +1,7 @@
 ---
 import Icon from '../../components/Icon.astro'; // LOT F, phase 4 : icônes SVG de l'interface
 import ClassLayout from '../../layouts/ClassLayout.astro';
+import ResumeActivity from '../../components/ResumeActivity.astro';
 import ProgramPresentation from '../../components/ProgramPresentation.astro';
 import SequenceButtons from '../../components/SequenceButtons.astro';
 
@@ -24,13 +25,16 @@ Séquence 10 : Modifier un robot pour réaliser des missions`;
 
   <h1>Technologie — 4e</h1>
 
+  <ResumeActivity level="4eme" />
+
+  <h2 class="section-title"><Icon name="book" /> Séquences</h2>
+  <SequenceButtons count={10} level={level} />
+
+  <!-- Lot UX : les cartes des séquences passent avant la présentation du programme (contenu inchangé). -->
   <ProgramPresentation
     title="Présentation du Programme"
     description={programDescription}
   />
-
-  <h2 class="section-title"><Icon name="book" /> Séquences</h2>
-  <SequenceButtons count={10} level={level} />
 
   <section class="mt-12 p-6 bg-green-50 rounded-xl" id="programme">
     <h2 class="text-xl font-bold text-green-800 mb-4">
