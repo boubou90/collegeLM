@@ -2,6 +2,9 @@
 import ClassLayout from '../../../layouts/ClassLayout.astro';
 import ActivitySection from '../../../components/ActivitySection.astro';
 import BackButton from '../../../components/BackButton.astro';
+import '../../../styles/fiche-activite.css';
+
+const u = (f: string) => encodeURI('/documents/4eme/sequence-3/' + f);
 
 const documents = [
   {
@@ -30,7 +33,7 @@ const documents = [
 <ClassLayout title="Documents ressources - Séquence 3 - 4ème" level="4eme">
   <BackButton href="/4eme/sequence-3/" />
   <h1>Documents ressources – Séquence 3</h1>
-  
+
   <ActivitySection
     title="Documents ressources - Séquence 3"
     description="Documents ressources à exploiter pour bien répondre aux questions de l'activité."
@@ -39,17 +42,38 @@ const documents = [
     totalActivities={5}
     sequenceHref="/4eme/sequence-3/"
     sequenceLabel="Séquence 3 — Maison connectée — Éclairage"
-    retenir={{
-      definitions: [
-        { term: "Bilan de puissance", def: "Calcul comparatif de la puissance totale consommée par différentes solutions d'éclairage." },
-        { term: "Économies d'énergie", def: "Réduction de la consommation électrique par le remplacement d'équipements ou la modification des comportements." },
-      ],
-      points: [
-        "Ressources complémentaires et fiches de synthèse disponibles.",
-        "Calculer les économies annuelles : ΔP (W) × heures d'utilisation × prix du kWh.",
-      ],
-    }}
-  />
+  >
+    <div class="activity-content">
+
+      <p>Ces ressources accompagnent tes fiches d'activité. Ouvre celle qui est indiquée dans ton activité, puis reviens à ta fiche.</p>
+
+      <div class="section-bloc">
+        <h3>Activité 2 — Comprendre comment fonctionne l'éclairage connecté</h3>
+        <ul>
+          <li><a href={u('Doc ressources - Pilotage ampoules connectées.pdf')} target="_blank" rel="noopener noreferrer">Pilotage des ampoules connectées<span class="sr-only"> (PDF, nouvel onglet)</span></a> : la procédure pour piloter les lampes avec l'application Tapo.</li>
+          <li><a href={u('Capsule vidéo- croquis-schéma.mp4')} target="_blank" rel="noopener noreferrer">Capsule vidéo « croquis / schéma »<span class="sr-only"> (vidéo, nouvel onglet)</span></a> : pour distinguer un croquis d'un schéma, à regarder si possible à la maison (aussi sur <a href="https://tube-sciences-technologies.apps.education.fr/videos/embed/823d6c82-4be1-470d-830f-e81b4dd5c2f5" target="_blank" rel="noopener noreferrer">Tube Sciences &amp; Technologies<span class="sr-only"> (nouvel onglet)</span></a>).</li>
+          <li><a href={u('Doc ressources - Utilisation DIGICARD.pdf')} target="_blank" rel="noopener noreferrer">Utilisation de l'application DIGICARD<span class="sr-only"> (PDF, nouvel onglet)</span></a> : la procédure pour réaliser ton schéma sur <a href="https://ladigitale.dev/digicard/#/" target="_blank" rel="noopener noreferrer">Digicard<span class="sr-only"> (nouvel onglet)</span></a>.</li>
+        </ul>
+      </div>
+
+      <div class="section-bloc">
+        <h3>Activité 3 — Choix et installation d'une ampoule connectée</h3>
+        <ul>
+          <li><a href={u('Doc ressources - Choix ampoules.pdf')} target="_blank" rel="noopener noreferrer">Ampoules choisies sur les sites web<span class="sr-only"> (PDF, nouvel onglet)</span></a> : les quatre ampoules à comparer.</li>
+          <li><a href={u('vidéo- installer un ampoule connectée Tapo.mp4')} target="_blank" rel="noopener noreferrer">Installer une ampoule connectée Tapo<span class="sr-only"> (vidéo, nouvel onglet)</span></a> : l'installation et le paramétrage dans l'application.</li>
+        </ul>
+      </div>
+
+      <div class="section-bloc">
+        <h3>Fiches de la séquence</h3>
+        <ul>
+          <li>Fiches d'activité élèves : <a href={u('Activite1-éclairage domotisé - 4ème-Activité 1-ELEVE-Fiche de lancement de séquence.pdf')} target="_blank" rel="noopener noreferrer">activité 1<span class="sr-only"> (PDF, nouvel onglet)</span></a>, <a href={u('Activite2-éclairage domotisé - 4ème-Activité 2- ELEVE-Fiche d_activité -decription pilotage lampes connectées.pdf')} target="_blank" rel="noopener noreferrer">activité 2<span class="sr-only"> (PDF, nouvel onglet)</span></a>, <a href={u('Activite3-éclairage domotisé - 4ème-Activité 3- élève-Fiche d_activité - Choix et connexion ampoule.pdf')} target="_blank" rel="noopener noreferrer">activité 3<span class="sr-only"> (PDF, nouvel onglet)</span></a>.</li>
+          <li><a href="/4eme/sequence-3/activite-4/">Fiches de connaissances OST2a, OST2b, OST2c, OST2d</a>.</li>
+        </ul>
+      </div>
+
+    </div>
+  </ActivitySection>
 </ClassLayout>
 
 <style>

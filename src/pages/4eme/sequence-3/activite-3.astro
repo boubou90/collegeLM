@@ -2,13 +2,27 @@
 import ClassLayout from '../../../layouts/ClassLayout.astro';
 import ActivitySection from '../../../components/ActivitySection.astro';
 import BackButton from '../../../components/BackButton.astro';
+import '../../../styles/fiche-activite.css';
 
 const level = "4eme";
+const u = (f: string) => encodeURI('/documents/4eme/sequence-3/' + f);
 
 const documents = [
   {
     title: "Choix et installation d’une ampoule connectée",
     pdfUrl: "/documents/4eme/sequence-3/Activite3-éclairage domotisé - 4ème-Activité 3- élève-Fiche d_activité - Choix et connexion ampoule.pdf"
+  },
+  {
+    title: "Document ressource — Ampoules choisies sur les sites web",
+    pdfUrl: "/documents/4eme/sequence-3/Doc ressources - Choix ampoules.pdf"
+  },
+  {
+    title: "Fiche de connaissances OST2c — Les contraintes",
+    pdfUrl: "/documents/4eme/sequence-3/OST2c-les-contraintes-_-prise-en-compte-des-exigences-issues-des-normes-ou-dun-cahier-des-charges-labels-et-certifications-1.docx.pdf"
+  },
+  {
+    title: "Fiche de connaissances OST2d — L'ergonomie liée à l'usage",
+    pdfUrl: "/documents/4eme/sequence-3/OST2d-lergonomie-liee-a-lusage.pdf"
   }
 ];
 ---
@@ -16,10 +30,10 @@ const documents = [
 <ClassLayout title="Activité 3 - Séquence 3 - 4ème" level={level}>
   <BackButton href={`/${level}/sequence-3/`} />
   <h1>Activité 3 - Comment bien choisir son ampoule connectée</h1>
-  
+
   <ActivitySection
     title="Choix et installation d’une ampoule connectée"
-    description="Cette activité consiste à vérifier que l’ampoule connectée achetée est compatible avec le système de gestion d’éclairage domotique installé."
+    description="Durée : 1h — M. Machin a décidé d'acheter de nouvelles ampoules connectées pour étendre la gestion domotique de l'éclairage de son habitation. De nombreux sites de vente proposent un grand nombre d'ampoules connectées : lesquelles choisir, et comment les installer ?"
     documents={documents}
     activityNumber={3}
     totalActivities={5}
@@ -27,44 +41,122 @@ const documents = [
     sequenceLabel="Séquence 3 — Maison connectée — Éclairage"
     retenir={{
       definitions: [
-        { term: "Flux lumineux", def: "Quantité totale de lumière émise par une source, mesurée en lumens (lm)." },
-        { term: "Température de couleur", def: "Teinte de la lumière exprimée en Kelvin (K) : < 3000 K = lumière chaude/orangée, > 5000 K = froide/bleue." },
-        { term: "Culot", def: "Partie d'une ampoule qui s'insère dans la douille. E27 = grand culot (ø 27 mm), E14 = petit culot (ø 14 mm)." },
+        { term: "Norme", def: "Définit les caractéristiques minimales que doivent respecter les produits pour être mis sur le marché (fiche OST2c)." },
+        { term: "Cahier des charges", def: "Document qui décrit les exigences spécifiques d'un client pour un objet ou un système technique (fiche OST2c)." },
+        { term: "Label / certification", def: "Atteste que l'objet ou le système technique répond à des critères de qualité et de performance spécifiques (fiche OST2c)." },
+        { term: "Diagramme d'exigences", def: "Représentation qui part de ce que le système doit faire et le décompose en contraintes précises, que l'on peut vérifier sur un produit." },
+        { term: "Ergonomie", def: "Discipline qui vise à adapter l'objet à l'utilisateur pour le rendre plus facile et plus sûr à utiliser (fiche OST2d)." },
       ],
       points: [
-        "Critères de choix d'une ampoule connectée : culot (E27/E14), flux lumineux (lm), compatibilité TAPO, puissance (W).",
-        "Plus de lumens = plus lumineux (et non plus de watts : les watts indiquent la consommation).",
-        "Vérifier la puissance max supportée par la douille et la compatibilité avec le système TAPO.",
+        "Les exigences qu'un produit doit respecter viennent des normes, du cahier des charges, des labels et des certifications.",
+        "Pour concevoir un OST, on identifie les contraintes, on les analyse pour choisir les solutions adaptées, puis on vérifie que l'objet répond à toutes les exigences.",
+        "L'ergonomie vise la satisfaction des utilisateurs, l'efficacité, la réduction de la fatigue et la sécurité.",
       ],
     }}
   >
     <div class="activity-content">
-      <h3>Les critères de choix d'une ampoule connectée</h3>
-      <p>
-        Choisir une ampoule connectée ne se limite pas à la marque. Plusieurs critères techniques doivent être vérifiés pour s'assurer de sa compatibilité et de ses performances :
-      </p>
-      <ul>
-        <li><strong>Le culot</strong> : E27 (grande vis), E14 (petite vis), GU10 (encastrable)… Il doit correspondre à la douille existante.</li>
-        <li><strong>La puissance / flux lumineux</strong> : en Watts (consommation) et en Lumens (luminosité réelle). Une LED 8W équivaut à une incandescente 60W.</li>
-        <li><strong>La température de couleur</strong> : blanc chaud (2700K) pour la détente, blanc neutre (4000K) pour le travail.</li>
-        <li><strong>Le protocole de communication</strong> : WiFi (sans hub), Zigbee (hub requis, plus fiable), Bluetooth (portée limitée).</li>
-        <li><strong>La compatibilité</strong> avec l'écosystème choisi (TAPO, Google Home, Amazon Alexa, Apple HomeKit).</li>
-      </ul>
 
-      <h3>Le système TAPO de TP-Link</h3>
-      <p>
-        Le système <strong>TAPO</strong> de TP-Link est l'un des écosystèmes domotiques les plus accessibles. Il propose des ampoules connectées en WiFi qui ne nécessitent pas de hub : elles se connectent directement à la box internet. L'application TAPO (iOS et Android) permet de les contrôler à distance, de créer des scènes (ex. : « Soirée film » avec lumière tamisée rouge) et de les programmer.
-      </p>
+      <!-- ══════════ COMPÉTENCES ══════════ -->
+      <div class="competences-box">
+        <span class="competences-titre">Compétences travaillées</span>
+        <span class="competence-tag">T3 — L'OST dans son environnement</span>
+        <span class="competence-tag">OST22 — Repérer et expliquer les contraintes</span>
+        <span class="competence-tag">OST2c — Normes, cahier des charges, labels</span>
+        <span class="competence-tag">OST2d — L'ergonomie liée à l'usage</span>
+      </div>
 
-      <h3>Installation et configuration pas à pas</h3>
-      <ol>
-        <li>Visser l'ampoule dans la douille (débranchée).</li>
-        <li>Allumer l'interrupteur mural.</li>
-        <li>Télécharger et ouvrir l'application TAPO.</li>
-        <li>Créer un compte et ajouter un appareil.</li>
-        <li>Suivre l'assistant de connexion WiFi.</li>
-        <li>Tester le contrôle depuis l'application.</li>
-      </ol>
+      <!-- ══════════ OBJECTIF ══════════ -->
+      <div class="section-bloc objectif">
+        <h3>🎯 Objectif</h3>
+        <p>Dans cette activité, tu vas aider <strong>M. Machin</strong> à choisir sur le web une ampoule connectée <strong>compatible avec son installation</strong>, puis à la paramétrer pour que son pilotage soit le plus simple possible.</p>
+        <div class="problematique-box">
+          <strong>Problématique :</strong> comment choisir une ampoule connectée compatible avec le système Tapo, puis l'installer pour en faciliter le pilotage ?
+        </div>
+      </div>
+
+      <!-- ══════════ 1. CONTRAINTES ══════════ -->
+      <div class="section-bloc">
+        <h3>📏 D'où viennent les contraintes ?</h3>
+        <p>Un produit ne peut pas être conçu n'importe comment : il doit respecter des <strong>exigences</strong>. La fiche <a href="/4eme/sequence-3/activite-4/#ost2c">OST2c</a>, déjà vue en 5ème, en donne trois sources :</p>
+        <div class="notions-grille">
+          <div class="notion-carte">
+            <div class="notion-icone" aria-hidden="true">⚖️</div>
+            <div class="notion-nom">Les normes</div>
+            <div class="notion-def">Les caractéristiques minimales pour être mis sur le marché. Exemple : la norme NF pour les jouets garantit la sécurité des enfants.</div>
+          </div>
+          <div class="notion-carte">
+            <div class="notion-icone" aria-hidden="true">📋</div>
+            <div class="notion-nom">Le cahier des charges</div>
+            <div class="notion-def">Les exigences d'un client. Exemple : l'autonomie, la vitesse maximale et le temps de recharge d'une voiture électrique.</div>
+          </div>
+          <div class="notion-carte">
+            <div class="notion-icone" aria-hidden="true">🏅</div>
+            <div class="notion-nom">Les labels et certifications</div>
+            <div class="notion-def">Ils attestent des critères de qualité et de performance. Exemple : le label « AB » pour l'agriculture biologique.</div>
+          </div>
+        </div>
+        <p>Sur un emballage, ces informations prennent des formes différentes : des logos officiels, une liste de caractéristiques chiffrées, des étiquettes.</p>
+        <div class="exemple-box">
+          <strong>Exemple :</strong> sur la boîte d'un chargeur de téléphone, on lit sa tension et sa puissance en watts : ce sont des <strong>spécifications techniques</strong>, c'est-à-dire ce que le produit sait faire. Un logo officiel, lui, indique que le produit respecte une règle ou un niveau de qualité.
+        </div>
+        <p class="section-info">Pour chaque information de l'emballage, demande-toi : <strong>est-ce une obligation pour être vendu ?</strong> <strong>une caractéristique du produit ?</strong> <strong>une garantie de qualité ?</strong> <strong>une information sur l'environnement ?</strong></p>
+      </div>
+
+      <!-- ══════════ 2. DIAGRAMME D'EXIGENCES (méthode) ══════════ -->
+      <div class="section-bloc">
+        <h3>🧭 Lire un diagramme d'exigences</h3>
+        <p>Un <strong>diagramme d'exigences</strong> se lit de haut en bas. En haut, l'exigence principale dit ce que le système doit faire. Elle se divise en exigences plus précises, qui se terminent par des <strong>contraintes vérifiables</strong> : une valeur, un type, une norme que l'on peut contrôler sur un produit.</p>
+        <div class="chaine">
+          <div class="chaine-etape"><strong>Exigence principale</strong><br><span>ce que le système doit faire</span></div>
+          <div class="chaine-fleche" aria-hidden="true">→</div>
+          <div class="chaine-etape"><strong>Exigences</strong><br><span>les grands domaines à respecter</span></div>
+          <div class="chaine-fleche" aria-hidden="true">→</div>
+          <div class="chaine-etape"><strong>Contraintes</strong><br><span>les détails précis à vérifier</span></div>
+        </div>
+        <div class="exemple-box">
+          <strong>Exemple, pour une trottinette électrique :</strong> exigence principale « transporter une personne en ville » → exigence « autonomie suffisante » → contrainte « au moins 20 km » ; exigence « être sûre » → contrainte « un frein sur chaque roue ». Pour choisir une trottinette, on vérifie chaque contrainte sur sa fiche technique.
+        </div>
+        <p class="section-info">Les contraintes situées en bas du diagramme de ta fiche sont les points que tu devras retrouver sur les produits.</p>
+      </div>
+
+      <!-- ══════════ 3. COMPATIBILITÉ ══════════ -->
+      <div class="section-bloc">
+        <h3>✅ Vérifier qu'un produit est compatible</h3>
+        <p>Pour savoir si une ampoule convient, on la confronte aux contraintes une par une :</p>
+        <div class="chaine">
+          <div class="chaine-etape"><strong>1. Lister</strong><br><span>les contraintes du diagramme</span></div>
+          <div class="chaine-fleche" aria-hidden="true">→</div>
+          <div class="chaine-etape"><strong>2. Chercher</strong><br><span>l'information sur la fiche produit</span></div>
+          <div class="chaine-fleche" aria-hidden="true">→</div>
+          <div class="chaine-etape"><strong>3. Comparer</strong><br><span>respectée ou non ?</span></div>
+          <div class="chaine-fleche" aria-hidden="true">→</div>
+          <div class="chaine-etape"><strong>4. Conclure</strong><br><span>en citant la contrainte</span></div>
+        </div>
+        <p>Il suffit d'<strong>une seule contrainte non respectée</strong> pour qu'un produit ne soit pas compatible. Ta justification doit nommer cette contrainte et l'information du produit qui ne correspond pas.</p>
+        <p>Pour comparer la consommation, regarde l'<strong>étiquette énergie</strong> : elle classe les appareils de <strong>A</strong> (le plus économe) à <strong>G</strong> (le moins économe) et indique la consommation en kWh pour 1 000 heures d'utilisation.</p>
+      </div>
+
+      <!-- ══════════ 4. ERGONOMIE ══════════ -->
+      <div class="section-bloc">
+        <h3>📱 Faciliter le pilotage : l'ergonomie</h3>
+        <p>Une fois l'ampoule choisie, il faut l'installer dans l'application. Une application est <strong>ergonomique</strong> quand elle permet d'agir vite, sans erreur et sans effort. D'après la fiche <a href="/4eme/sequence-3/activite-4/#ost2d">OST2d</a>, l'ergonomie cherche à :</p>
+        <ul>
+          <li>améliorer la <strong>satisfaction</strong> de l'utilisateur, grâce à une utilisation agréable et intuitive ;</li>
+          <li>améliorer l'<strong>efficacité</strong> : accomplir sa tâche rapidement et sans erreurs ;</li>
+          <li>réduire la <strong>fatigue</strong> ;</li>
+          <li>améliorer la <strong>sécurité</strong>.</li>
+        </ul>
+        <div class="exemple-box">
+          <strong>Exemple :</strong> dans une messagerie, chaque contact a un nom et une photo : on le reconnaît d'un coup d'œil, sans risque de se tromper de destinataire.
+        </div>
+        <p class="section-info">Pendant l'installation, demande-toi ce qui permettra à M. Machin de <strong>s'y retrouver rapidement</strong> quand il aura plusieurs lampes dans son application.</p>
+        <p>La vidéo montre l'installation d'une ampoule dans l'application Tapo :</p>
+        <video class="video-ressource" controls preload="none" src={u('vidéo- installer un ampoule connectée Tapo.mp4')} aria-label="Vidéo : comment installer une ampoule connectée Tapo">
+          Ton navigateur ne peut pas lire cette vidéo : <a href={u('vidéo- installer un ampoule connectée Tapo.mp4')}>ouvrir la vidéo</a>.
+        </video>
+        <p class="section-info">Pour ta synthèse, explique comment on vérifie qu'un produit respecte les exigences (sécurité, environnement), puis ce qui rend son pilotage simple. Réutilise le vocabulaire des fiches <a href="/4eme/sequence-3/activite-4/#ost2c">OST2c</a> et <a href="/4eme/sequence-3/activite-4/#ost2d">OST2d</a>.</p>
+      </div>
+
     </div>
   </ActivitySection>
 </ClassLayout>
