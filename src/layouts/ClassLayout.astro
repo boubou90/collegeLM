@@ -2,7 +2,9 @@
 import Layout from './Layout.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
 import GoogleAd from '../components/GoogleAd.astro';
+import CorrectionUnlock from '../components/CorrectionUnlock.tsx';
 import { getSeoMeta } from '../data/seoMeta';
+import { getActivityFromPath, shouldShowCorrection } from '../data/activityCorrections.ts';
 
 interface Props {
   title: string;
@@ -12,6 +14,12 @@ interface Props {
 
 const { title, level, description } = Astro.props;
 const seo = getSeoMeta(Astro.url.pathname);
+
+// Corrigés : le composant EXISTANT CorrectionUnlock (même fonction unlock-correction, même table,
+// même bucket) est affiché sur les activités dont le corrigé est activé (CORRIGES_ACTIFS), au même
+// emplacement que sur les 14 pages de 5ème. Jamais sur ces 14 pages, qui l'intègrent déjà.
+const correctionActivity = getActivityFromPath(Astro.url.pathname);
+const showCorrection = shouldShowCorrection(correctionActivity);
 
 // Libellé du niveau, utilisé par les données structurées Course (educationalLevel, description).
 // LOT 5, phase 5 : couleurs et dégradés retirés (plus utilisés depuis l'en-tête unique de la phase 2 ;
@@ -100,7 +108,7 @@ const courseSchema = JSON.stringify({
     <GoogleAd format="auto" lazy={false} className="mb-6" hideOn="mobile" />
 
     <div class="content-wrapper">
-      <slot />
+      <slot />{showCorrection && correctionActivity && <CorrectionUnlock client:load activityId={correctionActivity.id} />}
       <!-- Même emplacement en mobile, déplacé sous le début du contenu par le script ci-dessous -->
       <GoogleAd format="auto" lazy={true} hideOn="desktop" placement="after-first-block" />
     </div>
