@@ -60,6 +60,20 @@ if (m && sequenceHref) {
     resources: exists(`src/pages/${lvl}/sequence-${seq}/resources.astro`) && !RESOURCES_EXCLUDED.has(resUrl) ? resUrl : undefined,
   };
 }
+
+// ── Barre de progression cliquable (haut de page) ────────────────────────
+// Niveau et séquence lus dans l'URL de la page ; un numéro n'est un lien que si la page de
+// l'activité existe sur le disque au moment du build (jamais de lien vers une page absente).
+type ProgressStep = { n: number; state: 'done' | 'current' | 'upcoming'; href?: string; title: string };
+const progressSteps: ProgressStep[] = activityNumber && totalActivities
+  ? Array.from({ length: totalActivities }, (_, i) => {
+      const n = i + 1;
+      const state: ProgressStep['state'] = n < activityNumber ? 'done' : n === activityNumber ? 'current' : 'upcoming';
+      const url = m ? `/${m[1]}/sequence-${m[2]}/activite-${n}/` : undefined;
+      const available = !!m && exists(`src/pages/${m[1]}/sequence-${m[2]}/activite-${n}.astro`);
+      return { n, state, href: available ? url : undefined, title: available && url ? shortTitle(url, `Activité ${n}`) : `Activité ${n}` };
+    })
+  : [];
 ---
 
 {sequenceHref && activityNumber && totalActivities && (
@@ -70,13 +84,27 @@ if (m && sequenceHref) {
       </svg>
       {sequenceLabel ?? "Retour à la séquence"}
     </a>
-    <div class="progress-bar-container" aria-label={`Activité ${activityNumber} sur ${totalActivities}`}>
-      {Array.from({ length: totalActivities }).map((_, i) => (
-        <div class={`progress-step ${i + 1 < activityNumber ? 'done' : i + 1 === activityNumber ? 'current' : 'upcoming'}`} title={`Activité ${i + 1}`}>
-          {i + 1}
-        </div>
+    <ol class="progress-bar-container" aria-label={`Activité ${activityNumber} sur ${totalActivities}`}>
+      {progressSteps.map((step) => (
+        <li class="progress-item">
+          {step.href ? (
+            <a
+              href={step.href}
+              class="progress-hit"
+              aria-label={`Aller à l'activité ${step.n}`}
+              aria-current={step.state === 'current' ? 'page' : undefined}
+              title={step.title}
+            >
+              <span class={`progress-step ${step.state}`} aria-hidden="true">{step.n}</span>
+            </a>
+          ) : (
+            <span class="progress-hit" title={step.title}>
+              <span class={`progress-step ${step.state}`}>{step.n}</span>
+            </span>
+          )}
+        </li>
       ))}
-    </div>
+    </ol>
     <span class="progress-label">Activité {activityNumber} / {totalActivities}</span>
   </nav>
 )}
@@ -228,10 +256,39 @@ if (m && sequenceHref) {
     text-decoration: underline;
   }
 
+  /* Liste des activités : chaque cible fait 44 × 44 px (cercle visible inchangé, 2rem) ;
+     les marges négatives gardent la hauteur de la barre identique. */
   .progress-bar-container {
     display: flex;
-    gap: 0.4rem;
+    gap: 0;
     align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .progress-item {
+    display: flex;
+  }
+
+  .progress-hit {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin: -6px 0;
+    border-radius: 50%;
+    text-decoration: none;
+  }
+
+  a.progress-hit:hover .progress-step {
+    border-color: var(--level, var(--primary));
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--level, #2563eb) 25%, transparent);
+  }
+
+  a.progress-hit:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: -2px;
   }
 
   .progress-step {
@@ -262,7 +319,7 @@ if (m && sequenceHref) {
 
   .progress-step.upcoming {
     background: #e2e8f0;
-    color: #64748b;
+    color: #475569; /* 6,1:1 sur #e2e8f0 (#64748b = 3,86:1) */
     border-color: #cbd5e1;
   }
 
