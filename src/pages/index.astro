@@ -9,6 +9,7 @@
 // (640/960/1280 px, PNG d'origine en secours) ; bloc RevizON rendu à son identité d'origine
 // (dégradé #4c1d95 → #5b21b6 → #1e3a8a, icône officielle, capture de l'application).
 import Layout from '../layouts/Layout.astro';
+import ResumeActivity from '../components/ResumeActivity.astro';
 import GoogleAd from '../components/GoogleAd.astro';
 import Quiz from '../components/Quiz';
 import Search from '../components/Search';
@@ -48,6 +49,7 @@ const frDate = (d: string) => new Date(`${d}T12:00:00`).toLocaleDateString('fr-F
 						<h2 id="level-title">Je suis en…</h2>
 						<p>Choisis ta classe pour retrouver toutes tes séquences.</p>
 					</div>
+					<ResumeActivity />
 					{LEVELS.map((l) => (
 						<a href={`/${l.slug}/`} class="level-row" data-level={l.slug}>
 							<span class="level-num" aria-hidden="true">{l.n}<small>e</small></span>

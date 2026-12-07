@@ -136,16 +136,17 @@
   --surface-2: #172036;
   --ink: #F1F5F9;          /* 16,3:1 */
   --graphite: #CBD5E1;     /* 12,0:1 */
-  --muted: #94A3B8;        /* 7,0:1 ; 5,7:1 sur --surface */
+  --muted: #AEBACB;        /* 9,1:1 ; 7,4:1 sur --surface (lisibilité : était #94A3B8, 5,7:1) */
   --rule: #334155;
   --rule-strong: #475569;
   --hover: #26334A;
   --mark: #5B4A12;
   --focus: #60A5FA;
   --title: #93C5FD;
-  --c-5eme-ink: #60A5FA;
-  --c-4eme-ink: #34D399;
-  --c-3eme-ink: #FB923C;
+  /* Encres de niveau éclaircies pour la lecture (≥ 7:1 sur --surface), même teinte que le niveau */
+  --c-5eme-ink: #82B8FB;   /* 7,1:1 sur --surface (était #60A5FA, 5,7:1) */
+  --c-4eme-ink: #34D399;   /* 7,6:1 */
+  --c-3eme-ink: #FDA76A;   /* 7,6:1 (était #FB923C, 6,5:1) ; texte --paper dessus : 9,3:1 */
   --c-5eme-soft: rgba(59, 130, 246, 0.14);
   --c-4eme-soft: rgba(16, 185, 129, 0.14);
   --c-3eme-soft: rgba(249, 115, 22, 0.14);

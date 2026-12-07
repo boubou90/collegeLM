@@ -1,0 +1,160 @@
+---
+/**
+ * « Reprendre mon activité » — raccourci vers la dernière activité consultée (accueil, pages de niveau).
+ * Lit uniquement le stockage local du navigateur (clé `collegelm.derniereActivite`, écrite par
+ * RememberActivity) : aucune donnée n'est envoyée à un serveur.
+ *
+ * - Masqué par défaut ; affiché par un script exécuté pendant la lecture de la page (avant l'affichage),
+ *   seulement si l'activité enregistrée existe toujours dans le registre du site.
+ * - Activité inconnue (supprimée, renommée) ou donnée illisible : la mémoire est effacée, rien ne s'affiche.
+ * - `level` (pages de niveau) : n'affiche qu'une activité de ce niveau.
+ * - Bouton « × » : oublie l'activité et masque le raccourci.
+ */
+import { ACTIVITIES } from '../data/activityCorrections.ts';
+import { getSeoMeta } from '../data/seoMeta';
+
+interface Props {
+  level?: '5eme' | '4eme' | '3eme';
+}
+const { level } = Astro.props;
+
+const LEVEL_LABELS: Record<string, string> = { '5eme': '5ème', '4eme': '4ème', '3eme': '3ème' };
+// Titre court de chaque activité (titre SEO de la page, sans le suffixe de niveau), sinon « Activité N ».
+const catalogue = Object.fromEntries(
+  ACTIVITIES
+    .filter((a) => !level || a.level === level)
+    .map((a) => {
+      const seoTitle = getSeoMeta(`/${a.id}/`)?.title?.replace(/\s+–\s+[345]ème$/, '');
+      return [a.id, {
+        l: a.level,
+        m: `${LEVEL_LABELS[a.level]} · Séquence\u00a0${a.sequence} · Activité\u00a0${a.activity}`, // espaces insécables : jamais de numéro seul en début de ligne
+        t: seoTitle || `Activité ${a.activity}`,
+      }];
+    }),
+);
+---
+
+<!-- <nav> : raccourci de navigation ; le script de ClassLayout ne place jamais la publicité mobile après un <nav>. -->
+<nav class="resume-activity" aria-label="Reprendre mon activité" data-resume data-all-levels={level ? undefined : ''} hidden>
+  <a class="resume-link" href="#" data-resume-link>
+    <span class="resume-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7" /><path d="M3 4v5h5" /><path d="m10 9 5 3-5 3z" /></svg>
+    </span>
+    <span class="resume-text">
+      <span class="resume-kicker">Reprendre mon activité</span>
+      <span class="resume-title" data-resume-title></span>
+      <span class="resume-meta" data-resume-meta></span>
+    </span>
+    <span class="resume-arrow" aria-hidden="true">→</span>
+  </a>
+  <button type="button" class="resume-close" data-resume-close aria-label="Ne plus proposer de reprendre cette activité">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
+  </button>
+</nav>
+<script is:inline define:vars={{ catalogue }}>
+  (function () {
+    var KEY = 'collegelm.derniereActivite';
+    var box = document.currentScript && document.currentScript.previousElementSibling;
+    if (!box || !box.hasAttribute('data-resume')) return;
+    var saved = null;
+    try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { saved = null; }
+    if (!saved || typeof saved.id !== 'string') return;
+    var entry = Object.prototype.hasOwnProperty.call(catalogue, saved.id) ? catalogue[saved.id] : null;
+    if (!entry) {
+      // Activité absente de ce catalogue : effacer seulement si elle n'existe plus du tout
+      // (sur une page de niveau, le catalogue est limité au niveau : on ne touche pas à la mémoire).
+      if (!/^[345]eme\//.test(saved.id) || !box.hasAttribute('data-all-levels')) return;
+      try { localStorage.removeItem(KEY); } catch (e) {}
+      return;
+    }
+    box.querySelector('[data-resume-link]').href = '/' + saved.id + '/';
+    box.querySelector('[data-resume-title]').textContent = entry.t;
+    box.querySelector('[data-resume-meta]').textContent = entry.m;
+    box.setAttribute('data-level', entry.l);
+    box.hidden = false;
+    box.querySelector('[data-resume-close]').addEventListener('click', function () {
+      try { localStorage.removeItem(KEY); } catch (e) {}
+      box.hidden = true;
+    });
+  })();
+</script>
+
+<style>
+  /* Même langage visuel que les lignes de niveau de l'accueil : carte claire, couleur du niveau. */
+  .resume-activity {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    margin: 0 0 var(--sp-4);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-left: 5px solid var(--level, var(--title));
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .resume-activity[hidden] { display: none; }
+
+  .resume-link {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    padding: var(--sp-3) var(--sp-4);
+    color: var(--ink);
+    text-decoration: none;
+    border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+  }
+
+  .resume-icon {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--tile-radius);
+    background: var(--level-soft, var(--surface-2));
+    color: var(--level-ink, var(--title));
+  }
+
+  .resume-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+
+  .resume-kicker {
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--level-ink, var(--title));
+  }
+
+  .resume-title {
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--title);
+  }
+
+  .resume-meta { font-size: var(--fs-small); color: var(--graphite); }
+
+  .resume-arrow { flex: none; font-weight: 700; color: var(--level-ink, var(--title)); }
+
+  .resume-link:hover .resume-title { text-decoration: underline; text-underline-offset: 3px; }
+  .resume-link:focus-visible,
+  .resume-close:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+  .resume-close {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    border: 0;
+    border-left: 1px solid var(--rule);
+    border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+  }
+
+  .resume-close:hover { background: var(--hover); color: var(--ink); }
+</style>

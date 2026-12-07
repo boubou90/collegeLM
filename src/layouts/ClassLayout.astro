@@ -3,6 +3,7 @@ import Layout from './Layout.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
 import GoogleAd from '../components/GoogleAd.astro';
 import CorrectionUnlock from '../components/CorrectionUnlock.tsx';
+import RememberActivity from '../components/RememberActivity.astro';
 import { getSeoMeta } from '../data/seoMeta';
 import { getActivityFromPath, shouldShowCorrection } from '../data/activityCorrections.ts';
 
@@ -20,6 +21,9 @@ const seo = getSeoMeta(Astro.url.pathname);
 // emplacement que sur les 14 pages de 5ème. Jamais sur ces 14 pages, qui l'intègrent déjà.
 const correctionActivity = getActivityFromPath(Astro.url.pathname);
 const showCorrection = shouldShowCorrection(correctionActivity);
+
+// « Reprendre mon activité » : mémorise localement (navigateur) la dernière activité consultée.
+const visitedActivity = getActivityFromPath(Astro.url.pathname);
 
 // Libellé du niveau, utilisé par les données structurées Course (educationalLevel, description).
 // LOT 5, phase 5 : couleurs et dégradés retirés (plus utilisés depuis l'en-tête unique de la phase 2 ;
@@ -153,6 +157,8 @@ const courseSchema = JSON.stringify({
         anchor.insertAdjacentElement('afterend', ad);
       })();
     </script>
+
+    {visitedActivity && <RememberActivity activityId={visitedActivity.id} />}
 
     <!-- Publicité en fin de page -->
     <GoogleAd format="rectangle" className="mx-auto mt-8 mb-4" />

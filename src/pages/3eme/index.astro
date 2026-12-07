@@ -1,6 +1,7 @@
 ---
 import Icon from '../../components/Icon.astro'; // LOT F, phase 4 : icônes SVG de l'interface
 import ClassLayout from '../../layouts/ClassLayout.astro';
+import ResumeActivity from '../../components/ResumeActivity.astro';
 import ProgramPresentation from '../../components/ProgramPresentation.astro';
 import SequenceButtons from '../../components/SequenceButtons.astro';
 import BrevetCountdown from '../../components/BrevetCountdown';
@@ -32,20 +33,9 @@ const cours = [
 
   <h1>Technologie — 3e</h1>
 
+  <ResumeActivity level="3eme" />
+
   <BrevetCountdown client:load />
-
-  <ProgramPresentation
-    title="Présentation du Programme"
-    description={programDescription}
-  />
-
-  <section class="unavailable-sequences" aria-labelledby="unavailable-title">
-    <h2 id="unavailable-title">Séquences prévues au programme mais ressources non disponibles sur ce site</h2>
-    <ul>
-      <li>Les chemins de l'information</li>
-      <li>Le volet à lames orientables à l'ère de l'IA</li>
-    </ul>
-  </section>
 
   <!-- COURS -->
   <h2 class="section-title">Cours</h2>
@@ -68,6 +58,20 @@ const cours = [
   <!-- SÉQUENCES -->
   <h2 class="section-title">Séquences</h2>
   <SequenceButtons count={10} level={level} />
+
+  <!-- Lot UX : les cartes des séquences passent avant la présentation du programme (contenu inchangé). -->
+  <ProgramPresentation
+    title="Présentation du Programme"
+    description={programDescription}
+  />
+
+  <section class="unavailable-sequences" aria-labelledby="unavailable-title">
+    <h2 id="unavailable-title">Séquences prévues au programme mais ressources non disponibles sur ce site</h2>
+    <ul>
+      <li>Les chemins de l'information</li>
+      <li>Le volet à lames orientables à l'ère de l'IA</li>
+    </ul>
+  </section>
 
   <section class="mt-12 p-6 bg-orange-50 rounded-xl" id="programme">
     <h2 class="text-xl font-bold text-orange-800 mb-4">
