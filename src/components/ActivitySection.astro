@@ -30,7 +30,7 @@ const hasDocuments = Array.isArray(documents) && documents.length > 0;
 const DOCUMENTS_ANCHOR = 'documents-activite';
 
 import { seoMeta } from '../data/seoMeta';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 // ── Navigation entre activités (bas de page) ─────────────────────────────
@@ -74,6 +74,81 @@ const progressSteps: ProgressStep[] = activityNumber && totalActivities
       return { n, state, href: available ? url : undefined, title: available && url ? shortTitle(url, `Activité ${n}`) : `Activité ${n}` };
     })
   : [];
+
+// ── LOT 3 : début de page d'activité ─────────────────────────────────────
+// Ordre visé quand les éléments existent : titre, situation, objectif (avec la problématique), fiche de
+// travail, compétences, puis le reste de l'activité. Rien n'est inventé : seuls les éléments déjà présents
+// dans la page sont déplacés ou rendus accessibles plus tôt. Calculé au build (site statique).
+
+// 1. Titre répété : le h2 de la carte reprend mot pour mot le h1 de la page sur une partie des activités.
+//    Il reste alors dans la structure des titres (lecteurs d'écran) mais n'est plus affiché une 2e fois.
+const sansAccents = (s: string) =>
+  s.replace(/<[^>]+>/g, '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const normaliserTitre = (s: string) =>
+  sansAccents(s).replace(/^\s*activite\s*\d+\s*[-–—:]\s*/, '').replace(/[^a-z0-9]+/g, ' ').trim();
+let pageH1 = '';
+if (m) {
+  const pageFile = `src/pages/${m[1]}/sequence-${m[2]}/activite-${m[3]}.astro`;
+  if (exists(pageFile)) {
+    const h1 = readFileSync(join(process.cwd(), pageFile), 'utf-8').match(/<h1[^>]*>([\s\S]*?)<\/h1>/);
+    if (h1 && !/[{}]/.test(h1[1])) pageH1 = h1[1];
+  }
+}
+const titreRepeteH1 = !!pageH1 && normaliserTitre(pageH1) === normaliserTitre(title);
+
+// 2. Fiche de travail : 1er document de l'activité (la fiche élève sur toutes les activités du site),
+//    proposée dès l'objectif. Pas sur les pages de ressources ni de fiches de connaissances, dont les
+//    documents sont tous des ressources ; pas pour un document signalé comme illisible ou non PDF.
+// Détection sur le h1 de la page (le titre de la carte est parfois erroné), à défaut sur le titre.
+const estPageRessources = /ressource|fiches? de connaissance/.test(sansAccents(pageH1 || title));
+const premierDoc = hasDocuments ? documents[0] : undefined;
+// Le fichier doit exister dans public/ : jamais de bouton mis en avant vers un document absent.
+const ficheExiste = (url: string) => { try { return exists(join('public', decodeURI(url))); } catch { return false; } };
+const fiche = !estPageRessources && premierDoc?.pdfUrl && /\.pdf$/i.test(premierDoc.pdfUrl) && !/illisible/i.test(premierDoc.title)
+  && ficheExiste(premierDoc.pdfUrl) ? premierDoc : undefined;
+const echapper = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const ficheHtml = fiche
+  ? `<div class="fiche-travail"><span class="fiche-travail-label">Ta fiche de travail</span>` +
+    `<a class="fiche-travail-lien" href="${echapper(fiche.pdfUrl!)}" target="_blank" rel="noopener noreferrer">` +
+    `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><polyline points="14 3 14 8 19 8"></polyline><line x1="9" y1="13" x2="15" y2="13"></line><line x1="9" y1="17" x2="13" y2="17"></line></svg>` +
+    `<span>${echapper(fiche.title.trim())}</span><span class="sr-only"> (PDF, nouvel onglet)</span></a></div>`
+  : '';
+
+// 3. Contenu de l'activité : sur les pages du modèle d'accompagnement, l'objectif (et sa problématique)
+//    passe avant les compétences, et la fiche de travail se place à la fin de l'objectif. Les blocs sont
+//    déplacés tels quels (aucun texte modifié). Le contenu des pages ne contient ni îlot ni script.
+const blocDiv = (html: string, debut: number) => {
+  const re = /<div\b|<\/div>/g;
+  re.lastIndex = debut;
+  let profondeur = 0, t: RegExpExecArray | null;
+  while ((t = re.exec(html))) {
+    profondeur += t[0] === '</div>' ? -1 : 1;
+    if (profondeur === 0) return re.lastIndex;
+  }
+  return -1;
+};
+let contenu = Astro.slots.has('default') ? await Astro.slots.render('default') : '';
+let ficheDansContenu = false;
+{
+  const comp = contenu.search(/<div class="competences-box"/);
+  const obj = contenu.search(/<div class="section-bloc objectif"/);
+  const compFin = comp >= 0 ? blocDiv(contenu, comp) : -1;
+  const objFin = obj >= 0 ? blocDiv(contenu, obj) : -1;
+  if (obj >= 0 && objFin > 0) {
+    // la fiche à la fin du bloc Objectif (avant sa balise fermante)
+    const fermeture = objFin - '</div>'.length;
+    contenu = contenu.slice(0, fermeture) + ficheHtml + contenu.slice(fermeture);
+    ficheDansContenu = !!ficheHtml;
+    const objFinAvecFiche = objFin + ficheHtml.length;
+    if (comp >= 0 && compFin > 0 && compFin <= obj) {
+      const compHtml = contenu.slice(comp, compFin);
+      contenu = contenu.slice(0, comp) + contenu.slice(compFin, objFinAvecFiche) + compHtml + contenu.slice(objFinAvecFiche);
+    }
+  }
+}
+// Sans bloc Objectif : la fiche suit la situation, seulement si du contenu la sépare des documents.
+const contenuTexte = contenu.replace(/<[^>]+>/g, '').trim();
+const ficheApresDescription = !!ficheHtml && !ficheDansContenu && contenuTexte.length > 0;
 ---
 
 {sequenceHref && activityNumber && totalActivities && (
@@ -127,10 +202,17 @@ const progressSteps: ProgressStep[] = activityNumber && totalActivities
 )}
 
 <section class="activity-section">
-  <h2>{title}</h2>
-  <p class="description">{description}</p>
+  <h2 class:list={[{ 'sr-only': titreRepeteH1 }]}>{title}</h2>
+  {ficheApresDescription ? (
+    <div class="situation-et-fiche">
+      <p class="description">{description}</p>
+      <Fragment set:html={ficheHtml} />
+    </div>
+  ) : (
+    <p class="description">{description}</p>
+  )}
 
-  <slot />
+  <Fragment set:html={contenu} />
 
   {hasDocuments && (
     <div class="documents" id={DOCUMENTS_ANCHOR}>
@@ -451,6 +533,58 @@ const progressSteps: ProgressStep[] = activityNumber && totalActivities
   .download-button:hover {
     background: var(--primary-solid-hover);
     transform: translateY(-2px);
+  }
+
+  /* LOT 3 : « Ta fiche de travail » (1er document de l'activité), proposée dès l'objectif.
+     Mêmes jetons que le bouton « Visualiser » des documents ; sélecteurs :global() car le bloc est
+     inséré dans le contenu de la page, et assez précis pour l'emporter sur « .activity-content a ». */
+  :global(.activity-section .fiche-travail) {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+    margin-top: 0.9rem;
+  }
+  /* Sans bloc Objectif : situation et fiche forment un seul bloc (la publicité mobile, placée par le script
+     de ClassLayout après le premier bloc, ne s'intercale donc jamais entre la situation et la fiche). */
+  .situation-et-fiche > :global(.fiche-travail) {
+    margin: -1rem 0 1.5rem;
+  }
+  :global(.activity-section .fiche-travail .fiche-travail-label) {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  :global(.activity-section .fiche-travail .fiche-travail-lien) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    max-width: 100%;
+    min-height: 44px;
+    padding: 0.6rem 1rem;
+    background: var(--primary-solid);
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+    transition: background-color 0.2s ease;
+  }
+  :global(.activity-section .fiche-travail .fiche-travail-lien svg) {
+    flex: none;
+  }
+  :global(.activity-section .fiche-travail .fiche-travail-lien:hover) {
+    background: var(--primary-solid-hover);
+  }
+  :global(.activity-section .fiche-travail .fiche-travail-lien:focus-visible) {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.activity-section .fiche-travail .fiche-travail-lien) { transition: none; }
   }
 
   .icon {
