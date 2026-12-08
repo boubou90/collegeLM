@@ -5,12 +5,8 @@ import BackButton from '../../../components/BackButton.astro';
 
 const level = "3eme";
 
-const documents = [
-  {
-    title: "Analyse des chaînes",
-    pdfUrl: "/documents/3eme/sequence-1/activite-2/analyse.pdf"
-  }
-];
+// Lot 4 : la carte « Analyse des chaînes » pointait vers analyse.pdf, fichier jamais ajouté au dépôt (lien mort, 404) : retirée.
+const documents: { title: string; pdfUrl?: string }[] = [];
 ---
 
 <ClassLayout title="Activité 2 - Séquence 1 - 3ème" level={level}>

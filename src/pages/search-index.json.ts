@@ -54,7 +54,7 @@ function typeOf(url: string): string {
 }
 
 // Exclus : page sans contenu pédagogique ; page de ressources dont tous les documents sont introuvables.
-const EXCLUDED = new Set(['/politique-confidentialite/', '/4eme/sequence-2/resources/']);
+const EXCLUDED = new Set(['/politique-confidentialite/', '/4eme/sequence-2/resources/', '/3eme/sequence-1/resources/']);
 
 export function GET() {
   const entries: SearchEntry[] = [];

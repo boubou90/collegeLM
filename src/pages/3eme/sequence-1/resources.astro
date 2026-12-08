@@ -5,23 +5,10 @@ import KnowledgeSheet from '../../../components/KnowledgeSheet.astro';
 
 const level = "3eme";
 
-const resources = [
-  {
-    title: "Les chaînes d'énergie",
-    description: "Document de synthèse sur les chaînes d'énergie",
-    pdfUrl: "/documents/3eme/sequence-1/resources/chaines-energie.pdf"
-  },
-  {
-    title: "Les chaînes d'information",
-    description: "Document de synthèse sur les chaînes d'information",
-    pdfUrl: "/documents/3eme/sequence-1/resources/chaines-information.pdf"
-  },
-  {
-    title: "Guide d'analyse",
-    description: "Méthodologie pour analyser les chaînes dans un système technique",
-    pdfUrl: "/documents/3eme/sequence-1/resources/guide-analyse.pdf"
-  }
-];
+// Lot 4 : les trois documents listés ici (chaines-energie.pdf, chaines-information.pdf, guide-analyse.pdf)
+// n'ont jamais été ajoutés au dépôt (liens morts, 404) : retirés. La page n'est plus proposée dans la
+// navigation (ActivitySection, recherche, page de séquence) tant qu'aucun document n'est disponible.
+const resources: { title: string; description: string; pdfUrl: string }[] = [];
 ---
 
 <ClassLayout title="Ressources - Séquence 1 - 3ème" level={level}>
@@ -30,15 +17,19 @@ const resources = [
 
   <section class="resources-section">
     <h2>Documents de cours</h2>
-    <div class="knowledge-sheets">
-      {resources.map(resource => (
-        <KnowledgeSheet
-          title={resource.title}
-          description={resource.description}
-          pdfUrl={resource.pdfUrl}
-        />
-      ))}
-    </div>
+    {resources.length > 0 ? (
+      <div class="knowledge-sheets">
+        {resources.map(resource => (
+          <KnowledgeSheet
+            title={resource.title}
+            description={resource.description}
+            pdfUrl={resource.pdfUrl}
+          />
+        ))}
+      </div>
+    ) : (
+      <p class="aucune-ressource">Aucun document de cours n'est disponible en ligne pour cette séquence pour le moment.</p>
+    )}
   </section>
 </ClassLayout>
 
@@ -66,6 +57,11 @@ const resources = [
     font-size: var(--fs-h2);
     line-height: var(--lh-title);
     margin-bottom: var(--sp-4);
+  }
+
+  .aucune-ressource {
+    color: var(--ink);
+    line-height: 1.7;
   }
 
   .knowledge-sheets {

@@ -51,6 +51,7 @@ const documents: { title: string; pdfUrl?: string; imageUrl?: string }[] = [];
         <div class="problematique-box">
           <strong>Situation :</strong> la photo de ta fiche montre deux installateurs qui posent des panneaux solaires sur le toit d'une maison.
         </div>
+        <p class="fiche-en-classe">Ta fiche de travail est distribuée en classe.</p>
       </div>
 
       <!-- ══════════ 1. INSTALLATION ══════════ -->
@@ -121,6 +122,13 @@ const documents: { title: string; pdfUrl?: string; imageUrl?: string }[] = [];
 </ClassLayout>
 
 <style>
+  /* Lot 4 : la fiche élève n'est pas en ligne (le PDF publié contenait les réponses) ; même emplacement
+     que « Ta fiche de travail » sur les autres activités. */
+  .activity-content .fiche-en-classe {
+    margin: 0.9rem 0 0;
+    font-weight: 600;
+  }
+
   h1 {
     text-align: center;
     color: var(--heading);
