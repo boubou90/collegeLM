@@ -20,9 +20,11 @@ interface Props {
     definitions?: RetenirDef[];
     points?: string[];
   };
+  /** LOT 7 (pilote) : sommaire « Dans cette activité », activé page par page. */
+  sommaire?: boolean;
 }
 
-const { title, description, documents = [], activityNumber, totalActivities, sequenceHref, sequenceLabel, retenir } = Astro.props;
+const { title, description, documents = [], activityNumber, totalActivities, sequenceHref, sequenceLabel, retenir, sommaire = false } = Astro.props;
 
 // Accès rapide « Documents de l'activité » : affiché seulement si la section des documents est affichée
 // (même condition), pour ne jamais créer de lien sans cible.
@@ -149,6 +151,62 @@ let ficheDansContenu = false;
 // Sans bloc Objectif : la fiche suit la situation, seulement si du contenu la sépare des documents.
 const contenuTexte = contenu.replace(/<[^>]+>/g, '').trim();
 const ficheApresDescription = !!ficheHtml && !ficheDansContenu && contenuTexte.length > 0;
+
+// 4. LOT 7 (pilote) — sommaire « Dans cette activité ». Seulement sur les pages qui passent la prop
+//    `sommaire` : aucune autre page, en particulier aucune page historique protégée, n'est concernée.
+//    Il reprend les titres de rubriques (h3) déjà présents dans la page, hors titre du bloc Objectif,
+//    puis « Documents » et « Ce que je dois retenir » s'ils existent. Affiché à partir de 4 rubriques.
+const SOMMAIRE_MIN_RUBRIQUES = 4;
+const RETENIR_ANCHOR = 'a-retenir';
+const aRetenir = !!retenir && !!(retenir.definitions?.length || retenir.points?.length);
+const decoder = (s: string) => s.replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;|&#160;/g, ' ').replace(/&amp;/g, '&');
+let sommaireHtml = '';
+let sommaireDansContenu = false;
+if (sommaire) {
+  const obj = contenu.search(/<div class="section-bloc objectif"/);
+  const objFin = obj >= 0 ? blocDiv(contenu, obj) : -1;
+  const ids = new Set<string>();
+  const vus = new Set<string>();
+  const entrees: { id: string; texte: string }[] = [];
+  const avecAncres = contenu.replace(/<h3\b([^>]*)>([\s\S]*?)<\/h3>/g, (balise, attrs: string, inner: string, pos: number) => {
+    if (obj >= 0 && pos > obj && pos < objFin) return balise; // titre du bloc Objectif : déjà juste au-dessus
+    const texte = decoder(inner.replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim().replace(/^[^\p{L}\p{N}]+/u, '');
+    if (!texte) return balise;
+    let id = attrs.match(/\bid="([^"]+)"/)?.[1];
+    if (!id) {
+      const base = 'rubrique-' + (normaliserTitre(texte).replace(/ /g, '-').slice(0, 50) || 'sans-titre');
+      id = base;
+      for (let k = 2; ids.has(id); k++) id = `${base}-${k}`;
+      attrs = ` id="${id}"` + attrs;
+    }
+    ids.add(id);
+    const cle = normaliserTitre(texte);
+    if (!vus.has(cle)) { vus.add(cle); entrees.push({ id, texte }); } // jamais deux fois le même titre
+    return `<h3${attrs}>${inner}</h3>`;
+  });
+  if (entrees.length >= SOMMAIRE_MIN_RUBRIQUES) {
+    if (hasDocuments) entrees.push({ id: DOCUMENTS_ANCHOR, texte: 'Documents' });
+    if (aRetenir) entrees.push({ id: RETENIR_ANCHOR, texte: 'Ce que je dois retenir' });
+    // Bloc repliable natif (<details>) : déplié sur ordinateur, replié sur smartphone pour rester compact
+    // (le petit script ne fait que retirer l'attribut « open » sous 768 px, pendant la lecture de la page).
+    sommaireHtml = `<nav class="sommaire-activite" aria-label="Dans cette activité"><details class="sommaire-details" open>` +
+      `<summary class="sommaire-titre">Dans cette activité <span class="sommaire-nombre">(${entrees.length} rubriques)</span></summary>` +
+      `<ol class="sommaire-liste">` +
+      entrees.map((e) => `<li><a href="#${echapper(e.id)}">${echapper(e.texte)}</a></li>`).join('') + `</ol></details>` +
+      `<script>(function(){var d=document.currentScript&&document.currentScript.previousElementSibling;` +
+      `if(d&&window.matchMedia('(max-width: 768px)').matches)d.removeAttribute('open');})();</script></nav>`;
+    contenu = avecAncres;
+    // sous l'objectif (et sa fiche de travail) quand il existe, sinon sous la situation
+    const obj2 = contenu.search(/<div class="section-bloc objectif"/);
+    const objFin2 = obj2 >= 0 ? blocDiv(contenu, obj2) : -1;
+    if (obj2 >= 0 && objFin2 > 0) {
+      contenu = contenu.slice(0, objFin2) + sommaireHtml + contenu.slice(objFin2);
+      sommaireDansContenu = true;
+    }
+  }
+}
+const avecSommaire = !!sommaireHtml;
+const sommaireApresDescription = avecSommaire && !sommaireDansContenu;
 ---
 
 {sequenceHref && activityNumber && totalActivities && (
@@ -201,9 +259,15 @@ const ficheApresDescription = !!ficheHtml && !ficheDansContenu && contenuTexte.l
   </nav>
 )}
 
-<section class="activity-section">
+<section class:list={['activity-section', { 'avec-sommaire': avecSommaire }]}>
   <h2 class:list={[{ 'sr-only': titreRepeteH1 }]}>{title}</h2>
-  {ficheApresDescription ? (
+  {sommaireApresDescription ? (
+    <div class="situation-et-fiche">
+      <p class="description">{description}</p>
+      {ficheApresDescription && <Fragment set:html={ficheHtml} />}
+      <Fragment set:html={sommaireHtml} />
+    </div>
+  ) : ficheApresDescription ? (
     <div class="situation-et-fiche">
       <p class="description">{description}</p>
       <Fragment set:html={ficheHtml} />
@@ -242,7 +306,7 @@ const ficheApresDescription = !!ficheHtml && !ficheDansContenu && contenuTexte.l
   )}
 
   {retenir && (retenir.definitions?.length || retenir.points?.length) && (
-    <div class="retenir-section">
+    <div class="retenir-section" id={avecSommaire ? RETENIR_ANCHOR : undefined}>
       <div class="retenir-header">
         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
@@ -538,6 +602,76 @@ const ficheApresDescription = !!ficheHtml && !ficheDansContenu && contenuTexte.l
   /* LOT 3 : « Ta fiche de travail » (1er document de l'activité), proposée dès l'objectif.
      Mêmes jetons que le bouton « Visualiser » des documents ; sélecteurs :global() car le bloc est
      inséré dans le contenu de la page, et assez précis pour l'emporter sur « .activity-content a ». */
+  /* LOT 7 (pilote) : sommaire « Dans cette activité » — bloc discret, filet à la couleur du niveau,
+     liste numérotée compacte (2 colonnes quand la largeur le permet). Sélecteurs :global() car le bloc
+     peut être inséré dans le contenu de la page ; assez précis pour l'emporter sur « .activity-content ». */
+  :global(.activity-section .sommaire-activite) {
+    margin: 1rem 0 0;
+    padding: 0.75rem 1rem;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--level, var(--primary));
+    border-radius: var(--radius, 0.5rem);
+  }
+  .situation-et-fiche > :global(.sommaire-activite) {
+    margin: -1rem 0 1.5rem;
+  }
+  :global(.activity-section .sommaire-activite .sommaire-titre) {
+    margin: 0;
+    padding: 0.2rem 0;
+    min-height: 32px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  :global(.activity-section .sommaire-activite .sommaire-nombre) {
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  :global(.activity-section .sommaire-activite .sommaire-titre:focus-visible) {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  :global(.activity-section .sommaire-activite details[open] > .sommaire-titre) {
+    margin-bottom: 0.35rem;
+  }
+  :global(.activity-section .sommaire-activite .sommaire-liste) {
+    margin: 0;
+    padding-left: 1.4rem;
+    columns: 2 17rem;
+    column-gap: 2rem;
+    font-size: 0.95rem;
+  }
+  :global(.activity-section .sommaire-activite .sommaire-liste li) {
+    margin: 0;
+    padding: 0.15rem 0;
+    line-height: 1.4;
+    break-inside: avoid;
+  }
+  :global(.activity-section .sommaire-activite .sommaire-liste a) {
+    display: inline-block;
+    padding: 0.15rem 0;
+    color: var(--level-ink, var(--primary));
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+  :global(.activity-section .sommaire-activite .sommaire-liste a:focus-visible) {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  /* Les cibles du sommaire restent visibles sous l'en-tête fixe du site */
+  .avec-sommaire :global(h3[id]),
+  .avec-sommaire :global(#documents-activite),
+  .avec-sommaire :global(#a-retenir) {
+    scroll-margin-top: 5.5rem;
+  }
+
   :global(.activity-section .fiche-travail) {
     display: flex;
     flex-direction: column;
