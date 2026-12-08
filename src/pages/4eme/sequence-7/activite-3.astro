@@ -2,13 +2,19 @@
 import ClassLayout from '../../../layouts/ClassLayout.astro';
 import ActivitySection from '../../../components/ActivitySection.astro';
 import BackButton from '../../../components/BackButton.astro';
+import '../../../styles/fiche-activite.css';
 
 const level = "4eme";
+const u = (f: string) => encodeURI('/documents/4eme/sequence-7/' + f);
 
 const documents = [
   {
-    title: "Comment faire communiquer les ordinateurs entre eux ?",
+    title: "Comment faire communiquer les ordinateurs entre eux ?",
     pdfUrl: "/documents/4eme/sequence-7/4ème - Séquence 7-Activité 3- Fiche d_activité -  Créer un réseau local associé à une borne Wifi.pdf"
+  },
+  {
+    title: "Document ressource — Tutoriel Filius",
+    pdfUrl: "/documents/4eme/sequence-7/Resources filius.pdf"
   }
 ];
 ---
@@ -16,11 +22,11 @@ const documents = [
 <ClassLayout title="Activité 3 - Séquence 7 - 4ème" level={level}>
   <BackButton href={`/${level}/sequence-7/`} />
 
-  <h1>Activité 3 - Comment faire communiquer les ordinateurs entre eux ?</h1>
-  
+  <h1>Activité 3 - Comment faire communiquer les ordinateurs entre eux ?</h1>
+
   <ActivitySection
     title="Configurer un réseau mixte filaire et sans fil avec des postes supplémentaires"
-    description="Pour augmenter le nombre de postes disponibles, le professeur décide d’utiliser la classe mobile."
+    description="Durée : 1h — Pour augmenter le nombre de postes disponibles, le professeur décide d'utiliser la classe mobile. Les portables doivent accéder au réseau filaire de la salle pour que les élèves puissent passer les épreuves PIX sans interruption."
     documents={documents}
     activityNumber={3}
     totalActivities={4}
@@ -28,37 +34,80 @@ const documents = [
     sequenceLabel="Séquence 7 — Réseau local WiFi"
     retenir={{
       definitions: [
-        { term: "Adresse IP statique", def: "Adresse IP configurée manuellement, qui ne change pas d'une connexion à l'autre (contrairement au DHCP)." },
-        { term: "Commande ping", def: "Commande réseau qui envoie un paquet à une adresse IP pour tester si l'équipement répond et mesurer le temps de réponse." },
-        { term: "Masque de sous-réseau", def: "Valeur associée à l'adresse IP qui indique quelle partie identifie le réseau et quelle partie identifie l'hôte." },
+        { term: "Adresse IP", def: "Identifiant numérique d'un appareil dans un réseau, formé de quatre nombres de 0 à 255 : une partie désigne le réseau, l'autre l'appareil (fiche SFC1p)." },
+        { term: "SSID", def: "Nom d'un réseau Wi-Fi, diffusé par l'équipement sans fil, qui permet aux appareils de reconnaître ce réseau." },
+        { term: "WPA2", def: "Mode de sécurité d'un réseau Wi-Fi : l'accès est protégé par une clé et les échanges sont chiffrés." },
+        { term: "Commande ping", def: "Commande qui envoie de petits messages à une adresse IP et attend la réponse : elle sert à vérifier que deux appareils communiquent." },
       ],
       points: [
-        "Configurer une IP statique : même réseau (3 premiers nombres) + numéro unique pour chaque poste.",
-        "Tester la connexion avec ping [adresse IP] : si on reçoit des réponses, les 2 machines communiquent.",
-        "Vérifier l'accès au serveur du collège (adresse IP du serveur) après la configuration.",
+        "Un réseau peut mêler des liaisons filaires (câbles) et des liaisons sans fil (ondes Wi-Fi).",
+        "Dans un réseau local, chaque appareil a une adresse IP unique ; la partie réseau de l'adresse est commune à tous.",
+        "On vérifie le bon fonctionnement d'un réseau par un test, puis on corrige un paramètre à la fois.",
       ],
     }}
   >
     <div class="activity-content">
-      <h3>Réseau filaire et réseau sans fil : complémentaires</h3>
-      <p>
-        Un réseau peut être <strong>filaire</strong> (câbles Ethernet RJ45 → rapide, stable, sécurisé) ou <strong>sans fil WiFi</strong> (ondes radio → flexible, mobile, mais sensible aux interférences). Dans la salle de technologie, les ordinateurs fixes sont souvent en filaire (switch), tandis que la classe mobile se connecte en WiFi via une borne d'accès. Un réseau <strong>mixte</strong> combine les deux technologies.
-      </p>
 
-      <h3>Configurer une adresse IP statique</h3>
-      <p>
-        Une <strong>adresse IP statique</strong> est configurée manuellement et ne change pas. Contrairement au DHCP (attribution automatique), elle garantit que l'équipement conserve toujours la même adresse. Pour la configurer sous Windows : Panneau de configuration → Réseau → Propriétés de la connexion → Protocole Internet version 4 (TCP/IPv4) → « Utiliser l'adresse IP suivante » → saisir l'IP, le masque et la passerelle.
-      </p>
+      <!-- ══════════ COMPÉTENCES ══════════ -->
+      <div class="competences-box">
+        <span class="competences-titre">Compétences travaillées</span>
+        <span class="competence-tag">SFC1 — Décrire l'organisation d'un système et ses échanges de données</span>
+        <span class="competence-tag">T10 — La circulation de l'information dans un réseau</span>
+        <span class="competence-tag">SFC1p — Rôle et structure d'une adresse IP</span>
+      </div>
 
-      <h3>Tester la connectivité avec la commande ping</h3>
-      <p>
-        La commande <strong>ping</strong> teste si deux équipements peuvent communiquer. Syntaxe : <code>ping 192.168.1.5</code> (remplacer par l'adresse cible). Si la réponse affiche des « octets de réponse » → communication OK. Si « délai d'attente dépassé » → problème de connexion (mauvaise IP, câble débranché, pare-feu…). Le temps de réponse (en ms) indique la qualité de la liaison.
-      </p>
+      <!-- ══════════ OBJECTIF ══════════ -->
+      <div class="section-bloc objectif">
+        <h3>🎯 Objectif</h3>
+        <p>Dans cette activité, tu configures les ordinateurs de la classe mobile, tu les relies sans fil au réseau de la salle dans <strong>Filius</strong>, puis tu vérifies que tout communique.</p>
+        <div class="problematique-box">
+          <strong>Problématique :</strong> comment intégrer les ordinateurs portables de la classe mobile au réseau filaire de la salle de technologie ?
+        </div>
+      </div>
 
-      <h3>Vérifier l'accès au serveur et à Internet</h3>
-      <p>
-        Une fois les adresses configurées, on teste l'accès au <strong>serveur du collège</strong> (ENT, Pronote) par son adresse IP, puis l'accès à <strong>Internet</strong> par ping sur une adresse publique. Si le ping vers le serveur local fonctionne mais pas Internet → problème de configuration de la passerelle (routeur). Si rien ne fonctionne → vérifier le masque de sous-réseau.
-      </p>
+      <!-- ══════════ 1. SITUATION ══════════ -->
+      <div class="section-bloc">
+        <h3>🧾 Faire l'inventaire du matériel</h3>
+        <p>La fiche te demande d'abord d'identifier les équipements disponibles : ceux de la <strong>classe mobile</strong> et ceux de la <strong>salle de technologie</strong>. Un réseau qui mêle des câbles et des liaisons sans fil s'appelle un réseau <strong>mixte</strong>.</p>
+        <p class="section-info">Pour chaque équipement, note : <strong>à quoi sert-il ?</strong> <strong>est-il relié par câble, sans fil, ou peut-il faire les deux ?</strong> Ce tableau mental t'aidera à voir où se fera la jonction entre les deux parties.</p>
+      </div>
+
+      <!-- ══════════ 2. CONFIGURATION ══════════ -->
+      <div class="section-bloc">
+        <h3>⚙️ Donner une adresse aux portables</h3>
+        <p>Pour les niveaux 1 et 2, tu prépares la configuration des portables. Rappel de la fiche <strong>SFC1p</strong> : l'adresse IP est formée de quatre nombres ; une partie désigne le <strong>réseau</strong>, l'autre l'<strong>appareil</strong>. Le <strong>masque</strong> indique où passe la limite, et la <strong>passerelle</strong> est l'adresse du routeur dans le réseau de l'appareil.</p>
+        <div class="exemple-box">
+          <strong>Exemple, dans un autre domaine :</strong> dans une entreprise, chaque poste téléphonique a un numéro interne. Les numéros commencent tous de la même façon (le « réseau » de l'entreprise) et se terminent différemment pour chaque bureau. Pour appeler l'extérieur, on passe par le standard : il joue le rôle de passerelle.
+        </div>
+        <p class="section-info">La passerelle est déjà écrite sur ta fiche : demande-toi <strong>ce qu'elle t'apprend sur le réseau</strong> dans lequel doivent se trouver les portables. Vérifie aussi quels numéros d'appareil sont déjà utilisés, pour ne jamais en donner deux fois le même.</p>
+        <p>Pour la question sur la liaison, pense à un objet de la maison : la base d'un téléphone sans fil est branchée par un fil, et le combiné communique avec elle par ondes. Cherche, dans la classe mobile, l'équipement qui fait ce lien entre sans fil et filaire.</p>
+      </div>
+
+      <!-- ══════════ 3. WI-FI ══════════ -->
+      <div class="section-bloc">
+        <h3>📶 Les réglages d'un réseau Wi-Fi</h3>
+        <p>Pour les niveaux 3 et 4, tu ouvres le fichier <a href={u('activite3_reseau_classe_techno.fls')} download>activite3_reseau_classe_techno.fls</a> dans Filius (<a href={u('Resources filius.pdf')} target="_blank" rel="noopener noreferrer">tutoriel<span class="sr-only"> (PDF, nouvel onglet)</span></a>). Un réseau sans fil repose sur deux réglages :</p>
+        <div class="notions-grille">
+          <div class="notion-carte"><div class="notion-icone" aria-hidden="true">🏷️</div><div class="notion-nom">SSID</div><div class="notion-def">Le nom du réseau Wi-Fi, diffusé par l'équipement sans fil, que les appareils choisissent pour s'y connecter.</div></div>
+          <div class="notion-carte"><div class="notion-icone" aria-hidden="true">🔐</div><div class="notion-nom">Authentification (WPA2)</div><div class="notion-def">Un mode de sécurité : l'accès au réseau est protégé par une clé, et les échanges sont chiffrés.</div></div>
+        </div>
+        <div class="exemple-box">
+          <strong>Exemple, dans un autre domaine :</strong> à la maison, l'étiquette collée sous la box Internet indique le nom du réseau Wi-Fi et sa clé. Un invité qui veut se connecter doit choisir le bon nom dans la liste, puis saisir la clé exactement.
+        </div>
+        <p class="section-info">En mode conception, clique sur chaque équipement pour afficher ses paramètres dans le bas de la fenêtre. Vérifie que <strong>les portables et l'équipement sans fil utilisent les mêmes réglages</strong>, puis que la classe mobile est bien raccordée au reste du réseau de la salle.</p>
+      </div>
+
+      <!-- ══════════ 4. TESTER ══════════ -->
+      <div class="section-bloc">
+        <h3>✅ Tester et corriger</h3>
+        <p>En mode simulation, installe la <strong>« Ligne de commandes »</strong> sur un portable (clic droit, « Installation des logiciels »). La commande <strong>ping</strong> s'écrit avec le mot <em>ping</em>, un espace, puis l'adresse IP de l'appareil à joindre. Si l'appareil répond, des lignes de réponse s'affichent ; sinon, la commande signale qu'aucune réponse n'est arrivée.</p>
+        <div class="exemple-box">
+          <strong>Exemple, dans un autre domaine :</strong> quand un courrier ne revient avec aucune réponse, on vérifie l'adresse écrite sur l'enveloppe, puis on se demande si la lettre a pu atteindre la boîte. Un essai à la fois permet de trouver la cause.
+        </div>
+        <p class="section-info">Pour expliquer ce qui se passe en cas d'erreur, fais l'essai : <strong>modifie volontairement un seul réglage</strong> (une adresse IP, puis la clé Wi-Fi), relance le ping, observe ce qui change à l'écran et sur les liaisons, puis remets la bonne valeur. Règle la vitesse sur 10 ou 20 % pour suivre les données.</p>
+        <p>Pour ta synthèse de séquence, imprime ton schéma et réutilise le vocabulaire des activités 2 et 3 : adresse IP, masque, passerelle, SSID, clé WPA2, liaison filaire ou sans fil, et les noms des équipements.</p>
+      </div>
+
     </div>
   </ActivitySection>
 </ClassLayout>

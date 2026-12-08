@@ -2,13 +2,27 @@
 import ClassLayout from '../../../layouts/ClassLayout.astro';
 import ActivitySection from '../../../components/ActivitySection.astro';
 import BackButton from '../../../components/BackButton.astro';
+import '../../../styles/fiche-activite.css';
 
 const level = "4eme";
+const sfc1m = "/documents/3eme/sequence-9/activite-1/SFC1m-Traitement-des-donnees-_-mise-en-forme-et-traitement-de-donnees-calculs-filtre-tri-dans-un-logiciel-tableur.pdf";
 
 const documents = [
   {
-    title: "Fiche de lancement de séquence",
+    title: "Structurer et exploiter des données météo avec un tableur",
     pdfUrl: "/documents/4eme/sequence_6/4ème - Séquence 6-Activité 3-Fiche d_activité - Exploiter une table de données.pdf"
+  },
+  {
+    title: "Fichier tableur — Données météo Lyon Paris Marseille (.ods)",
+    pdfUrl: "/documents/4eme/sequence_6/Données météo Lyon Paris Marseille.ods"
+  },
+  {
+    title: "Fichier tableur — Données météo complètes (.ods)",
+    pdfUrl: "/documents/4eme/sequence_6/Données météo complètes.ods"
+  },
+  {
+    title: "Fiche de connaissances SFC1m — Mise en forme et traitement de données dans un tableur",
+    pdfUrl: sfc1m
   }
 ];
 ---
@@ -17,7 +31,7 @@ const documents = [
   <BackButton href={`/${level}/sequence-6/`} />
 
   <h1>Activité 4 - Exploiter une table de données</h1>
-  
+
   <ActivitySection
     title="Exploiter une table de données"
     description="Cette activité consiste à identifier, expliquer ce qu’est une table de données, un tableur, analyser son contenu et l’exploiter pour en tirer des représentations synthétiques (graphiques)."
@@ -28,39 +42,96 @@ const documents = [
     sequenceLabel="Séquence 6 — Station météo et données"
     retenir={{
       definitions: [
-        { term: "Tableur", def: "Logiciel (LibreOffice Calc, Excel) permettant d'organiser des données en tableau et d'effectuer des calculs automatisés." },
-        { term: "Graphique", def: "Représentation visuelle de données (courbe, histogramme, secteurs) facilitant l'analyse et la comparaison." },
-        { term: "Formule", def: "Instruction dans un tableur calculant automatiquement une valeur à partir d'autres cellules (ex : =MOYENNE(A1:A10))." },
+        { term: "Tableur", def: "Logiciel qui permet d'organiser et de traiter des données présentées sous forme de tableau ; chaque cellule contient une information : texte, nombre, date… (fiche SFC1m)." },
+        { term: "Référence d'une cellule", def: "Lettre de la colonne suivie du numéro de la ligne : B3 désigne la cellule de la colonne B, ligne 3." },
+        { term: "Plage de cellules", def: "Groupe de cellules noté par deux références séparées par « : » ; A1:B4 désigne le rectangle qui va de A1 à B4." },
+        { term: "Entrées, sorties, paramètres", def: "Entrées : les informations que l'on donne au système. Sorties : celles qu'il produit, souvent calculées à partir des entrées. Paramètres : les règles ou valeurs qui influencent le calcul des sorties sans être des entrées de chaque ligne." },
+        { term: "Séparateur", def: "Caractère (tabulation, point-virgule…) qui sépare les valeurs dans un fichier texte de données, pour que le tableur les répartisse en colonnes." },
       ],
       points: [
-        "Importer les données CSV de la station → créer des colonnes claires → faire des graphiques.",
-        "Fonctions essentielles : =MOYENNE() ; =MAX() ; =MIN() ; =NB() ; graphique de type 'courbe'.",
-        "Un graphique en courbe permet de visualiser l'évolution d'une grandeur dans le temps.",
+        "Un tableur permet de mettre en forme les données, d'effectuer des calculs simples, de filtrer et de trier (fiche SFC1m).",
+        "Pour trouver le type d'une donnée, on se demande si l'on peut calculer avec, si c'est une date ou une heure, ou si c'est un mot.",
+        "Un graphique en ligne montre l'évolution d'une grandeur dans le temps : le temps sur l'axe horizontal, la grandeur sur l'axe vertical.",
       ],
     }}
   >
     <div class="activity-content">
-      <h3>Qu'est-ce qu'une table de données ?</h3>
-      <p>
-        Une <strong>table de données</strong> est une organisation structurée d'informations en lignes et colonnes. Chaque ligne correspond à un enregistrement (une mesure à un instant t), chaque colonne à une variable (température, humidité…). Les données de la station Weather:Bit peuvent être exportées au format <strong>CSV</strong> (Comma-Separated Values), un fichier texte lisible par n'importe quel tableur.
-      </p>
 
-      <h3>Utiliser un tableur pour analyser les données</h3>
-      <p>
-        Un <strong>tableur</strong> (LibreOffice Calc, Microsoft Excel, Google Sheets) est l'outil idéal pour traiter des données météo. Les fonctions essentielles à connaître :
-      </p>
-      <ul>
-        <li><strong>=MOYENNE(A1:A100)</strong> : calcule la moyenne des valeurs de la plage A1 à A100.</li>
-        <li><strong>=MAX(A1:A100)</strong> : trouve la valeur maximale (la journée la plus chaude).</li>
-        <li><strong>=MIN(A1:A100)</strong> : trouve la valeur minimale (la nuit la plus froide).</li>
-        <li><strong>=NB(A1:A100)</strong> : compte le nombre de valeurs (vérifier qu'il n'y a pas de données manquantes).</li>
-        <li><strong>=SI(B2>25;"Chaud";"Normal")</strong> : condition logique pour catégoriser les données.</li>
-      </ul>
+      <!-- ══════════ COMPÉTENCES ══════════ -->
+      <div class="competences-box">
+        <span class="competences-titre">Compétences travaillées</span>
+        <span class="competence-tag">SFC1 — Organisation interne d'un OST et échanges (données)</span>
+        <span class="competence-tag">T9 — Structuration et traitement des données</span>
+        <span class="competence-tag">SFC1m — Traitement des données dans un tableur</span>
+      </div>
 
-      <h3>Créer et interpréter des graphiques</h3>
-      <p>
-        La représentation graphique rend les données visibles et compréhensibles. Pour des données météo dans le temps, on utilise un <strong>graphique en courbe</strong> (axe horizontal = temps, axe vertical = valeur mesurée). Pour comparer plusieurs villes ou plusieurs grandeurs, on peut utiliser un <strong>histogramme</strong>. L'interprétation d'un graphique consiste à repérer les tendances, les périodes extrêmes et les corrélations (ex. : la luminosité augmente quand la température augmente le matin).
-      </p>
+      <!-- ══════════ OBJECTIF ══════════ -->
+      <div class="section-bloc objectif">
+        <h3>🎯 Objectif</h3>
+        <p>Le club jardin suit maintenant la météo en direct, et la professeure de SVT souhaite en garder une trace organisée. En une heure, tu vas apprendre à <strong>lire, expliquer et analyser</strong> la structure d'une table de données, puis à <strong>tracer un graphique</strong> avec un tableur.</p>
+        <div class="problematique-box">
+          <strong>Problématique :</strong> comment structurer les données météo pour les rendre lisibles et exploitables avec un logiciel adapté ?
+        </div>
+      </div>
+
+      <!-- ══════════ 1. SE REPÉRER ══════════ -->
+      <div class="section-bloc">
+        <h3>🗂️ Se repérer dans un tableur</h3>
+        <p>Pour la première partie, tu dois te repérer dans une table. Dans un tableur, les colonnes portent des <strong>lettres</strong> et les lignes des <strong>numéros</strong> : une cellule se désigne par sa référence, par exemple <strong>B3</strong>. Un groupe de cellules se note avec deux références séparées par deux-points : <strong>A1:B4</strong> désigne le rectangle qui va de la cellule A1 à la cellule B4.</p>
+        <p>Chaque cellule contient une information d'un certain <strong>type</strong> : texte, nombre, date… (fiche <a href={sfc1m} target="_blank" rel="noopener noreferrer">SFC1m<span class="sr-only"> (PDF, nouvel onglet)</span></a>).</p>
+        <p class="section-info">Les titres de colonnes sont parfois en anglais ou abrégés : aide-toi de l'<strong>unité</strong> écrite à la fin du titre. Pour le type, demande-toi : <strong>peut-on calculer avec ?</strong> <strong>est-ce une date ?</strong> <strong>est-ce un mot ?</strong></p>
+      </div>
+
+      <!-- ══════════ 2. ENTRÉES / SORTIES / PARAMÈTRES ══════════ -->
+      <div class="section-bloc">
+        <h3>↔️ Entrées, sorties et paramètres</h3>
+        <p>Dans la deuxième partie, tu commences par chercher où l'on trouve des données météo : pense aux sources que tu consultes toi-même et à celles des professionnels, puis aux différentes formes sous lesquelles elles sont présentées.</p>
+        <p>Ensuite, ta fiche distingue trois rôles : les <strong>entrées</strong> (ce que l'on donne au système), les <strong>sorties</strong> (ce qu'il produit) et les <strong>paramètres</strong> (les règles qui influencent les sorties sans figurer sur chaque ligne).</p>
+        <div class="exemple-box">
+          <strong>Exemple, un bulletin scolaire :</strong> les notes saisies par les professeurs sont des entrées ; la moyenne calculée par le logiciel est une sortie ; les coefficients de chaque matière sont des paramètres : ils changent la moyenne, mais on ne les retape pas pour chaque élève.
+        </div>
+        <p class="section-info">Dans le fichier « Données météo Lyon Paris Marseille », demande-toi pour chaque colonne : <strong>cette information a-t-elle été choisie avant le relevé, ou a-t-il fallu la mesurer ?</strong> Puis : <strong>de quoi dépend une valeur mesurée sans apparaître dans le tableau ?</strong></p>
+      </div>
+
+      <!-- ══════════ 3. STRUCTURE ══════════ -->
+      <div class="section-bloc">
+        <h3>🔍 Analyser la structure d'une table</h3>
+        <p>Pour la troisième partie, tu analyses le fichier « Données météo complètes ». Avant de répondre, observe comment une autre table, prise dans un autre domaine, est construite :</p>
+        <div class="exemple-box">
+          <strong>Exemple, le catalogue d'une bibliothèque :</strong>
+          <div class="table-defile" role="region" aria-label="Exemple de table de données (défilement horizontal)" tabindex="0">
+            <table class="table-exemple">
+              <caption class="sr-only">Exemple de table de données : catalogue d'une bibliothèque</caption>
+              <thead>
+                <tr><th scope="col">Titre</th><th scope="col">Auteur</th><th scope="col">Genre</th><th scope="col">Disponible</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Les Misérables</td><td>Victor Hugo</td><td>Roman</td><td>non</td></tr>
+                <tr><td>Le Petit Prince</td><td>Antoine de Saint-Exupéry</td><td>Conte</td><td>oui</td></tr>
+                <tr><td>Astérix le Gaulois</td><td>René Goscinny et Albert Uderzo</td><td>Bande dessinée</td><td>oui</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="section-info">Dans ce catalogue, demande-toi : <strong>que décrit une ligne entière ?</strong> <strong>Qu'ont en commun toutes les cases d'une même colonne ?</strong> <strong>Sans la ligne du haut, comprendrais-tu ce que veut dire « oui » ?</strong> <strong>Où ajouterais-tu un nouveau livre ? une nouvelle information sur chaque livre ?</strong> Pose-toi ensuite les mêmes questions sur le fichier météo.</p>
+      </div>
+
+      <!-- ══════════ 4. IMPORTER ET TRACER ══════════ -->
+      <div class="section-bloc">
+        <h3>📈 Importer des relevés et tracer un graphique</h3>
+        <p>Dans la dernière partie, tu ouvres dans LibreOffice Calc le fichier de relevés enregistré par la station. C'est un simple <strong>fichier texte</strong> : sur chaque ligne, les valeurs sont séparées par un caractère invisible, la <strong>tabulation</strong>. En choisissant ce <strong>séparateur</strong> à l'importation, tu indiques au tableur où couper chaque ligne pour ranger les valeurs dans des colonnes différentes.</p>
+        <div class="exemple-box">
+          <strong>Exemple :</strong> la liste des inscrits d'un club de sport peut être enregistrée sous la forme « Durand;Léa;13 ». Si l'on indique au tableur que le séparateur est le point-virgule, il place le nom, le prénom et l'âge dans trois colonnes ; avec un mauvais séparateur, tout reste entassé dans une seule colonne.
+        </div>
+        <p>Pour suivre l'évolution d'une grandeur, on choisit un <strong>graphique en ligne</strong> : le temps se place sur l'axe horizontal (c'est le rôle de l'option « Première colonne comme étiquette »), la grandeur mesurée sur l'axe vertical.</p>
+        <div class="exemple-box">
+          <strong>Exemple :</strong> pour un musée qui compte ses visiteurs heure par heure, la courbe montre aussitôt l'heure d'affluence, ce qu'une longue colonne de nombres ne permet pas.
+        </div>
+        <p>Dans ce fichier, la pression est exprimée en <strong>pascals (Pa)</strong>, alors que les bulletins météo l'expriment en hectopascals : 1 hPa = 100 Pa.</p>
+        <p class="section-info">Avant de cliquer sur « Terminer », vérifie : <strong>quelle colonne est sur l'axe horizontal ?</strong> <strong>ton graphique a-t-il un titre et des unités ?</strong></p>
+        <p class="section-info">Pour ta synthèse, réutilise le vocabulaire de la fiche <a href={sfc1m} target="_blank" rel="noopener noreferrer">SFC1m<span class="sr-only"> (PDF, nouvel onglet)</span></a> et de l'activité : table de données, cellule, type de donnée, entrées, sorties, paramètres, graphique.</p>
+      </div>
+
     </div>
   </ActivitySection>
 </ClassLayout>
@@ -70,5 +141,34 @@ const documents = [
     text-align: center;
     color: var(--heading);
     margin-bottom: 2rem;
+  }
+
+  .table-defile {
+    overflow-x: auto;
+    margin-top: 0.5rem;
+  }
+
+  .table-defile:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  .table-exemple {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    color: var(--ink);
+  }
+
+  .table-exemple th,
+  .table-exemple td {
+    padding: 0.35rem 0.6rem;
+    border: 1px solid var(--rule);
+    text-align: left;
+  }
+
+  .table-exemple th {
+    background: var(--surface);
+    font-weight: 700;
   }
 </style>

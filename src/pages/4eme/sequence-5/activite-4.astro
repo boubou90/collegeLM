@@ -2,13 +2,18 @@
 import ClassLayout from '../../../layouts/ClassLayout.astro';
 import ActivitySection from '../../../components/ActivitySection.astro';
 import BackButton from '../../../components/BackButton.astro';
+import '../../../styles/fiche-activite.css';
 
 const level = "4eme";
 
 const documents = [
   {
-    title: "Choisir un procédé de fabrication adapté à la forme d’une pièce.",
+    title: "Comment choisir le bon procédé pour fabriquer une pièce de la maison domotique ?",
     pdfUrl: "/documents/4eme/sequence-5/4ème - Séquence 5-Activité 4- Fiche d_activité - Procédés de fabrication.pdf"
+  },
+  {
+    title: "Fiche de connaissances SFC1f — Les procédés de mise en forme du laboratoire",
+    pdfUrl: "/documents/4eme/sequence-5/SFC1f-les-caracteristiques-des-procedes-de-mise-en-forme-disponibles-dans-le-laboratoire.pdf"
   }
 ];
 ---
@@ -16,11 +21,11 @@ const documents = [
 <ClassLayout title="Activité 4 - Séquence 5 - 4ème" level={level}>
   <BackButton href={`/${level}/sequence-5/`} />
 
-  <h1>Activité 4 - Comment identifier et choisir un procédé de fabrication ?</h1>
-  
+  <h1>Activité 4 - Comment identifier et choisir un procédé de fabrication ?</h1>
+
   <ActivitySection
-    title="Choisir un procédé de fabrication adapté à la forme d’une pièce."
-    description="Lors d’une manipulation, les élèves constatent qu’un battant de volet ne se ferme plus correctement. Une pièce de fixation semble cassée."
+    title="Choisir un procédé de fabrication adapté à la forme d'une pièce"
+    description="Durée : 1h — Lors d'une manipulation, les élèves constatent qu'un battant de volet ne se ferme plus correctement. Une pièce de fixation semble cassée. Ils doivent proposer une solution pour la remplacer à l'identique ou la modifier."
     documents={documents}
     activityNumber={4}
     totalActivities={5}
@@ -28,35 +33,90 @@ const documents = [
     sequenceLabel="Séquence 5 — Maison connectée — Structure et fonctionnement"
     retenir={{
       definitions: [
-        { term: "Procédé de fabrication", def: "Technique utilisée pour donner une forme à une pièce (moulage, usinage, découpe laser, impression 3D…)." },
-        { term: "Moulage", def: "Procédé qui consiste à couler une matière en fusion dans un moule pour lui donner sa forme finale." },
-        { term: "Usinage", def: "Procédé qui consiste à enlever de la matière par coupe (tournage, fraisage, perçage…) pour obtenir la forme souhaitée." },
+        { term: "Mise en forme", def: "Transformation d'un matériau pour lui donner la forme d'une pièce, à l'aide d'un procédé (fiche SFC1f)." },
+        { term: "Procédé", def: "La manière de mettre en forme la matière ; il se réalise avec une machine et par des opérations précises." },
+        { term: "Pièce brute", def: "Morceau de matériau (plaque, bloc, bobine de fil…) à partir duquel on fabrique la pièce." },
       ],
       points: [
-        "Le choix du procédé dépend : du matériau, de la forme, de la série de fabrication et du coût.",
-        "Forme cylindrique → tournage ; forme plane → fraisage ; forme complexe → moulage ou impression 3D.",
-        "Associer chaque composant de la maison domotique à son procédé de fabrication probable.",
+        "Chaque procédé de mise en forme a ses avantages et ses inconvénients.",
+        "Une même forme peut parfois être obtenue par plusieurs procédés : on les compare à l'aide des critères de la fiche SFC1f.",
+        "Justifier un choix, c'est relier un détail de la forme ou du matériau de la pièce à ce que permet le procédé.",
       ],
     }}
   >
     <div class="activity-content">
-      <h3>Identifier le procédé de fabrication d'une pièce cassée</h3>
-      <p>
-        Une pièce de fixation du volet est cassée. Avant de la remplacer ou de la fabriquer, il faut identifier quel <strong>procédé de fabrication</strong> a été utilisé pour la créer, puis choisir le procédé le plus adapté pour la reproduire au laboratoire. Ce choix dépend de la forme de la pièce, du matériau, de la quantité à produire et des outils disponibles.
-      </p>
 
-      <h3>Les grands procédés de fabrication</h3>
-      <ul>
-        <li><strong>Fabrication par enlèvement de matière (usinage)</strong> : on retire de la matière d'un bloc pour obtenir la forme souhaitée. Exemples : tournage (pièces cylindriques), fraisage (surfaces planes ou complexes), perçage (trous).</li>
-        <li><strong>Fabrication par déformation</strong> : on donne une forme à la matière sans en enlever. Exemples : moulage (matière fondue coulée dans un moule), emboutissage (déformation d'une tôle), forgeage (déformation à chaud).</li>
-        <li><strong>Fabrication additive (impression 3D)</strong> : on construit la pièce couche par couche en ajoutant de la matière. Idéal pour les formes complexes et les petites séries. Très utilisé au laboratoire de technologie.</li>
-        <li><strong>Découpe laser / jet d'eau</strong> : découpe précise de formes 2D dans des plaques de matière.</li>
-      </ul>
+      <!-- ══════════ COMPÉTENCES ══════════ -->
+      <div class="competences-box">
+        <span class="competences-titre">Compétences travaillées</span>
+        <span class="competence-tag">T7 — Matériaux et procédés</span>
+        <span class="competence-tag">SFC13 — Relier la forme d'une pièce à son procédé</span>
+        <span class="competence-tag">SFC1f — Les procédés du laboratoire</span>
+      </div>
 
-      <h3>Choisir le bon procédé</h3>
-      <p>
-        Pour choisir le procédé adapté, on analyse la pièce selon plusieurs critères : sa forme (simple ou complexe), son matériau (plastique, métal, bois), la quantité à produire (1 pièce ou grande série) et le coût. Par exemple, pour fabriquer une pièce plastique complexe en une seule exemplaire au laboratoire → <strong>impression 3D</strong>. Pour produire 10 000 pièces identiques → <strong>moulage par injection</strong>.
-      </p>
+      <!-- ══════════ OBJECTIF ══════════ -->
+      <div class="section-bloc objectif">
+        <h3>🎯 Objectif</h3>
+        <p>Dans cette activité, tu vas découvrir les <strong>procédés de mise en forme</strong> disponibles au laboratoire de technologie, puis apprendre à <strong>choisir et justifier</strong> le procédé adapté à une pièce de la maquette.</p>
+        <div class="problematique-box">
+          <strong>Problématique :</strong> comment choisir le bon procédé pour fabriquer une pièce de la maison domotique ? Avec quelle machine refaire la pièce de fixation cassée ?
+        </div>
+      </div>
+
+      <!-- ══════════ 1. VOCABULAIRE ══════════ -->
+      <div class="section-bloc">
+        <h3>🛠️ Procédé, machine, opération</h3>
+        <p>Pour fabriquer un objet, il faut <strong>mettre en forme</strong> un matériau. Trois mots reviennent sans cesse, et il ne faut pas les confondre :</p>
+        <div class="notions-grille">
+          <div class="notion-carte">
+            <div class="notion-nom">Procédé</div>
+            <div class="notion-def">La manière de mettre en forme la matière : une grande famille de techniques.</div>
+          </div>
+          <div class="notion-carte">
+            <div class="notion-nom">Machine</div>
+            <div class="notion-def">L'équipement du laboratoire qui réalise le procédé.</div>
+          </div>
+          <div class="notion-carte">
+            <div class="notion-nom">Opération</div>
+            <div class="notion-def">Le geste précis réalisé sur la pièce, par exemple faire un trou ou arrondir un angle.</div>
+          </div>
+        </div>
+        <p class="section-info">Dans ton tableau, la ligne « procédé » attend une famille de techniques, la ligne « machine » attend un équipement du laboratoire.</p>
+      </div>
+
+      <!-- ══════════ 2. LIRE SFC1f ══════════ -->
+      <div class="section-bloc">
+        <h3>📖 Lire la fiche SFC1f</h3>
+        <p>Pour les niveaux 1 et 2, toutes les réponses se trouvent dans la fiche <a href="/4eme/sequence-5/activite-5/#sfc1f">SFC1f</a>. Elle classe les procédés en grandes catégories ; pour chacune, elle explique ce qui arrive à la matière, cite des opérations et donne un exemple de machine du laboratoire. En bas de la fiche, elle liste les critères qui guident le choix d'un procédé.</p>
+        <div class="exemple-box">
+          <strong>Exemple, avec de la pâte à modeler :</strong> pour fabriquer une figurine, tu peux tordre un boudin de pâte, creuser une boule avec une spatule, ou assembler de petites boulettes les unes sur les autres. Dans chaque cas, demande-toi : la quantité de pâte de la figurine est-elle la même qu'au départ, plus petite, ou plus grande ?
+        </div>
+        <p class="section-info">Avant de répondre, surligne dans la fiche, pour chaque catégorie : <strong>ce qui arrive à la matière</strong>, <strong>les opérations citées</strong> et <strong>la machine du laboratoire</strong>.</p>
+      </div>
+
+      <!-- ══════════ 3. LIRE LA FORME ══════════ -->
+      <div class="section-bloc">
+        <h3>🔍 Relier la forme d'une pièce à un procédé</h3>
+        <p>Pour les niveaux 3 et 4, tu observes des pièces modélisées en 3D. Avant de choisir un procédé, il faut <strong>lire la forme</strong> de la pièce, comme un technicien :</p>
+        <ul>
+          <li>Son épaisseur est-elle la même partout, ou varie-t-elle ?</li>
+          <li>Présente-t-elle des plis, des angles, des parties creuses, des trous, des éléments qui dépassent ?</li>
+          <li>En quel matériau est-elle, et doit-elle être précise ?</li>
+        </ul>
+        <p>Pour chaque famille de procédés, demande-toi ensuite : <strong>la machine du laboratoire peut-elle obtenir cette forme, dans ce matériau ?</strong> Ta justification doit citer un détail de la pièce <em>et</em> un critère de la fiche SFC1f.</p>
+        <div class="exemple-box">
+          <strong>Exemple, en cuisine :</strong> pour obtenir des biscuits en forme d'étoile, un pâtissier peut découper la pâte à l'emporte-pièce ou la verser dans un moule. La forme finale est la même ; il choisit selon le nombre de biscuits, le temps dont il dispose et le matériel qu'il possède.
+        </div>
+      </div>
+
+      <!-- ══════════ 4. AUTRE PROCÉDÉ ══════════ -->
+      <div class="section-bloc">
+        <h3>⚖️ Comparer deux procédés</h3>
+        <p>La dernière pièce a été fabriquée à l'imprimante 3D. Une même pièce peut parfois être obtenue de plusieurs façons. Pour savoir si un autre procédé est possible, passe en revue chaque catégorie de la fiche SFC1f et vérifie si sa machine peut donner cette forme.</p>
+        <p class="section-info">Si tu trouves un autre procédé, compare-le à l'impression 3D critère par critère. Pour expliquer pourquoi tu le retiendrais ou non, appuie-toi sur au moins deux critères de la fiche.</p>
+        <p class="section-info">Pour ta synthèse, réutilise le vocabulaire de la fiche <a href="/4eme/sequence-5/activite-5/#sfc1f">SFC1f</a> : procédé, catégorie, machine, matériau, forme, critère de choix.</p>
+      </div>
+
     </div>
   </ActivitySection>
 </ClassLayout>

@@ -2,16 +2,18 @@
 import ClassLayout from '../../../layouts/ClassLayout.astro';
 import ActivitySection from '../../../components/ActivitySection.astro';
 import BackButton from '../../../components/BackButton.astro';
+import '../../../styles/fiche-activite.css';
 
 const level = "4eme";
+const u = (f: string) => encodeURI('/documents/4eme/sequence-2/' + f);
 
 const documents = [
   {
-    title: "Un monde en évolution : de hier à aujourd'hui",
+    title: "Diaporama « Un monde en évolution : de hier à aujourd'hui » (PowerPoint)",
     pdfUrl: "/documents/4eme/sequence-2/diaporama_drone_evolution.pptx"
   },
   {
-    title: "Synthèse — Les éléments qui participent à l'évolution des besoins",
+    title: "Fiche de connaissances OST1a — Les éléments qui participent à l'évolution des besoins",
     pdfUrl: "/documents/4eme/sequence-2/OST1a-Les-elements-qui-participent-a-levolution-des-besoins.pdf"
   }
 ];
@@ -20,10 +22,10 @@ const documents = [
 <ClassLayout title="Activité 3 - Séquence 2 - 4ème" level={level}>
   <BackButton href={`/${level}/sequence-2/`} />
   <h1>Ressources - L'évolution des objets techniques</h1>
-  
+
   <ActivitySection
-    title="Ressources complémentaires — Frise chronologique et principes de solution"
-    description="Ressources complémentaires sur l'évolution des objets techniques : frise chronologique du drone et principes de solution."
+    title="Ressources — Diaporama de lancement et fiche de connaissances OST1a"
+    description="Le diaporama qui lance la séquence et la fiche de connaissances sur l'invention, l'innovation et le développement durable."
     documents={documents}
     activityNumber={3}
     totalActivities={3}
@@ -31,36 +33,52 @@ const documents = [
     sequenceLabel="Séquence 2 — L'évolution des objets techniques"
     retenir={{
       definitions: [
-        { term: "Frise chronologique", def: "Représentation graphique des étapes d'évolution d'un objet technique sur un axe du temps." },
-        { term: "Principe de solution", def: "Manière choisie pour réaliser une fonction technique (ex : relier deux pièces par vis, colle ou soudure)." },
+        { term: "Invention", def: "Idée nouvelle, découverte scientifique ou technique, qui permet de créer un nouvel objet (OST1a)." },
+        { term: "Innovation", def: "Recherche constante de l'amélioration de l'existant (OST1a)." },
+        { term: "Développement durable", def: "Répondre aux besoins du présent sans compromettre ceux du futur (OST1a)." },
       ],
       points: [
-        "Ressources complémentaires sur l'évolution des objets techniques disponibles dans cette activité.",
-        "Retravailler la frise chronologique du drone avec les dates clés des innovations.",
+        "L'évolution des besoins humains est à l'origine de l'évolution des objets et systèmes techniques.",
+        "Une innovation réussie est commercialisée et adoptée par les utilisateurs.",
       ]
     }}
   >
     <div class="activity-content">
-      <h3>Les principes de solution techniques</h3>
-      <p>
-        Pour résoudre un problème technique, les ingénieurs identifient plusieurs <strong>principes de solution</strong> : des approches différentes pour satisfaire une même fonction. Par exemple, pour stabiliser un drone, on peut utiliser un gyroscope électronique, une nacelle mécanique à cardans ou un logiciel de traitement d'image. Chaque solution présente des avantages et des inconvénients selon les critères du cahier des charges.
-      </p>
 
-      <h3>Comment lire une frise chronologique</h3>
-      <p>
-        Une <strong>frise chronologique</strong> représente l'évolution d'un objet ou d'une technologie dans le temps. Pour la lire efficacement :
-      </p>
-      <ul>
-        <li>Repérer les grandes périodes et les ruptures technologiques (discontinuités).</li>
-        <li>Identifier les innovations majeures et les objets qui les ont rendu possibles.</li>
-        <li>Mettre en relation les évolutions techniques avec leur contexte historique et social.</li>
-        <li>Observer comment une innovation dans un domaine (ex. : batterie lithium) impacte plusieurs objets techniques différents.</li>
-      </ul>
+      <p>Ces ressources accompagnent tes fiches d'activité. Ouvre celle qui est indiquée dans ton activité, puis reviens à ta fiche.</p>
 
-      <h3>Innovation technologique et évolution des usages</h3>
-      <p>
-        L'histoire du drone montre qu'une innovation technologique entraîne souvent de nouveaux usages imprévus. La miniaturisation des composants électroniques, initialement développée pour l'industrie spatiale, a rendu possible le drone de loisir. La caméra embarquée, d'abord utilisée pour la surveillance militaire, a transformé la photographie et le cinéma. Cette interdépendance entre technique et usage est fondamentale en technologie.
-      </p>
+      <!-- ══════════ DIAPORAMA ══════════ -->
+      <div class="section-bloc">
+        <h3>Activité 1 — Le diaporama de lancement</h3>
+        <p>Le diaporama « Un monde en évolution : de hier à aujourd'hui » est la situation de départ de la séquence. En huit diapositives, il présente des drones de différentes époques et de différents domaines, puis la demande du CDI du collège : réaliser une <strong>exposition numérique sur les drones et leurs évolutions</strong>.</p>
+        <ul>
+          <li><a href={u('diaporama_drone_evolution.pptx')}>Télécharger le diaporama<span class="sr-only"> (fichier PowerPoint)</span></a> : il s'ouvre avec un logiciel de présentation (PowerPoint, LibreOffice Impress…).</li>
+          <li><a href={u('4ème - Séquence 2-Activité 1- Fiche de lancement de séquence.pdf')} target="_blank" rel="noopener noreferrer">Fiche de lancement de séquence<span class="sr-only"> (PDF, nouvel onglet)</span></a> et <a href="/4eme/sequence-2/activite-1/">aide de l'activité 1</a>.</li>
+        </ul>
+      </div>
+
+      <!-- ══════════ ACTIVITÉ 2 ══════════ -->
+      <div class="section-bloc">
+        <h3>Activité 2 — Caractériser un OST et justifier son évolution</h3>
+        <ul>
+          <li><a href="https://tube-sciences-technologies.apps.education.fr/videos/embed/9f8a9d87-5e92-419e-b7ec-35bb42cdc6f8" target="_blank" rel="noopener noreferrer">Vidéo « Relier les évolutions technologiques aux inventions et innovations »<span class="sr-only"> (nouvel onglet)</span></a> : la vidéo ressource de ta fiche, sur Tube Sciences &amp; Technologies.</li>
+          <li><a href={u('4ème - Séquence 2-Activité 2- Fiche d_activité élèves -.pdf')} target="_blank" rel="noopener noreferrer">Fiche d'activité<span class="sr-only"> (PDF, nouvel onglet)</span></a> et <a href="/4eme/sequence-2/activite-2/">aide de l'activité 2</a>.</li>
+          <li>La fiche de connaissances <a href="#ost1a">OST1a</a>, ci-dessous, pour les définitions et pour ta synthèse.</li>
+        </ul>
+      </div>
+
+      <!-- ══════════ OST1a ══════════ -->
+      <div class="section-bloc" id="ost1a">
+        <h3>OST1a — Les éléments qui participent à l'évolution des besoins</h3>
+        <p>Pour répondre à ses besoins, l'Homme crée et fait évoluer des objets et systèmes techniques (OST). Lorsqu'on parle de l'évolution de ces besoins, on aborde trois éléments importants.</p>
+        <ul>
+          <li><strong>L'invention</strong> est une idée nouvelle, une découverte scientifique ou technique, qui permet de créer un nouvel objet : c'est la création d'une solution technique qui n'existait pas auparavant. Par exemple, l'invention du téléphone par Alexander Graham Bell en 1876.</li>
+          <li><strong>L'innovation</strong> est la recherche constante de l'amélioration de l'existant. Une innovation réussie est commercialisée et adoptée par les utilisateurs. Par exemple, le développement des smartphones à partir de l'invention du téléphone portable.</li>
+          <li><strong>Le développement durable</strong> est l'idée que l'Homme répond à ses besoins sans compromettre ceux des générations futures. Les objets techniques doivent donc être conçus et utilisés en respectant l'environnement et l'équité sociale et économique.</li>
+        </ul>
+        <p>En résumé : l'évolution des besoins humains est à l'origine de l'évolution des objets et systèmes techniques. <a href="/4eme/sequence-2/activite-2/">Utilisée dans l'activité 2.</a></p>
+      </div>
+
     </div>
   </ActivitySection>
 </ClassLayout>

@@ -2,13 +2,31 @@
 import ClassLayout from '../../../layouts/ClassLayout.astro';
 import ActivitySection from '../../../components/ActivitySection.astro';
 import BackButton from '../../../components/BackButton.astro';
+import '../../../styles/fiche-activite.css';
 
 const level = "4eme";
+const u = (f: string) => encodeURI('/documents/4eme/sequence-4/' + f);
 
 const documents = [
   {
     title: "Mesurer la performance des systèmes de chauffage",
     pdfUrl: "/documents/4eme/sequence-4/Seq4-gestion chauffage-Activité 3- Fiche d_activité - Tester la performance des systèmes de chauffage.pdf"
+  },
+  {
+    title: "Document ressource — Protocole de test",
+    pdfUrl: "/documents/4eme/sequence-4/Seq.4-Protocole test .pdf"
+  },
+  {
+    title: "Document ressource — Descriptif des appareils de mesure",
+    pdfUrl: "/documents/4eme/sequence-4/Seq.4-Descriptif appareils de mesures.pdf"
+  },
+  {
+    title: "Fiche de connaissances OST3f — Les critères de performance d'un OST",
+    pdfUrl: "/documents/4eme/sequence-4/OST3f-les-criteres-de-performance-dun-OST-grandeurs-mesurables-_-vitesse-autonomie-energetique-1.docx (2).pdf"
+  },
+  {
+    title: "Fiche de connaissances SFC1i — Capteurs, microcontrôleur, IHM",
+    pdfUrl: "/documents/4eme/sequence-4/SFC1i-Les-fonctions-des-constituants-suivants-2.pdf"
   }
 ];
 ---
@@ -16,10 +34,10 @@ const documents = [
 <ClassLayout title="Activité 3 - Séquence 4 - 4ème" level={level}>
   <BackButton href={`/${level}/sequence-4/`} />
   <h1>Activité 3 - Comment mesurer les performances d'un système de chauffage ?</h1>
-  
+
   <ActivitySection
     title="Mesurer la performance des systèmes de chauffage"
-    description="Dans le laboratoire de technologie, un chauffage d’appoint est installé. Les élèves souhaitent savoir s’il est performant."
+    description="Durée : 1h — Dans le laboratoire de technologie, un chauffage d'appoint est installé. Les élèves souhaitent savoir s'il est performant. Pour cela, ils devront effectuer des mesures à l'aide d'un protocole et du système domotique Tapo."
     documents={documents}
     activityNumber={3}
     totalActivities={5}
@@ -27,40 +45,113 @@ const documents = [
     sequenceLabel="Séquence 4 — Maison connectée — Chauffage"
     retenir={{
       definitions: [
-        { term: "Performance énergétique", def: "Efficacité d'un système de chauffage : rapport entre la chaleur produite et l'énergie consommée." },
-        { term: "Protocole de mesure", def: "Procédure standardisée permettant de comparer deux systèmes dans les mêmes conditions expérimentales." },
-        { term: "Données expérimentales", def: "Mesures relevées lors d'une expérience pour analyser le comportement d'un système." },
+        { term: "Performance d'un OST", def: "Capacité d'un objet ou système technique à répondre à un besoin de manière efficace. On l'évalue à partir de critères, généralement des grandeurs mesurables (fiche OST3f)." },
+        { term: "Protocole de mesure", def: "Suite d'étapes précises, avec le matériel et les conditions de l'essai, qui permet de refaire la même mesure et de comparer les résultats." },
+        { term: "Capteur", def: "Constituant qui acquiert une information sur l'environnement : il transforme une grandeur physique (température, présence…) en signal électrique (fiche SFC1i)." },
+        { term: "Microcontrôleur", def: "Circuit électronique programmable qui reçoit les signaux des capteurs, les traite et envoie des ordres aux actionneurs (fiche SFC1i)." },
       ],
       points: [
-        "Pour comparer : même volume, même durée, même conditions initiales → mesurer la montée en température.",
-        "Tracer la courbe température = f(temps) pour chaque chauffage → comparer les pentes.",
-        "Le 'meilleur' système dépend des critères prioritaires : vitesse, confort, consommation, bruit.",
+        "Puissance électrique : P = U × I (en watts). Énergie consommée : E = P × t, en joules si P est en watts et t en secondes.",
+        "Pour comparer des OST : identifier les critères adaptés à l'usage, mesurer leurs valeurs, puis comparer (fiche OST3f).",
+        "Une mesure n'est fiable que si on la refait dans les mêmes conditions : un bon protocole fixe ces conditions.",
       ],
     }}
   >
     <div class="activity-content">
-      <h3>Mesurer la performance d'un système de chauffage</h3>
-      <p>
-        Pour savoir si un chauffage est performant, on mesure sa capacité à élever la température d'une pièce dans un temps donné, tout en tenant compte de sa consommation électrique. On utilise pour cela un <strong>protocole de mesure</strong> : une procédure standardisée garantissant des conditions identiques pour tous les appareils testés (même volume, même température initiale, même durée).
-      </p>
 
-      <h3>Les grandeurs électriques à mesurer</h3>
-      <ul>
-        <li><strong>Tension (U)</strong> : en Volts (V) — mesurée avec un voltmètre. En France, la tension du secteur est 230 V.</li>
-        <li><strong>Courant (I)</strong> : en Ampères (A) — mesuré avec un ampèremètre. Correspond au débit d'électrons dans le circuit.</li>
-        <li><strong>Puissance (P)</strong> : en Watts (W) — calculée par P = U × I. Mesurée directement avec un wattmètre. Indique la quantité d'énergie consommée par seconde.</li>
-        <li><strong>Énergie (E)</strong> : en Wattheures (Wh) ou kilowattheures (kWh) — E = P × t. C'est l'énergie totale consommée sur la durée t.</li>
-      </ul>
+      <!-- ══════════ COMPÉTENCES ══════════ -->
+      <div class="competences-box">
+        <span class="competences-titre">Compétences travaillées</span>
+        <span class="competence-tag">OST33 — Choisir les appareils de mesure à partir d'un protocole</span>
+        <span class="competence-tag">CCRI18 — Interfacer un objet technique avec un réseau</span>
+        <span class="competence-tag">OST3f — Les critères de performance</span>
+        <span class="competence-tag">SFC1i — Capteurs, microcontrôleur, IHM</span>
+      </div>
 
-      <h3>Tracer et interpréter la courbe température = f(temps)</h3>
-      <p>
-        En relevant la température de la pièce toutes les 5 minutes pendant 30 minutes pour chaque chauffage, on trace la courbe <strong>T = f(t)</strong>. La pente de la courbe indique la vitesse de montée en température : plus la pente est forte, plus le chauffage est rapide. On peut aussi comparer la stabilisation de la température après extinction pour évaluer l'inertie thermique.
-      </p>
+      <!-- ══════════ OBJECTIF ══════════ -->
+      <div class="section-bloc objectif">
+        <h3>🎯 Objectif</h3>
+        <p>Dans cette activité, tu mesures la performance d'un système de chauffage en suivant un <strong>protocole</strong>, avec les objets connectés <strong>Tapo</strong>, puis tu compares tes résultats avec ceux des autres groupes.</p>
+        <div class="problematique-box">
+          <strong>Problématique :</strong> quelle est la performance de mon système de chauffage ?
+        </div>
+      </div>
 
-      <h3>Critères de performance</h3>
-      <p>
-        Le « meilleur » chauffage dépend des critères prioritaires définis dans le cahier des charges : vitesse de chauffe, confort thermique (régularité), consommation électrique, niveau sonore. Un tableau multicritères permet de comparer objectivement les solutions et de justifier le choix final.
-      </p>
+      <!-- ══════════ 1. PERFORMANCE ET GRANDEURS ══════════ -->
+      <div class="section-bloc">
+        <h3>🏁 Performance et grandeurs mesurables</h3>
+        <p>Pour les deux premières questions, tu t'appuies sur la fiche <a href="/4eme/sequence-4/activite-5/#ost3f">OST3f</a> : la <strong>performance</strong> d'un objet technique est sa capacité à répondre à son besoin de manière efficace. On l'évalue avec des <strong>grandeurs mesurables</strong>, chacune avec son unité.</p>
+        <div class="exemple-box">
+          <strong>Exemple :</strong> pour un vélo électrique, on attend qu'il aille assez vite et qu'il roule longtemps sans recharge. Les grandeurs à mesurer sont donc sa <em>vitesse</em> (en km/h) et son <em>autonomie</em> (en heures ou en kilomètres).
+        </div>
+        <p>Quelques grandeurs utiles en technologie :</p>
+        <div class="notions-grille">
+          <div class="notion-carte"><div class="notion-nom">Température</div><div class="notion-def">en degrés Celsius (°C)</div></div>
+          <div class="notion-carte"><div class="notion-nom">Durée</div><div class="notion-def">en secondes (s), minutes, heures (h)</div></div>
+          <div class="notion-carte"><div class="notion-nom">Tension U</div><div class="notion-def">en volts (V)</div></div>
+          <div class="notion-carte"><div class="notion-nom">Intensité I</div><div class="notion-def">en ampères (A)</div></div>
+          <div class="notion-carte"><div class="notion-nom">Puissance P</div><div class="notion-def">en watts (W) ; P = U × I</div></div>
+          <div class="notion-carte"><div class="notion-nom">Énergie E</div><div class="notion-def">en joules (J) ou en kilowattheures (kWh) ; E = P × t</div></div>
+          <div class="notion-carte"><div class="notion-nom">Distance</div><div class="notion-def">en mètres (m)</div></div>
+        </div>
+        <p class="section-info">Relis la situation déclenchante et demande-toi : <strong>qu'attend-on de ce chauffage ?</strong> Puis, sur le schéma de ta fiche, regarde <strong>ce qui entre</strong> dans le radiateur et <strong>ce qui en sort</strong> : quelles grandeurs permettent de les mesurer ?</p>
+      </div>
+
+      <!-- ══════════ 2. APPAREILS DE MESURE ══════════ -->
+      <div class="section-bloc">
+        <h3>🧰 Choisir les appareils de mesure</h3>
+        <p>Chaque appareil de mesure mesure <strong>une grandeur précise</strong>. Le document « Descriptif des appareils de mesure » donne la fonction de chacun des appareils de la salle.</p>
+        <div class="exemple-box">
+          <strong>Exemple :</strong> pour savoir si un sèche-cheveux est bruyant, la grandeur est le niveau sonore, en décibels (dB) : on choisit un sonomètre. Une balance, qui mesure une masse, ne servirait à rien ici.
+        </div>
+        <p class="section-info">Commence par la liste des grandeurs que tu as trouvées, puis cherche, pour chacune, l'appareil dont la description cite cette grandeur. Écarte les appareils qui mesurent autre chose.</p>
+      </div>
+
+      <!-- ══════════ 3. PROTOCOLE ══════════ -->
+      <div class="section-bloc">
+        <h3>🧪 Suivre le protocole de test</h3>
+        <p>Le document <a href={u('Seq.4-Protocole test .pdf')} target="_blank" rel="noopener noreferrer">« Protocole de test »<span class="sr-only"> (PDF, nouvel onglet)</span></a> décrit l'essai. En classe, un <strong>projecteur halogène</strong> simule le chauffage ; il est branché sur une <strong>prise connectée Tapo</strong> et chauffe un <strong>capteur de température Tapo</strong>. On cherche le temps nécessaire pour faire monter la température de 5 °C.</p>
+        <div class="chaine">
+          <div class="chaine-etape"><strong>1. Préparer</strong><br><span>projecteur froid, T<sub>initial</sub> notée, consigne réglée à T<sub>initial</sub> + 5 °C</span></div>
+          <div class="chaine-fleche" aria-hidden="true">→</div>
+          <div class="chaine-etape"><strong>2. Démarrer</strong><br><span>en même temps le chronomètre et la prise</span></div>
+          <div class="chaine-fleche" aria-hidden="true">→</div>
+          <div class="chaine-etape"><strong>3. Surveiller</strong><br><span>la température toutes les 30 secondes</span></div>
+          <div class="chaine-fleche" aria-hidden="true">→</div>
+          <div class="chaine-etape"><strong>4. Relever</strong><br><span>à T<sub>initial</sub> + 5 °C : durée et puissance</span></div>
+        </div>
+        <p>Avec tes relevés, tu calcules l'énergie consommée : <strong>E = P × t</strong>. Si la puissance est en watts (W) et la durée en secondes (s), l'énergie est en <strong>joules (J)</strong>. Le rapport <strong>ΔT / E</strong> indique alors de combien de degrés la température a monté pour chaque joule consommé.</p>
+        <div class="exemple-box">
+          <strong>Exemple de calcul :</strong> une lampe de bureau de 10 W allumée pendant 60 s consomme E = 10 × 60 = 600 J.
+        </div>
+        <p class="section-info">Sécurité : ne touche pas le projecteur pendant et juste après le test (risque de brûlure), ne le laisse jamais allumé sans surveillance, et débranche tout à la fin.</p>
+      </div>
+
+      <!-- ══════════ 4. CHAÎNE D'INFORMATION ══════════ -->
+      <div class="section-bloc">
+        <h3>📡 Le rôle des objets connectés</h3>
+        <p>D'après la fiche <a href="/4eme/sequence-4/activite-5/#sfc1i">SFC1i</a>, un système automatique s'organise autour de trois types de constituants :</p>
+        <div class="notions-grille">
+          <div class="notion-carte"><div class="notion-icone" aria-hidden="true">🌡️</div><div class="notion-nom">Capteur</div><div class="notion-def">Acquiert une information (température, présence…) et la transforme en signal électrique.</div></div>
+          <div class="notion-carte"><div class="notion-icone" aria-hidden="true">🧠</div><div class="notion-nom">Microcontrôleur</div><div class="notion-def">Traite les informations selon sa programmation et commande les actionneurs.</div></div>
+          <div class="notion-carte"><div class="notion-icone" aria-hidden="true">📱</div><div class="notion-nom">IHM</div><div class="notion-def">Permet à l'utilisateur de donner des ordres et de lire des informations.</div></div>
+        </div>
+        <div class="exemple-box">
+          <strong>Exemple :</strong> dans un arrosage automatique, un capteur mesure l'humidité de la terre ; le programme décide d'ouvrir la vanne quand la terre est trop sèche, puis de la fermer ; l'écran du boîtier affiche l'heure du dernier arrosage.
+        </div>
+        <p class="section-info">Relis l'objectif et la procédure du protocole : repère <strong>ce que l'application et les objets Tapo font à ta place</strong> pendant l'essai, et ce qu'ils affichent.</p>
+      </div>
+
+      <!-- ══════════ 5. COMPARER ET AMÉLIORER ══════════ -->
+      <div class="section-bloc">
+        <h3>🔁 Comparer les groupes, améliorer le protocole</h3>
+        <p>Une mesure est <strong>fiable</strong> quand on retrouve un résultat proche chaque fois qu'on la refait. Un protocole sert justement à ce que tout le monde réalise l'essai de la même façon.</p>
+        <div class="exemple-box">
+          <strong>Exemple :</strong> deux élèves mesurent la taille d'un camarade et trouvent des valeurs différentes : l'un a gardé ses chaussures, l'autre se tenait mal. On précise alors le protocole : « pieds nus, dos contre le mur, regard droit ».
+        </div>
+        <p class="section-info">Relis chaque étape du protocole et demande-toi : <strong>cette étape est-elle assez précise pour que tous les groupes fassent exactement la même chose ?</strong> Pour ta synthèse, réutilise le vocabulaire des fiches <a href="/4eme/sequence-4/activite-5/#ost3f">OST3f</a> et <a href="/4eme/sequence-4/activite-5/#sfc1i">SFC1i</a> : performance, grandeur mesurable, capteur, microcontrôleur, IHM.</p>
+      </div>
+
     </div>
   </ActivitySection>
 </ClassLayout>

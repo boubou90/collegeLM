@@ -2,12 +2,13 @@
 import ClassLayout from '../../../layouts/ClassLayout.astro';
 import ActivitySection from '../../../components/ActivitySection.astro';
 import BackButton from '../../../components/BackButton.astro';
+import '../../../styles/fiche-activite.css';
 
 const level = "4eme";
 
 const documents = [
   {
-    title: "Fiche de lancement de séquence",
+    title: "Fiche de lancement de séquence — Le défi de Léo et Mila",
     pdfUrl: "/documents/4eme/sequence-5/4ème - Séquence 5-Activité 1- Fiche de lancement de séquence - Maison domotisée.pdf"
   }
 ];
@@ -17,10 +18,10 @@ const documents = [
   <BackButton href={`/${level}/sequence-5/`} />
 
   <h1>Activité 1 - Comment une maison domotique gère-t-elle automatiquement l'éclairage, l'ouverture des volets, le chauffage… pour optimiser le confort et l'efficacité énergétique ?</h1>
-  
+
   <ActivitySection
-    title="Fiche de lancement de séquence "
-    description="Léo et sa sœur Mila viennent d’emménager avec leurs parents dans une nouvelle maison. C’est une maison domotisée"
+    title="Le défi de Léo et Mila – Comment la maison intelligente agit-elle toute seule ?"
+    description="Durée : 0h30 — Lancement de la séquence. Léo et sa sœur Mila viennent d'emménager avec leurs parents dans une nouvelle maison. C'est une maison domotisée : les volets, le chauffage et la lumière semblent agir tout seuls. Avec sa sœur, Léo décide de mener l'enquête."
     documents={documents}
     activityNumber={1}
     totalActivities={5}
@@ -28,37 +29,75 @@ const documents = [
     sequenceLabel="Séquence 5 — Maison connectée — Structure et fonctionnement"
     retenir={{
       definitions: [
-        { term: "Maison domotique", def: "Habitation dont les équipements (éclairage, chauffage, volets…) sont automatisés et pilotables à distance." },
-        { term: "Système automatisé", def: "Système qui réalise des tâches sans intervention humaine directe, selon une programmation préétablie." },
-        { term: "Capteur de présence", def: "Capteur (infrarouge, ultrason…) qui détecte la présence d'une personne et déclenche une action (allumage, alarme…)." },
+        { term: "Maison domotisée", def: "Maison dont certains équipements (volets, chauffage, éclairage…) se déclenchent ou se règlent automatiquement." },
+        { term: "Système automatisé", def: "Système qui réalise des actions sans intervention humaine directe, en suivant sa programmation." },
       ],
       points: [
-        "Une maison domotique combine des capteurs (infos) et des actionneurs (énergie) pour automatiser les tâches.",
-        "Enjeux : confort, sécurité, économies d'énergie.",
-        "Chaque automatisme suit la logique : Détecter → Décider → Agir.",
+        "La question de départ : comment les actions de la maison sont-elles déclenchées automatiquement ?",
+        "Démarche de la séquence : observer, formuler le problème, proposer des idées, retenir celles que l'on va vérifier.",
+        "L'enquête se poursuit avec la circulation de l'information (activité 2), les transformations d'énergie (activité 3) et la fabrication d'une pièce (activité 4).",
       ],
     }}
   >
     <div class="activity-content">
-      <h3>Léo et Mila découvrent leur maison domotique</h3>
-      <p>
-        Léo et sa sœur Mila viennent d'emménager dans une maison domotisée. Sans toucher aucun interrupteur, la lumière s'allume quand ils entrent, les volets s'ouvrent au lever du soleil, le chauffage démarre avant leur réveil. Comment tout cela est-il possible ? Grâce à des <strong>systèmes automatisés</strong> qui combinent capteurs, microcontrôleurs et actionneurs pour réaliser des actions sans intervention humaine.
-      </p>
 
-      <h3>Qu'est-ce que la domotique ?</h3>
-      <p>
-        La <strong>domotique</strong> est l'ensemble des technologies permettant d'automatiser et de piloter à distance les équipements d'un logement : éclairage, chauffage, volets, alarme, multimédia… Elle repose sur trois piliers :
-      </p>
-      <ul>
-        <li><strong>Confort</strong> : automatisation des tâches répétitives (allumage des lumières, ouverture des volets à l'aube).</li>
-        <li><strong>Sécurité</strong> : détecteurs d'intrusion, caméras, alertes sur smartphone.</li>
-        <li><strong>Économies d'énergie</strong> : programmation intelligente du chauffage, extinction automatique des lumières dans les pièces vides.</li>
-      </ul>
+      <!-- ══════════ COMPÉTENCES ══════════ -->
+      <div class="competences-box">
+        <span class="competences-titre">Compétences de la séquence</span>
+        <span class="competence-tag">SFC1 — Décrire l'organisation interne d'un objet technique</span>
+        <span class="competence-tag">T6 — Formes et conversions d'énergie</span>
+        <span class="competence-tag">T7 — Matériaux et procédés</span>
+        <span class="competence-tag">T8 — Chaîne d'information</span>
+      </div>
 
-      <h3>La logique de tout système automatisé</h3>
-      <p>
-        Chaque automatisme dans une maison connectée suit la même logique fondamentale : <strong>Détecter → Décider → Agir</strong>. Un capteur de présence détecte une personne (Détecter), le microcontrôleur analyse et choisit l'action (Décider), l'ampoule s'allume (Agir). C'est le schéma de fonctionnement de tous les systèmes automatisés, des plus simples aux plus complexes.
-      </p>
+      <!-- ══════════ OBJECTIF ══════════ -->
+      <div class="section-bloc objectif">
+        <h3>🎯 Objectif</h3>
+        <p>Dans cette première séance, tu découvres la maison de <strong>Léo et Mila</strong> et tu formules, avec ton groupe, le problème que la séquence va permettre de résoudre.</p>
+        <div class="problematique-box">
+          <strong>Problématique :</strong> comment la maison intelligente agit-elle toute seule ? Comment ses actions sont-elles déclenchées automatiquement ?
+        </div>
+      </div>
+
+      <!-- ══════════ SITUATION ══════════ -->
+      <div class="section-bloc">
+        <h3>🏠 La maison de Léo et Mila</h3>
+        <p>Ta fiche décrit le quotidien étonnant de la famille : dans cette maison « domotisée », les volets s'ouvrent seuls le matin, le chauffage se règle en fonction de la température extérieure et la lumière s'allume quand quelqu'un entre dans une pièce.</p>
+        <p>Relis le récit et, pour chaque action automatique, repère trois choses : <strong>ce qui se passe</strong>, <strong>à quel moment</strong> cela se produit, et <strong>ce qui a pu le provoquer</strong>.</p>
+        <p class="section-info">Demande-toi aussi ce que la maison doit « savoir » pour agir au bon moment, et ce qu'il lui faut pour pouvoir faire bouger, chauffer ou éclairer.</p>
+      </div>
+
+      <!-- ══════════ DÉMARCHE ══════════ -->
+      <div class="section-bloc">
+        <h3>🔎 Passer d'une situation à un problème</h3>
+        <p>En technologie, on ne cherche pas tout de suite une solution : on part de ce que l'on observe pour arriver à une question précise, puis on choisit les idées que l'on va vérifier.</p>
+        <div class="chaine">
+          <div class="chaine-etape"><strong>Constats</strong><br><span>ce que j'observe, sans l'expliquer</span></div>
+          <div class="chaine-fleche" aria-hidden="true">→</div>
+          <div class="chaine-etape"><strong>Problème</strong><br><span>une question qui commence par « Comment… ? »</span></div>
+          <div class="chaine-fleche" aria-hidden="true">→</div>
+          <div class="chaine-etape"><strong>Idées</strong><br><span>des pistes, même incertaines</span></div>
+          <div class="chaine-fleche" aria-hidden="true">→</div>
+          <div class="chaine-etape"><strong>Idées retenues</strong><br><span>celles que le groupe va vérifier</span></div>
+        </div>
+        <div class="exemple-box">
+          <strong>Exemple, dans une autre situation :</strong> à la cantine, la file d'attente est très longue à midi (<em>constat</em>). Problème : <em>comment réduire le temps d'attente des élèves ?</em> Idées : décaler les horaires par classe, ouvrir une deuxième ligne de service, préparer les plateaux à l'avance… Le groupe retient les idées qu'il peut réellement vérifier.
+        </div>
+      </div>
+
+      <!-- ══════════ CONTEXTE ══════════ -->
+      <div class="section-bloc">
+        <h3>🧩 L'enquête de la séquence</h3>
+        <p>Pour comprendre la maison de Léo et Mila, la classe travaille sur une <strong>maquette de maison domotique</strong>, équipée de cartes programmables micro:bit, de capteurs, d'une LED et de servomoteurs, qui permettent d'ouvrir et de fermer les volets et la porte.</p>
+        <p>Chaque activité éclaire une partie du mystère :</p>
+        <ul>
+          <li><a href="/4eme/sequence-5/activite-2/">activité 2</a> : comment la maison « comprend » ce qui se passe, en suivant le trajet de l'information ;</li>
+          <li><a href="/4eme/sequence-5/activite-3/">activité 3</a> : d'où vient l'énergie qui fait bouger les volets, et comment elle se transforme ;</li>
+          <li><a href="/4eme/sequence-5/activite-4/">activité 4</a> : comment refabriquer une pièce cassée de la maquette.</li>
+        </ul>
+        <p class="section-info">Garde tes idées retenues : tu pourras vérifier dans les activités suivantes si elles étaient justes.</p>
+      </div>
+
     </div>
   </ActivitySection>
 </ClassLayout>

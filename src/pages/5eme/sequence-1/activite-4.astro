@@ -2,18 +2,19 @@
 import ClassLayout from '../../../layouts/ClassLayout.astro';
 import ActivitySection from '../../../components/ActivitySection.astro';
 import BackButton from '../../../components/BackButton.astro';
+import '../../../styles/fiche-activite.css';
 
 const documents = [
   {
-    title: "Le réseau local et Internet",
+    title: "SFC1n — Un réseau local, le réseau mondial (Internet)",
     pdfUrl: "/documents/5eme/sequence-1/activite-4/fiche-1-reseaux.pdf"
   },
   {
-    title: "Les composants d'un réseau",
+    title: "SFC1o — Le rôle des composants d'un réseau",
     pdfUrl: "/documents/5eme/sequence-1/activite-4/fiche-2-composants.pdf"
   },
   {
-    title: "Les adresses IP et le routage",
+    title: "SFC1p — Le rôle et la structure d'une adresse IP, les tables de routage (fichier actuellement illisible)",
     pdfUrl: "/documents/5eme/sequence-1/activite-4/fiche-3-adresses-ip.pdf"
   }
 ];
@@ -22,10 +23,10 @@ const documents = [
 <ClassLayout title="Fiches de connaissance - Séquence 1 - 5ème" level="5eme">
   <BackButton href="/5eme/sequence-1/" />
   <h1>Fiches de connaissance - Les réseaux</h1>
-  
+
   <ActivitySection
     title="Fiches de connaissance sur les réseaux informatiques"
-    description="Ces fiches de connaissance résument les concepts essentiels sur les réseaux informatiques, leur structure et leur fonctionnement. Elles couvrent le réseau local et Internet, les composants d'un réseau, ainsi que les adresses IP et le routage."
+    description="Ces fiches de connaissance résument les concepts essentiels sur les réseaux informatiques : le réseau local et Internet, les composants d'un réseau, ainsi que les adresses IP et le routage."
     documents={documents}
     activityNumber={4}
     totalActivities={5}
@@ -33,38 +34,60 @@ const documents = [
     sequenceLabel="Séquence 1 — Les réseaux informatiques"
     retenir={{
       definitions: [
-        { term: "Adresse MAC", def: "Identifiant physique unique d'une carte réseau, gravé en usine (format : 6 paires hexadécimales ex: A1:B2:C3:D4:E5:F6)." },
+        { term: "Réseau local (LAN)", def: "Ensemble de composants connectés entre eux dans un même lieu, comme le collège ou la maison. Pour y accéder, il faut être présent dans ce lieu et avoir un code d'accès (fiche SFC1n)." },
+        { term: "Réseau mondial (Internet)", def: "Immense réseau à travers le monde qui relie des milliards de réseaux locaux (fiche SFC1n)." },
+        { term: "Liaison filaire / non filaire", def: "Les composants d'un réseau sont reliés par des câbles (liaisons filaires) ou par des ondes Wi-Fi (liaisons non filaires) (fiche SFC1o)." },
       ],
       points: [
-        "Fiches de connaissance sur les composants et protocoles réseaux disponibles dans cette activité.",
-        "Revoir : switch vs routeur, IP vs MAC, TCP/IP.",
+        "Les réseaux informatiques permettent d'accéder à des informations, de communiquer, de partager, d'apprendre et de se divertir.",
+        "Un réseau informatique est constitué de terminaux, de cartes réseau, de commutateurs, de serveurs et d'un modem routeur.",
+        "Ces composants sont interconnectés par le commutateur (switch) pour partager des informations (fichiers) et des périphériques (imprimantes…).",
+        "Comprendre un réseau, c'est savoir nommer ses composants, expliquer leur rôle et expliquer comment circulent les données.",
       ],
     }}
   >
     <div class="activity-content">
-      <h3>Récapitulatif — Les réseaux informatiques</h3>
-      <p>Cette séquence t'a permis de comprendre comment fonctionnent les réseaux informatiques, de l'infrastructure physique (câbles, switch, routeur) aux protocoles logiques (TCP/IP, HTTP). Voici les points essentiels à retenir :</p>
 
-      <h3>Les composants clés</h3>
-      <ul>
-        <li><strong>Switch (commutateur)</strong> : relie les équipements d'un réseau local, dirige les données vers le bon destinataire grâce aux adresses MAC.</li>
-        <li><strong>Routeur</strong> : connecte le réseau local à Internet (ou à un autre réseau), assure le routage des paquets IP.</li>
-        <li><strong>Carte réseau</strong> : interface entre l'équipement et le réseau, identifiée par une adresse MAC unique.</li>
-        <li><strong>Point d'accès WiFi</strong> : permet la connexion sans fil des appareils mobiles.</li>
-      </ul>
+      <p class="section-info">Les connaissances de la séquence sur les réseaux. Lis la fiche indiquée dans ton activité, puis appuie-toi sur son vocabulaire pour rédiger ta synthèse. Les fiches complètes sont disponibles en PDF en bas de page.</p>
 
-      <h3>Les adresses : MAC et IP</h3>
-      <ul>
-        <li><strong>Adresse MAC</strong> : identifiant physique unique de la carte réseau, gravé en usine (ex: A1:B2:C3:D4:E5:F6). Utilisée dans le réseau local.</li>
-        <li><strong>Adresse IP</strong> : identifiant logique attribué à chaque équipement (ex: 192.168.1.5). Peut changer. Utilisée pour le routage sur Internet.</li>
-      </ul>
+      <!-- ══════════ SFC1n ══════════ -->
+      <div class="section-bloc" id="sfc1n">
+        <h3>SFC1n — Un réseau local, le réseau mondial (Internet)</h3>
+        <p>Lorsqu'on se connecte au collège et qu'on surfe sur Internet, on utilise le <strong>réseau informatique</strong>. Il en existe deux types :</p>
+        <ul>
+          <li><strong>Le réseau local (LAN)</strong> : l'ensemble des composants connectés entre eux dans un même lieu, comme le collège ou la maison. Pour y accéder, il faut être présent dans ce lieu et disposer d'un code d'accès.</li>
+          <li><strong>Le réseau mondial (Internet)</strong> : un immense réseau à travers le monde, qui relie des milliards de réseaux locaux.</li>
+        </ul>
+        <p>Avec un réseau informatique, on peut :</p>
+        <ul>
+          <li><strong>communiquer</strong> : envoyer des e-mails, discuter avec des amis, passer des appels vidéo ;</li>
+          <li><strong>partager des informations</strong> : télécharger des fichiers, regarder des vidéos en streaming, écouter de la musique ;</li>
+          <li><strong>apprendre</strong> : faire des recherches sur Internet, suivre des cours en ligne ;</li>
+          <li><strong>se divertir</strong> : jouer à des jeux en ligne, regarder des films et des séries.</li>
+        </ul>
+        <p><a href="/5eme/sequence-1/activite-2/">Utilisée dans l'activité 2.</a></p>
+      </div>
 
-      <h3>Les protocoles fondamentaux</h3>
-      <ul>
-        <li><strong>TCP/IP</strong> : protocole de base d'Internet (IP = adressage et routage, TCP = fiabilité).</li>
-        <li><strong>HTTP/HTTPS</strong> : protocole d'échange de pages web entre navigateur (client) et serveur.</li>
-        <li><strong>DNS</strong> : traduit les noms de domaine (www.google.com) en adresses IP.</li>
-      </ul>
+      <!-- ══════════ SFC1o ══════════ -->
+      <div class="section-bloc" id="sfc1o">
+        <h3>SFC1o — Le rôle d'un terminal, d'une carte réseau, des liaisons, d'un commutateur, d'un routeur, d'un serveur</h3>
+        <p>Lorsqu'on se connecte au collège, on utilise un réseau informatique constitué de <strong>plusieurs composants interconnectés</strong>. La fiche représente le réseau du collège par un <strong>schéma simplifié</strong> : chaque composant y est nommé, avec une courte légende. Ouvre le PDF pour l'observer en détail.</p>
+        <p>Pour comprendre le fonctionnement d'un réseau, il faut savoir :</p>
+        <ol>
+          <li><strong>nommer</strong> ses différents composants ;</li>
+          <li><strong>expliquer leur rôle</strong> ;</li>
+          <li><strong>expliquer comment circulent les données</strong> dans le réseau.</li>
+        </ol>
+        <p>Un réseau informatique est constitué de différents composants : <strong>terminaux</strong>, <strong>cartes réseau</strong>, <strong>commutateurs</strong>, <strong>serveurs</strong>, <strong>modem routeur</strong>. Ils sont interconnectés avec le <strong>commutateur (switch)</strong> pour partager des informations (fichiers) et des périphériques (imprimantes…). Ils sont reliés entre eux par des <strong>câbles</strong> (liaisons filaires) ou par des <strong>ondes Wi-Fi</strong> (liaisons non filaires).</p>
+        <p><a href="/5eme/sequence-1/activite-2/">Utilisée dans l'activité 2</a> et <a href="/5eme/sequence-1/activite-3/">dans l'activité 3</a>.</p>
+      </div>
+
+      <!-- ══════════ SFC1p ══════════ -->
+      <div class="section-bloc" id="sfc1p">
+        <h3>SFC1p — Le rôle et la structure d'une adresse IP, les tables de routage</h3>
+        <p>Cette fiche accompagne l'<a href="/5eme/sequence-1/activite-3/">activité 3</a>, dans laquelle tu simules un réseau. Le fichier PDF en ligne ne s'ouvre pas correctement pour le moment : demande la fiche papier à ton professeur.</p>
+      </div>
+
     </div>
   </ActivitySection>
 </ClassLayout>

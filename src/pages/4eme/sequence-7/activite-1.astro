@@ -2,6 +2,7 @@
 import ClassLayout from '../../../layouts/ClassLayout.astro';
 import ActivitySection from '../../../components/ActivitySection.astro';
 import BackButton from '../../../components/BackButton.astro';
+import '../../../styles/fiche-activite.css';
 
 const level = "4eme";
 
@@ -17,10 +18,10 @@ const documents = [
   <BackButton href={`/${level}/sequence-7/`} />
 
   <h1>Activité 1 - Pourquoi ajouter des postes au réseau ?</h1>
-  
+
   <ActivitySection
-    title="Fiche de lancement de séquence "
-    description="Le principal annonce la venue d’une certification PIX, mais il n’y a pas assez d’ordinateurs disponibles. Les élèves doivent proposer des solutions pour connecter des ordinateurs portables au réseau existant."
+    title="Fiche de lancement de séquence"
+    description="Durée : 0h15 — Le principal annonce qu'une session de certification PIX est prévue la semaine prochaine, mais qu'il n'y a pas assez de postes connectés. Il vous demande de proposer une solution technique pour connecter les ordinateurs de la classe mobile au réseau de la salle."
     documents={documents}
     activityNumber={1}
     totalActivities={4}
@@ -28,40 +29,67 @@ const documents = [
     sequenceLabel="Séquence 7 — Réseau local WiFi"
     retenir={{
       definitions: [
-        { term: "Réseau local (LAN)", def: "Réseau informatique limité à une zone géographique réduite (salle, bâtiment) permettant de partager ressources et connexion Internet." },
-        { term: "Classe mobile", def: "Ensemble d'ordinateurs portables sur un chariot, déplaçable dans différentes salles pour être utilisés en cours." },
-        { term: "Borne WiFi (point d'accès)", def: "Équipement réseau qui permet aux appareils sans fil de se connecter au réseau local via la technologie WiFi." },
+        { term: "Certification PIX", def: "Évaluation officielle des compétences numériques, passée sur ordinateur lors d'une session organisée par l'établissement." },
+        { term: "Classe mobile", def: "Ensemble d'ordinateurs portables rangés dans un chariot, que l'on déplace d'une salle à l'autre pour les utiliser en cours." },
       ],
       points: [
-        "Un réseau local permet de partager : imprimantes, fichiers, connexion Internet.",
-        "Problème : les PC de la classe mobile ne communiquent pas car leurs paramètres IP ne correspondent pas au réseau existant.",
-        "Révision 5ème : un réseau = des équipements + des liens (câbles/WiFi) + des protocoles communs.",
+        "Le besoin : disposer d'assez de postes connectés au réseau de la salle pour la session PIX.",
+        "Démarche de la séquence : observer, formuler le problème, proposer des idées, puis retenir celles que l'on testera.",
+        "Les idées retenues seront testées dans le simulateur Filius au cours des activités 2 et 3.",
       ],
     }}
   >
     <div class="activity-content">
-      <h3>Problématique : la certification PIX et les ordinateurs manquants</h3>
-      <p>
-        Le principal annonce la venue d'une <strong>certification PIX</strong> (évaluation des compétences numériques des élèves) qui nécessite un ordinateur par élève. La salle d'informatique n'en possède pas assez. La solution : utiliser la <strong>classe mobile</strong> (chariots d'ordinateurs portables) et les connecter au réseau existant de la salle. Mais comment faire communiquer des appareils supplémentaires sur un réseau déjà en place ?
-      </p>
 
-      <h3>Qu'est-ce qu'un réseau local (LAN) ?</h3>
-      <p>
-        Un <strong>réseau local</strong> (LAN – Local Area Network) est un ensemble d'équipements informatiques interconnectés dans une zone géographique limitée : une salle, un bâtiment, un établissement scolaire. Il permet de partager des ressources : connexion Internet, imprimantes, serveurs de fichiers, applications scolaires (ENT, Pronote…).
-      </p>
+      <!-- ══════════ COMPÉTENCES ══════════ -->
+      <div class="competences-box">
+        <span class="competences-titre">Thématique de la séquence</span>
+        <span class="competence-tag">T10 — La circulation de l'information dans un réseau informatique</span>
+      </div>
 
-      <h3>Les équipements d'un réseau local</h3>
-      <ul>
-        <li><strong>Switch (commutateur)</strong> : boîtier qui connecte plusieurs équipements en filaire (câbles Ethernet). Il dirige les données vers le bon destinataire.</li>
-        <li><strong>Borne WiFi (point d'accès)</strong> : permet aux appareils sans fil (laptops, tablettes, smartphones) de rejoindre le réseau.</li>
-        <li><strong>Routeur</strong> : fait la jonction entre le réseau local et Internet.</li>
-        <li><strong>Câble Ethernet (RJ45)</strong> : câble de réseau filaire offrant des débits plus rapides et plus stables que le WiFi.</li>
-      </ul>
+      <!-- ══════════ OBJECTIF ══════════ -->
+      <div class="section-bloc objectif">
+        <h3>🎯 Objectif</h3>
+        <p>Dans cette courte séance de lancement, tu découvres la demande du principal et tu formules, avec ton groupe, le problème que la séquence va permettre de résoudre.</p>
+        <div class="problematique-box">
+          <strong>Problématique :</strong> quelle solution technique mettre en place pour relier les ordinateurs portables de la classe mobile au réseau de la salle, afin d'assurer la certification PIX ?
+        </div>
+      </div>
 
-      <h3>Pourquoi les portables ne se connectent-ils pas ?</h3>
-      <p>
-        Chaque équipement sur un réseau doit posséder une <strong>adresse IP</strong> unique et compatible avec le réseau. Si les portables de la classe mobile ont des adresses IP différentes du réseau de la salle, ils ne peuvent pas communiquer. C'est la cause principale du dysfonctionnement à résoudre dans les activités suivantes.
-      </p>
+      <!-- ══════════ SITUATION ══════════ -->
+      <div class="section-bloc">
+        <h3>🏫 La demande du principal</h3>
+        <p>Ta fiche rapporte ce que dit le principal en passant dans la salle de technologie : une session de <strong>certification PIX</strong> aura lieu la semaine prochaine, et les postes connectés de la salle ne suffiront pas.</p>
+        <p>Avant d'écrire, relis la situation et repère trois choses : <strong>ce qui manque</strong>, <strong>ce qui est déjà disponible</strong> dans l'établissement, et <strong>le délai</strong> dont vous disposez.</p>
+      </div>
+
+      <!-- ══════════ DÉMARCHE ══════════ -->
+      <div class="section-bloc">
+        <h3>🔎 Passer d'une situation à un problème</h3>
+        <p>En technologie, on ne se précipite pas sur une solution : on part de ce que l'on observe pour arriver à une question précise, puis on cherche des pistes.</p>
+        <div class="chaine">
+          <div class="chaine-etape"><strong>Constats</strong><br><span>ce que j'observe, sans l'expliquer</span></div>
+          <div class="chaine-fleche" aria-hidden="true">→</div>
+          <div class="chaine-etape"><strong>Problème</strong><br><span>une question qui commence par « Comment… ? »</span></div>
+          <div class="chaine-fleche" aria-hidden="true">→</div>
+          <div class="chaine-etape"><strong>Idées</strong><br><span>toutes les pistes du groupe</span></div>
+          <div class="chaine-fleche" aria-hidden="true">→</div>
+          <div class="chaine-etape"><strong>Idées retenues</strong><br><span>celles que la classe va tester</span></div>
+        </div>
+        <div class="exemple-box">
+          <strong>Exemple, dans une autre situation :</strong> pendant la fête du collège, l'annonce faite au micro n'est pas entendue au fond de la cour (<em>constat</em>). Problème : <em>comment faire entendre l'annonce à tout le monde ?</em> Idées : ajouter une enceinte, utiliser un micro sans fil, déplacer l'estrade… On retient ensuite les idées réalisables avec le matériel disponible et dans le temps qui reste.
+        </div>
+        <p class="section-info">Pour choisir les idées à retenir, demande-toi : <strong>peut-on la réaliser avant la date prévue ?</strong> <strong>avec le matériel dont dispose le collège ?</strong> <strong>sans empêcher le réseau déjà en place de fonctionner ?</strong></p>
+      </div>
+
+      <!-- ══════════ CONTEXTE ══════════ -->
+      <div class="section-bloc">
+        <h3>🖥️ Ce que tu vas faire dans la séquence</h3>
+        <p>La salle de technologie possède déjà un <strong>réseau local</strong> en fonctionnement. Il s'agit d'y ajouter de nouveaux ordinateurs sans que rien ne cesse de marcher.</p>
+        <p>Pour tester les idées sans risquer de perturber le vrai réseau, la classe utilise un <strong>simulateur de réseau, Filius</strong> : on y construit un réseau virtuel, on le configure, puis on vérifie qu'il fonctionne.</p>
+        <p class="section-info">Dans l'activité 2, tu analyseras le réseau de la salle et tu y ajouteras des postes ; dans l'activité 3, tu intégreras les ordinateurs de la classe mobile. Tes connaissances de 5ème sur les réseaux te seront utiles.</p>
+      </div>
+
     </div>
   </ActivitySection>
 </ClassLayout>

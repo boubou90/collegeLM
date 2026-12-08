@@ -2,6 +2,7 @@
 import ClassLayout from '../../../layouts/ClassLayout.astro';
 import ActivitySection from '../../../components/ActivitySection.astro';
 import BackButton from '../../../components/BackButton.astro';
+import '../../../styles/fiche-activite.css';
 
 const level = "4eme";
 
@@ -15,11 +16,11 @@ const documents = [
 
 <ClassLayout title="Activité 3 - Séquence 1 - 4ème" level={level}>
   <BackButton href={`/${level}/sequence-1/`} />
-  <h1>Ressources complémentaires — Biais algorithmiques et LLM</h1>
-  
+  <h1>Ressources — IAG, prompts et biais</h1>
+
   <ActivitySection
-    title="Ressources complémentaires — Biais algorithmiques et LLM"
-    description="Fiches ressources sur les IAG, les prompts et les biais algorithmiques."
+    title="Fiches de connaissances — IAG, cybersécurité et cyberviolence"
+    description="Les connaissances de la séquence : les intelligences artificielles génératives (OST1w), la cybersécurité (OST1l) et la cyberviolence (OST1m)."
     documents={documents}
     activityNumber={3}
     totalActivities={3}
@@ -27,39 +28,80 @@ const documents = [
     sequenceLabel="Séquence 1 — L'Intelligence Artificielle"
     retenir={{
       definitions: [
-        { term: "Biais algorithmique", def: "Erreur systématique d'une IA qui favorise certains résultats en raison des données sur lesquelles elle a été entraînée." },
-        { term: "LLM (Large Language Model)", def: "Modèle de langage de grande taille entraîné sur d'immenses corpus de textes pour générer du langage naturel." },
+        { term: "IAG", def: "Intelligence artificielle capable de générer du contenu (texte, image, son…) à partir d'une consigne appelée prompt (OST1w)." },
+        { term: "Hallucination", def: "Information inventée par une IAG, qui semble vraie mais ne l'est pas (OST1w)." },
+        { term: "Biais", def: "Déséquilibre dans les données d'entraînement d'une IA, qui se retrouve dans ses réponses." },
+        { term: "Cybersécurité", def: "Protection des systèmes, des réseaux et des programmes contre les attaques numériques (OST1l)." },
       ],
       points: [
-        "Fiches ressources IAG, prompts et biais disponibles dans cette activité.",
-        "Approfondir : comment fonctionne ChatGPT ? Quels sont ses biais les plus connus ?",
-        "Relier avec l'activité 1 : un meilleur prompt réduit (mais n'élimine pas) les hallucinations.",
+        "Une IAG est un outil puissant mais imparfait : on pose une question claire, on analyse la réponse, on ne lui fait pas une confiance aveugle.",
+        "Se protéger : protéger ses données personnelles, gérer ses traces numériques, respecter la propriété intellectuelle.",
+        "Face à une cyberviolence : ne pas répondre, conserver les preuves, en parler à un adulte de confiance, signaler.",
       ]
     }}
   >
     <div class="activity-content">
-      <h3>Comment fonctionne un LLM (Large Language Model) ?</h3>
-      <p>
-        Un <strong>LLM (modèle de langage de grande taille)</strong> comme ChatGPT ou Gemini est un programme entraîné sur des centaines de milliards de mots issus d'Internet, de livres, d'articles… Il apprend des statistiques du langage : quels mots suivent quels autres mots, dans quels contextes. Quand vous lui posez une question, il génère une réponse mot après mot en choisissant à chaque étape le token le plus probable. Il ne « comprend » pas vraiment : il prédit.
-      </p>
 
-      <h3>Les biais algorithmiques : quand l'IA se trompe systématiquement</h3>
-      <p>
-        Un <strong>biais algorithmique</strong> est une erreur que l'IA reproduit de façon systématique à cause des données sur lesquelles elle a été entraînée. Par exemple, si les données d'entraînement associent majoritairement les femmes à certains rôles, l'IA risque de reproduire ce stéréotype. Les biais peuvent être liés à la langue (l'IA performe mieux en anglais), à la géographie, à la culture ou au genre.
-      </p>
+      <p class="section-info">Les connaissances utilisées dans les activités 1 et 2. Lis celle qui est indiquée sur ta fiche, puis appuie-toi sur son vocabulaire pour rédiger ta synthèse. La fiche OST1w est disponible en PDF en bas de page.</p>
 
-      <h3>Types de biais courants</h3>
-      <ul>
-        <li><strong>Biais de confirmation</strong> : l'IA tend à confirmer ce que l'utilisateur semble croire.</li>
-        <li><strong>Biais culturel</strong> : les réponses reflètent souvent la culture occidentale anglophone.</li>
-        <li><strong>Biais de genre</strong> : associations stéréotypées entre métiers et genres.</li>
-        <li><strong>Biais temporel</strong> : l'IA ne connaît pas les événements postérieurs à sa date d'entraînement.</li>
-      </ul>
+      <!-- ══════════ OST1w ══════════ -->
+      <div class="section-bloc" id="ost1w">
+        <h3>OST1w — Les intelligences artificielles génératives (IAG)</h3>
+        <p>Lorsque nous utilisons des outils comme ChatGPT, Mistral ou Gemini pour rédiger un texte, répondre à une question ou créer une image, nous utilisons une <strong>intelligence artificielle générative</strong>.</p>
+        <p><strong>Ce qu'il faut savoir.</strong> Une IAG génère du contenu (texte, image, son…) à partir d'une consigne appelée <strong>prompt</strong>, qui oriente précisément la réponse qu'elle doit produire. Elle fonctionne grâce à des algorithmes entraînés sur de grandes quantités de données.</p>
+        <ul>
+          <li>Elle peut être très utile pour résumer un texte, trouver des idées, expliquer une notion ou préparer un exposé.</li>
+          <li>Mais elle peut se tromper : on parle d'<strong>hallucinations</strong> quand elle invente des informations qui semblent vraies mais ne le sont pas.</li>
+          <li>Elle consomme beaucoup de ressources (énergie, données).</li>
+          <li>Elle ne remplace pas le travail personnel : c'est un outil d'aide, pas de triche.</li>
+        </ul>
+        <p><strong>Ce qu'il faut savoir faire.</strong></p>
+        <ul>
+          <li>Formuler un prompt clair.</li>
+          <li>Vérifier et reformuler la réponse obtenue : ne jamais copier-coller sans comprendre.</li>
+          <li>Construire un prompt efficace avec la méthode <strong>ACTIF</strong> : qui parle (Identité) ? dans quel contexte (Contexte) ? que doit faire l'IA (Action) ? avec quel ton (Tonalité) ? sous quelle forme (Format) ?</li>
+          <li>Identifier les limites d'une IAG : elle peut se tromper, être imprécise ou donner des informations fausses.</li>
+          <li>Respecter les règles d'usage responsable : s'en servir pour progresser, pas pour faire ses devoirs à sa place.</li>
+        </ul>
+        <p>Une IAG peut aider à mieux comprendre, résumer ou organiser son travail, à condition de bien poser sa question, d'analyser la réponse et de ne pas lui faire une confiance aveugle. <a href="/4eme/sequence-1/activite-1/">Utilisée dans l'activité 1.</a></p>
+      </div>
 
-      <h3>Utilisation responsable de l'IA</h3>
-      <p>
-        Pour utiliser l'IA de façon responsable : toujours vérifier les informations produites, diversifier ses sources, signaler les réponses incorrectes ou biaisées, et ne jamais utiliser l'IA pour tricher, harceler ou produire du contenu illégal. L'IA est un outil au service de l'humain, pas l'inverse.
-      </p>
+      <!-- ══════════ BIAIS ══════════ -->
+      <div class="section-bloc" id="biais">
+        <h3>Pour aller plus loin — Les biais d'une IA</h3>
+        <p>Une IA apprend à partir des données qu'on lui a fournies. Si ces données sont déséquilibrées, ses réponses le seront aussi : on parle de <strong>biais</strong>. Par exemple, si les textes d'entraînement associent presque toujours un métier à des hommes, l'IA risque de reproduire ce stéréotype. C'est une raison de plus pour garder un regard critique sur ses réponses.</p>
+        <p>La vidéo <a href="https://nuage01.apps.education.fr/index.php/s/cfzDMcJJwjQcXtR" target="_blank" rel="noopener noreferrer">les incidences sociétales et les biais de l'IA<span class="sr-only"> (vidéo, nouvel onglet)</span></a>, indiquée sur la fiche de l'activité 1, présente ces effets.</p>
+      </div>
+
+      <!-- ══════════ OST1l ══════════ -->
+      <div class="section-bloc" id="ost1l">
+        <h3>OST1l — Cybersécurité : données personnelles, traces numériques, identification</h3>
+        <p>Lorsque l'on navigue sur Internet, on laisse des traces : une adresse IP, un historique des sites visités, les recherches effectuées. Ces informations peuvent servir à suivre l'utilisateur, l'identifier ou lui voler ses données. La <strong>cybersécurité</strong> vise à se protéger contre ces dangers.</p>
+        <ul>
+          <li><strong>Données personnelles</strong> : les informations qui concernent l'utilisateur (nom, adresse, numéro de téléphone, photos privées).</li>
+          <li><strong>Traces numériques</strong> : les informations laissées sur Internet (historique de navigation, cookies, messages sur les réseaux sociaux).</li>
+          <li><strong>Géolocalisation</strong> : la position géographique, déterminée grâce au GPS des smartphones ou à l'adresse IP des ordinateurs.</li>
+          <li><strong>Identification</strong> : le processus qui permet de déterminer l'identité d'une personne.</li>
+          <li><strong>Authentification</strong> : le processus qui permet d'autoriser des accès à des ressources informatiques.</li>
+          <li><strong>Propriété intellectuelle</strong> : les droits qui protègent les créations (inventions, œuvres littéraires et artistiques, logiciels).</li>
+        </ul>
+        <p>Pour se protéger, on <strong>protège ses données personnelles</strong> (ne rien donner à des inconnus, des mots de passe forts et différents pour chaque compte, l'authentification à deux facteurs), on <strong>gère ses traces numériques</strong> (cookies, paramètres de confidentialité des réseaux sociaux) et on <strong>respecte la propriété intellectuelle</strong> (pas de copie illégale, toujours citer ses sources). <a href="/4eme/sequence-1/activite-2/">Utilisée dans l'activité 2.</a></p>
+        <p class="legende">Fiche complète et vidéo sur le nuage apps.education : <a href="https://nuage01.apps.education.fr/index.php/s/4Xf3zgK2MDmLB2H" target="_blank" rel="noopener noreferrer">fiche OST1l<span class="sr-only"> (PDF, nouvel onglet)</span></a>, <a href="https://nuage01.apps.education.fr/index.php/s/BXgri5HxFaGc3R8" target="_blank" rel="noopener noreferrer">vidéo OST1l<span class="sr-only"> (nouvel onglet)</span></a>.</p>
+      </div>
+
+      <!-- ══════════ OST1m ══════════ -->
+      <div class="section-bloc" id="ost1m">
+        <h3>OST1m — Cyberviolence : usurpation d'identité, usage détourné</h3>
+        <p>Sur Internet et les réseaux sociaux, on peut être confronté à la cyberviolence. Elle prend plusieurs formes :</p>
+        <ul>
+          <li><strong>Cyberviolence</strong> : des actes malveillants commis par le biais des technologies numériques (insultes, menaces, harcèlement, diffusion de photos ou vidéos privées).</li>
+          <li><strong>Usurpation d'identité</strong> : l'utilisation de l'identité d'une autre personne, sans son consentement, pour commettre des actes malveillants.</li>
+          <li><strong>Usage détourné</strong> : l'utilisation d'une image ou d'une information à des fins malveillantes, sans l'autorisation de la personne concernée.</li>
+        </ul>
+        <p>Pour s'en protéger : ne pas répondre aux messages haineux, conserver les preuves (messages, captures d'écran), en parler à un adulte de confiance, signaler aux plateformes et aux autorités. <a href="/4eme/sequence-1/activite-2/">Utilisée dans l'activité 2.</a></p>
+        <p class="legende">Fiche complète et vidéo sur le nuage apps.education : <a href="https://nuage01.apps.education.fr/index.php/s/PzrdM7WTjLjPbEb" target="_blank" rel="noopener noreferrer">fiche OST1m<span class="sr-only"> (PDF, nouvel onglet)</span></a>, <a href="https://nuage01.apps.education.fr/index.php/s/T6oDKxCt6rjxy5q" target="_blank" rel="noopener noreferrer">vidéo OST1m<span class="sr-only"> (nouvel onglet)</span></a>.</p>
+      </div>
+
     </div>
   </ActivitySection>
 </ClassLayout>

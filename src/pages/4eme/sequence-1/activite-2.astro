@@ -2,6 +2,7 @@
 import ClassLayout from '../../../layouts/ClassLayout.astro';
 import ActivitySection from '../../../components/ActivitySection.astro';
 import BackButton from '../../../components/BackButton.astro';
+import '../../../styles/fiche-activite.css';
 
 const level = "4eme";
 
@@ -16,10 +17,10 @@ const documents = [
 <ClassLayout title="Activité 2 - Séquence 1 - 4ème" level={level}>
   <BackButton href={`/${level}/sequence-1/`} />
   <h1>Activité 2 - Le numérique au quotidien, savoir l’utiliser sans danger</h1>
-  
+
   <ActivitySection
     title="Le numérique au quotidien, savoir l’utiliser sans danger"
-    description="Dans cette première séquence, nous découvrons l'utilisation de  l’IA Générative comme assistant personnel."
+    description="Durée : 1h30 — Internet, assistants IA, objets connectés : que se passe-t-il réellement lorsqu'on accepte des cookies, qu'on partage une requête vocale ou qu'on copie une réponse d'IA sans vérifier ?"
     documents={documents}
     activityNumber={2}
     totalActivities={3}
@@ -27,46 +28,93 @@ const documents = [
     sequenceLabel="Séquence 1 — L'Intelligence Artificielle"
     retenir={{
       definitions: [
-        { term: "Cybersécurité", def: "Ensemble des pratiques et outils pour protéger les systèmes informatiques et les données contre les attaques." },
-        { term: "Hameçonnage (phishing)", def: "Tentative d'escroquerie par e-mail ou SMS imitant un organisme officiel pour voler des identifiants." },
-        { term: "RGPD", def: "Règlement Général sur la Protection des Données : loi européenne protégeant la vie privée des utilisateurs." },
+        { term: "Cybersécurité", def: "Pratique qui consiste à protéger les systèmes, les réseaux et les programmes contre les attaques numériques, et à garantir la sécurité de nos données (fiche OST1l)." },
+        { term: "Traces numériques", def: "Informations laissées sur Internet, comme l'historique de navigation, les cookies ou les messages sur les réseaux sociaux (fiche OST1l)." },
+        { term: "Identification / authentification", def: "L'identification détermine l'identité d'une personne ; l'authentification autorise l'accès à des ressources informatiques (fiche OST1l)." },
+        { term: "Cyberviolence", def: "Actes malveillants commis par le biais des technologies numériques : insultes, menaces, harcèlement, diffusion de photos ou vidéos privées (fiche OST1m)." },
       ],
       points: [
-        "Ne jamais partager ses mots de passe, même à des amis.",
-        "Vérifier l'URL avant de cliquer : un faux site peut être quasi identique à l'original.",
-        "Tes données personnelles t'appartiennent : tu as le droit de les consulter, corriger et supprimer.",
+        "Pour se protéger : protéger ses données personnelles, gérer ses traces numériques et respecter la propriété intellectuelle.",
+        "Face à une cyberviolence : ne pas répondre, conserver les preuves, en parler à un adulte de confiance et signaler.",
+        "Une réponse d'IA se vérifie et se reformule avant d'être utilisée.",
       ],
     }}
   >
     <div class="activity-content">
-      <h3>Les risques du numérique au quotidien</h3>
-      <p>
-        Utiliser un smartphone, un ordinateur ou une tablette est devenu banal. Mais le monde numérique comporte des risques réels : vol de données personnelles, arnaques en ligne, cyberharcèlement, virus informatiques… Comprendre ces risques est la première étape pour se protéger efficacement.
-      </p>
 
-      <h3>L'hameçonnage (phishing) : reconnaître et éviter les pièges</h3>
-      <p>
-        L'<strong>hameçonnage</strong> est une technique d'escroquerie qui consiste à envoyer un faux e-mail ou SMS imitant un organisme officiel (banque, CAF, Amazon, impôts…) pour vous inciter à cliquer sur un lien et saisir vos identifiants. Pour vous protéger :
-      </p>
-      <ul>
-        <li>Vérifier toujours l'adresse e-mail de l'expéditeur (un vrai organisme n'utilise pas Gmail ou Yahoo).</li>
-        <li>Ne jamais cliquer sur un lien suspect : allez directement sur le site officiel.</li>
-        <li>Vérifier que l'URL commence par <strong>https://</strong> et que le nom de domaine est exact.</li>
-        <li>En cas de doute, ne rien saisir et contacter directement l'organisme.</li>
-      </ul>
+      <!-- ══════════ COMPÉTENCES ══════════ -->
+      <div class="competences-box">
+        <span class="competences-titre">Compétences travaillées</span>
+        <span class="competence-tag">T2 — Usages et impacts sociétaux du numérique</span>
+        <span class="competence-tag">OST14 — Usage raisonné des objets communicants</span>
+        <span class="competence-tag">OST1l — Cybersécurité</span>
+        <span class="competence-tag">OST1m — Cyberviolence</span>
+      </div>
 
-      <h3>Protéger ses données personnelles — le RGPD</h3>
-      <p>
-        Le <strong>RGPD</strong> (Règlement Général sur la Protection des Données) est une loi européenne qui protège la vie privée des utilisateurs. Elle oblige les entreprises à demander votre consentement avant de collecter vos données, et vous donne le droit de les consulter, corriger ou supprimer. Ne partagez jamais : vos mots de passe, votre adresse, votre numéro de téléphone ou vos photos à des inconnus en ligne.
-      </p>
+      <!-- ══════════ OBJECTIF ══════════ -->
+      <div class="section-bloc objectif">
+        <h3>🎯 Objectif</h3>
+        <p>Dans cette activité, tu repères les risques liés à trois usages du quotidien : <strong>Internet</strong>, les <strong>IA génératives</strong> et les <strong>objets communicants</strong>, puis tu apprends les règles qui permettent de s'en protéger.</p>
+        <div class="problematique-box">
+          <strong>Situation :</strong> que se passe-t-il réellement lorsqu'on accepte des cookies, quand on partage une requête vocale, ou quand on copie une réponse d'IA sans vérifier ?
+        </div>
+      </div>
 
-      <h3>Bonnes pratiques numériques</h3>
-      <ul>
-        <li>Utiliser des mots de passe longs et différents pour chaque compte.</li>
-        <li>Activer la double authentification (code envoyé par SMS en plus du mot de passe).</li>
-        <li>Mettre à jour régulièrement ses logiciels et antivirus.</li>
-        <li>Signaler tout contenu choquant ou harcèlement à un adulte de confiance.</li>
-      </ul>
+      <!-- ══════════ 1. TROIS DIMENSIONS ══════════ -->
+      <div class="section-bloc">
+        <h3>📡 IA générative et objets communicants</h3>
+        <p>Pour les premières questions, tu dois reconnaître deux familles d'outils. Une <strong>IA générative</strong>, vue dans l'<a href="/4eme/sequence-1/activite-1/">activité 1</a>, produit un contenu nouveau à partir d'une demande. Un <strong>objet communicant</strong> échange des informations avec d'autres appareils ou avec un réseau (Wi-Fi, Bluetooth, Internet).</p>
+        <div class="exemple-box">
+          <strong>Exemple :</strong> un thermomètre de cuisine classique affiche la température, et c'est tout. Un thermostat connecté envoie la température à une application et reçoit des ordres depuis un smartphone : il communique.
+        </div>
+        <p class="section-info">Pour chaque outil de ta fiche, demande-toi : <strong>crée-t-il un contenu nouveau à partir de ma demande ?</strong> Pour chaque objet : <strong>envoie-t-il ou reçoit-il des informations ?</strong></p>
+      </div>
+
+      <!-- ══════════ 2. TRACES ══════════ -->
+      <div class="section-bloc">
+        <h3>👣 Les traces que tu laisses</h3>
+        <p>D'après la fiche <a href="/4eme/sequence-1/activite-3/#ost1l">OST1l</a>, quand on navigue sur Internet, on laisse des <strong>traces numériques</strong> : historique de navigation, recherches effectuées, messages, <strong>géolocalisation</strong> (position donnée par le GPS d'un smartphone ou l'adresse IP d'un ordinateur). Les <strong>cookies</strong> en font partie : c'est grâce à eux qu'un site te « reconnaît » quand tu reviens.</p>
+        <p>Mises bout à bout, ces traces dessinent ton <strong>identité numérique</strong> : tape le nom d'une personne dans un moteur de recherche, et tout ce qui apparaît fait partie de son image sur Internet.</p>
+        <div class="exemple-box">
+          <strong>Exemple, hors du numérique :</strong> à l'entrée d'un concert, tu donnes ton nom : c'est l'<strong>identification</strong>. Tu montres ensuite ton billet pour prouver que tu as le droit d'entrer : c'est l'<strong>authentification</strong>. Sur un compte en ligne, le mot de passe joue le rôle du billet.
+        </div>
+        <p>Pour aller plus loin, regarde la <a href="https://nuage01.apps.education.fr/index.php/s/BXgri5HxFaGc3R8" target="_blank" rel="noopener noreferrer">vidéo sur la cybersécurité<span class="sr-only"> (vidéo, nouvel onglet)</span></a> indiquée sur ta fiche.</p>
+      </div>
+
+      <!-- ══════════ 3. CYBERVIOLENCE ══════════ -->
+      <div class="section-bloc">
+        <h3>🛑 Reconnaître la cyberviolence</h3>
+        <p>La fiche <a href="/4eme/sequence-1/activite-3/#ost1m">OST1m</a> distingue plusieurs formes de cyberviolence :</p>
+        <ul>
+          <li>les <strong>actes malveillants</strong> commis avec le numérique : insultes, menaces, harcèlement, diffusion de photos ou de vidéos privées ;</li>
+          <li>l'<strong>usurpation d'identité</strong> : se servir de l'identité d'une autre personne, sans son accord, pour nuire ;</li>
+          <li>l'<strong>usage détourné</strong> : utiliser une image ou une information à des fins malveillantes, sans l'autorisation de la personne.</li>
+        </ul>
+        <p>Si tu en es victime ou témoin : ne réponds pas, garde les preuves (captures d'écran), parles-en à un adulte de confiance et signale-le à la plateforme. Le <strong>3018</strong> est le numéro national, gratuit et anonyme, contre le cyberharcèlement.</p>
+        <p>La <a href="https://nuage01.apps.education.fr/index.php/s/T6oDKxCt6rjxy5q" target="_blank" rel="noopener noreferrer">vidéo sur la cyberviolence<span class="sr-only"> (vidéo, nouvel onglet)</span></a> de ta fiche reprend ces notions.</p>
+      </div>
+
+      <!-- ══════════ 4. CONSEILLER ══════════ -->
+      <div class="section-bloc">
+        <h3>🛡️ Conseiller un camarade</h3>
+        <p>Pour les niveaux 3 et 4, tu mets ces connaissances en pratique. La fiche OST1l regroupe les bons réflexes en trois familles : <strong>protéger ses données personnelles</strong>, <strong>gérer ses traces numériques</strong> et <strong>respecter la propriété intellectuelle</strong>.</p>
+        <p>Les objets connectés ont presque tous des <strong>paramètres de confidentialité</strong> : ils permettent de choisir ce que l'objet a le droit de capter, de conserver et de partager.</p>
+        <div class="exemple-box">
+          <strong>Exemple :</strong> l'appareil photo d'un smartphone peut enregistrer le lieu exact de chaque photo. Si l'on publie ces photos, on publie aussi l'endroit où l'on était. Un réglage permet de désactiver cet enregistrement.
+        </div>
+        <p class="section-info">Pour chaque proposition de ta fiche, demande-toi : <strong>protège-t-elle mes données et mes comptes, ou les expose-t-elle ?</strong> Pour l'enceinte connectée, lis la ressource « Que Choisir » de ta fiche, et le <a href="https://www.cybermalveillance.gouv.fr/medias/2019/11/250328_GuideFamilles_SCREEN.pdf" target="_blank" rel="noopener noreferrer">guide Cybermalveillance pour les familles<span class="sr-only"> (PDF, nouvel onglet)</span></a> pour les bons usages en général.</p>
+      </div>
+
+      <!-- ══════════ 5. ANALYSER ══════════ -->
+      <div class="section-bloc">
+        <h3>🔎 Analyser une situation à risque</h3>
+        <p>Pour analyser un scénario, traite chaque cas séparément et pose-toi toujours les mêmes questions : <strong>quelle information est en jeu ?</strong> <strong>qui peut y accéder ou l'utiliser ?</strong> <strong>quelles conséquences pour l'élève ou pour les autres ?</strong> Puis cherche dans les fiches la règle qui permet d'éviter le problème.</p>
+        <div class="exemple-box">
+          <strong>Exemple, dans une autre situation :</strong> un élève publie une photo de classe sans demander l'accord de ses camarades. L'information en jeu, c'est leur image ; n'importe qui peut la copier ; elle peut être détournée. La bonne pratique : demander l'autorisation avant de publier.
+        </div>
+        <p class="section-info">Pour ta synthèse, réutilise le vocabulaire des fiches : objet communicant, traces numériques, données personnelles, authentification, cyberviolence, vérifier une réponse d'IA.</p>
+      </div>
+
     </div>
   </ActivitySection>
 </ClassLayout>

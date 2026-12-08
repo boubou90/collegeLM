@@ -2,13 +2,22 @@
 import ClassLayout from '../../../layouts/ClassLayout.astro';
 import ActivitySection from '../../../components/ActivitySection.astro';
 import BackButton from '../../../components/BackButton.astro';
+import '../../../styles/fiche-activite.css';
 
 const level = "4eme";
 
 const documents = [
   {
-    title: "Analyser les flux et conversions d’énergie dans une chaîne d’énergie.",
+    title: "Comment l'énergie est transformée dans une maison domotique ?",
     pdfUrl: "/documents/4eme/sequence-5/4ème - Séquence 5-Activité 3 - Maison domotique - Constituant de la chaine d_énergie et leur fonctions - transformation d_énergie.pdf"
+  },
+  {
+    title: "Fiche de connaissances SFC1a — Les différentes formes d'énergie",
+    pdfUrl: "/documents/4eme/sequence-5/SFC1a-les-differentes-formes-denergie-_-electrique-cinetique-potentielle-thermique-lumineuse-rayonnement.pdf"
+  },
+  {
+    title: "Fiche de connaissances SFC1b — Les conversions d'énergie",
+    pdfUrl: "/documents/4eme/sequence-5/SFC1b-les-conversions-denergie-des-constituants-suivants-_-moteur-electrique-lampe-radiateur-generatrice-verin.pdf"
   }
 ];
 ---
@@ -16,11 +25,11 @@ const documents = [
 <ClassLayout title="Activité 3 - Séquence 5 - 4ème" level={level}>
   <BackButton href={`/${level}/sequence-5/`} />
 
-  <h1>Activité 3 - Quelles sont les énergies utilisées ? Quels constituants permettent de convertir l’énergie ?</h1>
-  
+  <h1>Activité 3 - Quelles sont les énergies utilisées ? Quels constituants permettent de convertir l'énergie ?</h1>
+
   <ActivitySection
-    title="Analyser les flux et conversions d’énergie dans une chaîne d’énergie."
-    description="Mila est restée à l’intérieur. Elle entend les volets s’ouvrir tout seuls. En s’approchant, elle voit les lames s’enrouler lentement.. Elle s’exclame : Trop cool !"
+    title="Analyser les flux et conversions d'énergie dans une chaîne d'énergie"
+    description="Durée : 1h — Mila est restée à l'intérieur. Elle entend les volets s'ouvrir tout seuls. En s'approchant, elle voit les lames s'enrouler lentement. Elle s'exclame : « Trop cool ! Mais d'où vient cette force qui fait bouger les volets ? Et pourquoi ça ne marche pas quand il n'y a plus d'électricité ? »"
     documents={documents}
     activityNumber={3}
     totalActivities={5}
@@ -28,44 +37,77 @@ const documents = [
     sequenceLabel="Séquence 5 — Maison connectée — Structure et fonctionnement"
     retenir={{
       definitions: [
-        { term: "Chaîne d'énergie", def: "Succession de blocs qui permettent d'alimenter, distribuer, convertir et transmettre l'énergie jusqu'à l'effecteur." },
-        { term: "Convertir", def: "Transformer la nature de l'énergie : électrique → mécanique (moteur), électrique → lumineuse (LED), etc." },
-        { term: "Transmettre", def: "Acheminer l'énergie mécanique jusqu'à l'effecteur en l'adaptant (réducteur, courroie, engrenage…)." },
+        { term: "Énergie", def: "Ce qui permet de réaliser une action : produire un mouvement, modifier une température, éclairer… (fiche SFC1a)." },
+        { term: "Conversion d'énergie", def: "L'énergie ne peut être ni créée ni détruite : elle ne peut que se transformer d'une forme en une autre (fiche SFC1b)." },
+        { term: "Pertes d'énergie", def: "Énergies produites pendant une conversion mais qui ne sont pas utiles au fonctionnement de l'objet, souvent de la chaleur (fiche SFC1b)." },
       ],
       points: [
-        "ACTE = Alimenter → (Commander) → Distribuer → Convertir → Transmettre.",
-        "Dans une maison : réseau électrique = Alimenter ; disjoncteur = Distribuer ; moteur volet = Convertir ; mécanisme volet = Transmettre.",
-        "Identifier les conversions d'énergie pour chaque équipement : volet, convecteur, ampoule LED…",
+        "Un objet technique convertit généralement une forme d'énergie en une autre pour réaliser une action.",
+        "Pour expliquer une conversion : identifier l'énergie qui alimente l'objet, les éléments qui la convertissent, puis les énergies obtenues, en repérant les pertes.",
+        "L'énergie cinétique, celle d'un objet en mouvement, est parfois appelée « énergie mécanique » par abus de langage.",
       ],
     }}
   >
     <div class="activity-content">
-      <h3>Les volets de Mila : la chaîne d'énergie en action</h3>
-      <p>
-        Mila voit les volets s'ouvrir tout seuls. Derrière ce mouvement, il y a une <strong>chaîne d'énergie</strong> complète qui transforme l'énergie électrique du réseau en mouvement mécanique des lames. La chaîne d'énergie suit toujours le même schéma : <strong>Alimenter → Distribuer → Convertir → Transmettre</strong>.
-      </p>
 
-      <h3>La chaîne d'énergie du volet roulant électrique</h3>
-      <ul>
-        <li><strong>Alimenter</strong> : le réseau électrique 230 V fournit l'énergie nécessaire au fonctionnement du moteur.</li>
-        <li><strong>Distribuer</strong> : le disjoncteur et le relais commandé par la domotique distribuent ou coupent l'énergie vers le moteur.</li>
-        <li><strong>Convertir</strong> : le moteur électrique (tubulaire, situé dans le tube d'enroulement) convertit l'énergie électrique en énergie mécanique de rotation.</li>
-        <li><strong>Transmettre</strong> : le mécanisme d'enroulement transmet la rotation du moteur au tablier du volet, qui monte ou descend.</li>
-      </ul>
+      <!-- ══════════ COMPÉTENCES ══════════ -->
+      <div class="competences-box">
+        <span class="competences-titre">Compétences travaillées</span>
+        <span class="competence-tag">SFC11 — Constituants de la chaîne d'énergie et leurs fonctions</span>
+        <span class="competence-tag">SFC12 — Transformations et flux d'énergie</span>
+        <span class="competence-tag">SFC1a — Les formes d'énergie</span>
+        <span class="competence-tag">SFC1b — Les conversions d'énergie</span>
+      </div>
 
-      <h3>Les conversions d'énergie dans la maison domotique</h3>
-      <p>
-        Dans une maison connectée, plusieurs conversions d'énergie coexistent :
-      </p>
-      <ul>
-        <li>Ampoule LED : électrique → lumineuse (+ un peu de thermique).</li>
-        <li>Radiateur : électrique → thermique (effet Joule).</li>
-        <li>Moteur de volet : électrique → mécanique (rotation).</li>
-        <li>Panneau solaire (si présent) : lumineuse → électrique.</li>
-      </ul>
-      <p>
-        La chaîne d'information commande la chaîne d'énergie : sans l'ordre du microcontrôleur domotique, le moteur du volet ne démarrerait jamais.
-      </p>
+      <!-- ══════════ OBJECTIF ══════════ -->
+      <div class="section-bloc objectif">
+        <h3>🎯 Objectif</h3>
+        <p>Dans cette activité, tu vas reconnaître les <strong>formes d'énergie</strong>, comprendre comment certains constituants les <strong>convertissent</strong>, puis suivre le trajet de l'énergie dans la maquette de maison domotique.</p>
+        <div class="problematique-box">
+          <strong>Problématique :</strong> comment l'énergie est-elle transformée dans une maison domotique ? D'où vient l'énergie qui fait bouger les volets ?
+        </div>
+      </div>
+
+      <!-- ══════════ 1. FORMES D'ÉNERGIE ══════════ -->
+      <div class="section-bloc">
+        <h3>⚡ Reconnaître une forme d'énergie</h3>
+        <p>Pour la première question, tu regardes la vidéo indiquée sur ta fiche. L'<strong>énergie</strong>, c'est ce qui permet de réaliser une action : se déplacer, chauffer, éclairer… Elle se présente sous plusieurs <strong>formes</strong>, que l'on reconnaît à ce qu'elles permettent de faire ou à ce qui les contient.</p>
+        <p class="section-info">Pendant la vidéo, pour chaque forme citée, demande-toi : <strong>à quoi la reconnaît-on ?</strong> <strong>dans quel objet de la vie courante la rencontre-t-on ?</strong> La fiche <a href="/4eme/sequence-5/activite-5/#sfc1a">SFC1a</a> t'aide à vérifier tes réponses.</p>
+      </div>
+
+      <!-- ══════════ 2. CONVERSIONS ══════════ -->
+      <div class="section-bloc">
+        <h3>🔄 Convertir l'énergie</h3>
+        <p>Pour les questions 2 et 3, tu lis le document sur les convertisseurs d'énergie, puis tu complètes le tableau. La fiche <a href="/4eme/sequence-5/activite-5/#sfc1b">SFC1b</a> rappelle que l'énergie ne peut être ni créée ni détruite : elle se <strong>transforme</strong> d'une forme en une autre. C'est une <strong>conversion d'énergie</strong>. Une conversion n'est jamais parfaite : une partie de l'énergie devient une forme inutile pour l'objet, ce sont les <strong>pertes</strong>.</p>
+        <div class="chaine">
+          <div class="chaine-etape"><strong>Énergie d'entrée</strong><br><span>ce qui alimente le constituant</span></div>
+          <div class="chaine-fleche" aria-hidden="true">→</div>
+          <div class="chaine-etape"><strong>Constituant</strong><br><span>il convertit l'énergie</span></div>
+          <div class="chaine-fleche" aria-hidden="true">→</div>
+          <div class="chaine-etape"><strong>Énergie de sortie</strong><br><span>l'énergie utile… et les pertes</span></div>
+        </div>
+        <div class="exemple-box">
+          <strong>Exemple, à vélo :</strong> en haut d'une côte, le cycliste possède une réserve d'énergie due à sa hauteur. Dans la descente, elle se transforme en énergie de mouvement : il prend de la vitesse sans pédaler. Quand il freine, les patins et la jante chauffent : une partie de l'énergie devient de la chaleur, inutile pour avancer.
+        </div>
+        <p class="section-info">Pour chaque ligne du tableau, demande-toi : <strong>qu'est-ce qui fait fonctionner ce constituant ?</strong> <strong>qu'est-ce qu'il produit d'utile ?</strong> Attention, comme le signale ta fiche : l'énergie cinétique est appelée « énergie mécanique » dans le document, par abus de langage.</p>
+      </div>
+
+      <!-- ══════════ 3. LA MAQUETTE ══════════ -->
+      <div class="section-bloc">
+        <h3>🏠 Suivre l'énergie dans la maquette</h3>
+        <p>Pour les niveaux 3 et 4, tu observes la maquette de maison domotique de la salle. Ta fiche donne la liste de son matériel : cartes micro:bit, carte Bit Maker V2, capteurs Grove, module LED et servomoteurs. Ces éléments n'ont pas tous le même rôle : certains servent à recueillir ou à traiter des informations (<a href="/4eme/sequence-5/activite-2/">activité 2</a>), d'autres transforment l'énergie pour produire un effet.</p>
+        <p>Pour analyser un système, on remonte le trajet de l'énergie à partir de l'effet observé :</p>
+        <div class="chaine">
+          <div class="chaine-etape"><strong>1. L'effet</strong><br><span>qu'est-ce qui bouge, chauffe ou éclaire ?</span></div>
+          <div class="chaine-fleche" aria-hidden="true">→</div>
+          <div class="chaine-etape"><strong>2. Le constituant</strong><br><span>quel élément produit cet effet ?</span></div>
+          <div class="chaine-fleche" aria-hidden="true">→</div>
+          <div class="chaine-etape"><strong>3. La source</strong><br><span>d'où vient l'énergie qu'il reçoit ?</span></div>
+        </div>
+        <p class="section-info">Observe ce qui se passe quand on actionne un volet ou la porte, puis repère d'où part le mouvement. Relis aussi la question de Mila : pourquoi tout s'arrête-t-il sans électricité ? Pour l'ajout d'un chauffage, cherche parmi les constituants de la fiche <a href="/4eme/sequence-5/activite-5/#sfc1b">SFC1b</a> celui qui produit l'effet voulu.</p>
+        <p class="section-info">Pour ta synthèse, réutilise le vocabulaire des fiches <a href="/4eme/sequence-5/activite-5/#sfc1a">SFC1a</a> et <a href="/4eme/sequence-5/activite-5/#sfc1b">SFC1b</a> : forme d'énergie, conversion, énergie d'entrée, énergie de sortie, pertes.</p>
+      </div>
+
     </div>
   </ActivitySection>
 </ClassLayout>

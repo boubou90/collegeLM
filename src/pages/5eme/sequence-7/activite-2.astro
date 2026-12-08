@@ -2,10 +2,11 @@
 import ClassLayout from '../../../layouts/ClassLayout.astro';
 import ActivitySection from '../../../components/ActivitySection.astro';
 import BackButton from '../../../components/BackButton.astro';
+import '../../../styles/fiche-activite.css';
 
 const documents = [
   {
-    title: " Identifier les différentes formes d’énergies « Reconnaître les différentes formes d’énergie ",
+    title: "Identifier les différentes formes d’énergies « Reconnaître les différentes formes d’énergie »",
     pdfUrl: "/documents/5eme/sequence-7/activite-1/Identifier-les-differentes-formes-d-energies.pdf"
   }
 ];
@@ -13,11 +14,11 @@ const documents = [
 
 <ClassLayout title="Activité 2 - Séquence 7 - 5ème" level="5eme">
   <BackButton href="/5eme/sequence-7/" />
-  <h1>Activité 2 - Identifier les différentes formes d’énergies « Reconnaître les différentes formes d’énergie </h1>
-  
+  <h1>Activité 2 - Identifier les différentes formes d’énergies « Reconnaître les différentes formes d’énergie »</h1>
+
   <ActivitySection
-    title=" Identifier les différentes formes d’énergies « Reconnaître les différentes formes d’énergie "
-    description=": Cette activité consiste à tester un panneau solaire à l’aide d’une Micro:bit pour mettre en évidence la conversion d’énergie et les différentes formes d’énergies."
+    title="Identifier les différentes formes d’énergies « Reconnaître les différentes formes d’énergie »"
+    description="Durée : 1h00 — Cette activité consiste à reconnaître les différentes formes d’énergie, à indiquer les énergies en entrée et en sortie de quelques constituants, puis à tester un panneau solaire à l’aide d’une carte micro:bit pour mettre en évidence la conversion d’énergie."
     documents={documents}
     activityNumber={2}
     totalActivities={4}
@@ -25,43 +26,109 @@ const documents = [
     sequenceLabel="Séquence 7 — Énergie et habitat"
     retenir={{
       definitions: [
-        { term: "Énergie solaire", def: "Énergie rayonnée par le Soleil sous forme lumineuse et thermique, captée par des panneaux PV ou thermiques." },
-        { term: "Énergie éolienne", def: "Énergie cinétique du vent convertie en énergie électrique par une éolienne." },
-        { term: "Conservation de l'énergie", def: "Principe physique : l'énergie ne se crée pas, ne se détruit pas, elle se transforme d'une forme en une autre." },
+        { term: "Énergie cinétique", def: "Énergie que possède un objet en mouvement." },
+        { term: "Énergie potentielle", def: "Réserve d'énergie stockée dans un objet immobile, prête à être libérée quand cet objet bouge ou change de position." },
+        { term: "Conversion d'énergie", def: "Un constituant reçoit de l'énergie sous une forme (énergie d'entrée) et la restitue sous une autre forme (énergie de sortie)." },
       ],
       points: [
-        "L'énergie se transforme à chaque maillon de la chaîne, avec des pertes (chaleur, bruit…) → rendement < 100%.",
-        "Formes d'énergie : solaire, éolienne, hydraulique, chimique (pile), électrique, thermique, mécanique.",
-        "Identifier la forme d'énergie à chaque étape de la chaîne d'énergie.",
+        "Les différentes formes d'énergie étudiées : électrique, cinétique, potentielle, thermique, lumineuse (connaissance SFC1a).",
+        "L'énergie ne se crée pas et ne disparaît pas : elle se transforme d'une forme en une autre.",
+        "Pour décrire un constituant, on indique la nature de l'énergie qu'il reçoit en entrée et celle qu'il fournit en sortie (compétence SFC13).",
       ],
     }}
   >
     <div class="activity-content">
-      <h3>Les formes d'énergie</h3>
-      <p>L'énergie peut exister sous plusieurs formes. Le <strong>principe de conservation de l'énergie</strong> (loi de la thermodynamique) stipule que l'énergie ne se crée pas et ne se détruit pas : elle se <strong>transforme</strong> d'une forme en une autre. À chaque transformation, une partie de l'énergie est "perdue" sous forme de chaleur ou de vibrations (rendement &lt; 100%).</p>
 
-      <h3>Les 7 formes d'énergie</h3>
-      <ul>
-        <li><strong>Énergie électrique</strong> : déplacement d'électrons dans un conducteur (réseau EDF, pile, batterie).</li>
-        <li><strong>Énergie lumineuse</strong> : rayonnement électromagnétique (soleil, LED, ampoule).</li>
-        <li><strong>Énergie thermique (chaleur)</strong> : agitation des molécules (chauffage, frottement).</li>
-        <li><strong>Énergie mécanique</strong> : mouvement d'un objet (roue qui tourne, vent, eau qui coule).</li>
-        <li><strong>Énergie chimique</strong> : stockée dans les liaisons chimiques (pile, batterie, carburant, aliments).</li>
-        <li><strong>Énergie sonore</strong> : vibration de la matière (haut-parleur, explosion).</li>
-        <li><strong>Énergie nucléaire</strong> : stockée dans le noyau des atomes (centrale nucléaire).</li>
-      </ul>
+      <!-- ══════════ COMPÉTENCES ══════════ -->
+      <div class="competences-box">
+        <span class="competences-titre">Compétences travaillées</span>
+        <span class="competence-tag">SFC13 — Énergies en entrée et en sortie des constituants</span>
+        <span class="competence-tag">SFC1a — Les formes d'énergie</span>
+        <span class="competence-tag">SFC1b — Les conversions d'énergie</span>
+      </div>
 
-      <h3>Les conversions d'énergie dans un habitat</h3>
-      <ul>
-        <li><strong>Panneau solaire PV</strong> : énergie lumineuse → énergie électrique.</li>
-        <li><strong>Chauffe-eau électrique</strong> : énergie électrique → énergie thermique.</li>
-        <li><strong>Ampoule LED</strong> : énergie électrique → énergie lumineuse (+ un peu de thermique).</li>
-        <li><strong>Chaudière à gaz</strong> : énergie chimique → énergie thermique.</li>
-        <li><strong>Moteur électrique (pompe, ventilateur)</strong> : énergie électrique → énergie mécanique.</li>
-      </ul>
+      <!-- ══════════ OBJECTIF ══════════ -->
+      <div class="section-bloc objectif">
+        <h3>🎯 Objectif</h3>
+        <p>Dans cette activité, tu apprends à <strong>reconnaître les formes d'énergie</strong>, puis à dire quelle énergie <strong>entre</strong> dans un constituant et quelle énergie en <strong>sort</strong>. Tu mets ensuite en évidence une conversion d'énergie par une manipulation.</p>
+        <div class="problematique-box">
+          <strong>Situation :</strong> cette habitation n'a pas d'énergie électrique pour allumer ses lumières.
+        </div>
+      </div>
 
-      <h3>Expérience avec le panneau solaire et la Micro:bit</h3>
-      <p>En connectant un panneau solaire à une <strong>carte Micro:bit</strong>, on peut mesurer la tension électrique produite en fonction de l'ensoleillement. Cette expérience illustre directement la conversion de l'énergie lumineuse en énergie électrique. Plus la lumière est intense, plus la tension mesurée est élevée : c'est le principe de l'effet photovoltaïque.</p>
+      <!-- ══════════ 1. FORMES D'ÉNERGIE ══════════ -->
+      <div class="section-bloc">
+        <h3>⚡ Les formes d'énergie</h3>
+        <p>Pour la première partie, par îlot, tu relies des formes d'énergie à des objets ou systèmes techniques. L'énergie existe sous plusieurs formes ; la connaissance SFC1a en retient cinq :</p>
+        <div class="notions-grille">
+          <div class="notion-carte">
+            <div class="notion-icone" aria-hidden="true">🔌</div>
+            <div class="notion-nom">Électrique</div>
+            <div class="notion-def">L'énergie transportée par un courant électrique, dans des fils.</div>
+          </div>
+          <div class="notion-carte">
+            <div class="notion-icone" aria-hidden="true">🏃</div>
+            <div class="notion-nom">Cinétique</div>
+            <div class="notion-def">L'énergie que possède un objet en mouvement.</div>
+          </div>
+          <div class="notion-carte">
+            <div class="notion-icone" aria-hidden="true">⛰️</div>
+            <div class="notion-nom">Potentielle</div>
+            <div class="notion-def">Une réserve d'énergie stockée dans un objet immobile, libérée quand il bouge ou change de position.</div>
+          </div>
+          <div class="notion-carte">
+            <div class="notion-icone" aria-hidden="true">🔥</div>
+            <div class="notion-nom">Thermique</div>
+            <div class="notion-def">L'énergie liée à la chaleur.</div>
+          </div>
+          <div class="notion-carte">
+            <div class="notion-icone" aria-hidden="true">🕯️</div>
+            <div class="notion-nom">Lumineuse</div>
+            <div class="notion-def">L'énergie transportée par la lumière.</div>
+          </div>
+        </div>
+        <div class="exemple-box">
+          <strong>Exemple :</strong> en haut d'un toboggan, un enfant immobile possède de l'énergie potentielle. Dès qu'il se laisse glisser, cette réserve se libère : il prend de la vitesse, il a de l'énergie cinétique.
+        </div>
+        <p class="section-info">Pour chaque objet, demande-toi : <strong>qu'est-ce qui le fait fonctionner ?</strong> <strong>D'où vient l'énergie qu'il reçoit ?</strong></p>
+      </div>
+
+      <!-- ══════════ 2. ENTRÉE / SORTIE ══════════ -->
+      <div class="section-bloc">
+        <h3>🔄 Énergie d'entrée, énergie de sortie</h3>
+        <p>Pour la deuxième partie, tu étudies des constituants. Un constituant <strong>reçoit</strong> de l'énergie sous une forme et la <strong>restitue</strong> sous une autre forme : il réalise une <strong>conversion d'énergie</strong>.</p>
+        <div class="chaine">
+          <div class="chaine-etape"><strong>Énergie d'entrée</strong><br><span>ce qu'on lui fournit pour qu'il fonctionne</span></div>
+          <div class="chaine-fleche" aria-hidden="true">→</div>
+          <div class="chaine-etape"><strong>Constituant</strong><br><span>il convertit l'énergie</span></div>
+          <div class="chaine-fleche" aria-hidden="true">→</div>
+          <div class="chaine-etape"><strong>Énergie de sortie</strong><br><span>l'effet que l'on attend de lui</span></div>
+        </div>
+        <p>L'aide de ta fiche utilise aussi deux mots : l'énergie <strong>mécanique</strong> regroupe l'énergie d'un mouvement et celle d'une position (cinétique et potentielle) ; l'énergie <strong>hydraulique</strong> est transportée par un liquide mis sous pression.</p>
+        <div class="exemple-box">
+          <strong>Exemple :</strong> quand tu freines à vélo, les patins frottent sur la jante. Le mouvement du vélo (énergie mécanique) est converti en chaleur (énergie thermique) : après un long freinage, la jante est chaude.
+        </div>
+        <p class="section-info">Pour chaque constituant, demande-toi : <strong>qu'est-ce que je dois lui fournir pour qu'il fonctionne ?</strong> puis <strong>qu'est-ce qu'il produit, à quoi sert-il ?</strong></p>
+      </div>
+
+      <!-- ══════════ 3. MANIPULATION ══════════ -->
+      <div class="section-bloc">
+        <h3>🔬 Mettre en évidence une conversion</h3>
+        <p>Pour les niveaux 3 et 4, tu manipules une carte <strong>micro:bit</strong> et un <strong>panneau solaire</strong> en suivant la fiche procédure indiquée sur ta fiche. Puis tu cherches à obtenir davantage d'électricité avec deux panneaux et un <strong>voltmètre</strong>.</p>
+        <p>Un <strong>voltmètre</strong> mesure une <strong>tension électrique</strong>, exprimée en <strong>volts (V)</strong>. Il permet de comparer deux montages avec des nombres plutôt qu'avec une impression.</p>
+        <p>Une manipulation sert à <strong>vérifier une idée</strong> : on change une seule chose à la fois, et on mesure ce que cela change.</p>
+        <div class="exemple-box">
+          <strong>Exemple :</strong> pour savoir si un engrais fait pousser une plante plus vite, on compare deux plantes identiques, à la même lumière et avec la même quantité d'eau ; seule l'une reçoit de l'engrais. On mesure ensuite leur hauteur.
+        </div>
+        <p class="section-info">Avant de manipuler, écris ta proposition, puis prévois comment la prouver : <strong>quelle valeur vas-tu mesurer, avec quel appareil, et à quoi vas-tu la comparer ?</strong></p>
+      </div>
+
+      <!-- ══════════ SYNTHÈSE ══════════ -->
+      <div class="section-bloc">
+        <h3>📝 Pour ta synthèse</h3>
+        <p>Réutilise le vocabulaire de l'activité : <strong>formes d'énergie</strong>, <strong>énergie d'entrée</strong>, <strong>énergie de sortie</strong>, <strong>conversion</strong>. Pense à revenir à la situation de départ : une habitation sans énergie électrique.</p>
+      </div>
+
     </div>
   </ActivitySection>
 </ClassLayout>
