@@ -20,11 +20,12 @@ interface Props {
     definitions?: RetenirDef[];
     points?: string[];
   };
-  /** LOT 7 (pilote) : sommaire « Dans cette activité », activé page par page. */
+  /** Sommaire « Dans cette activité » (LOT 7 pilote, LOT 8 généralisé) : actif par défaut sur les
+   *  activités ; `sommaire={false}` le désactive sur une page. Jamais sur les pages de SOMMAIRE_EXCLUS. */
   sommaire?: boolean;
 }
 
-const { title, description, documents = [], activityNumber, totalActivities, sequenceHref, sequenceLabel, retenir, sommaire = false } = Astro.props;
+const { title, description, documents = [], activityNumber, totalActivities, sequenceHref, sequenceLabel, retenir, sommaire = true } = Astro.props;
 
 // Accès rapide « Documents de l'activité » : affiché seulement si la section des documents est affichée
 // (même condition), pour ne jamais créer de lien sans cible.
@@ -152,17 +153,36 @@ let ficheDansContenu = false;
 const contenuTexte = contenu.replace(/<[^>]+>/g, '').trim();
 const ficheApresDescription = !!ficheHtml && !ficheDansContenu && contenuTexte.length > 0;
 
-// 4. LOT 7 (pilote) — sommaire « Dans cette activité ». Seulement sur les pages qui passent la prop
-//    `sommaire` : aucune autre page, en particulier aucune page historique protégée, n'est concernée.
-//    Il reprend les titres de rubriques (h3) déjà présents dans la page, hors titre du bloc Objectif,
-//    puis « Documents » et « Ce que je dois retenir » s'ils existent. Affiché à partir de 4 rubriques.
+// 4. Sommaire « Dans cette activité » (LOT 7 pilote, LOT 8 généralisé à toutes les activités).
+//    Il reprend les titres de rubriques (h3) déjà présents dans la page, hors bloc Objectif et hors titre
+//    « Objectif », sans doublon, puis « Documents » et « Ce que je dois retenir » s'ils existent.
+//    Affiché à partir de 4 rubriques. Exclusion absolue et explicite des 14 pages historiques protégées
+//    de 5ème (liste ci-dessous, contrôlée par tests/sommaire/exclusion.test.ts) : rendu strictement inchangé.
+const SOMMAIRE_EXCLUS = new Set([
+  '5eme/sequence-1/activite-1',
+  '5eme/sequence-1/activite-2',
+  '5eme/sequence-1/activite-3',
+  '5eme/sequence-2/activite-1',
+  '5eme/sequence-2/activite-2',
+  '5eme/sequence-2/activite-3',
+  '5eme/sequence-2/activite-4',
+  '5eme/sequence-3/activite-1',
+  '5eme/sequence-4/activite-1',
+  '5eme/sequence-5/activite-1',
+  '5eme/sequence-5/activite-2',
+  '5eme/sequence-6/activite-1',
+  '5eme/sequence-6/activite-2',
+  '5eme/sequence-6/activite-3',
+]);
+const pageActivite = m ? `${m[1]}/sequence-${m[2]}/activite-${m[3]}` : '';
+const sommaireActif = sommaire && !!pageActivite && !SOMMAIRE_EXCLUS.has(pageActivite);
 const SOMMAIRE_MIN_RUBRIQUES = 4;
 const RETENIR_ANCHOR = 'a-retenir';
 const aRetenir = !!retenir && !!(retenir.definitions?.length || retenir.points?.length);
 const decoder = (s: string) => s.replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;|&#160;/g, ' ').replace(/&amp;/g, '&');
 let sommaireHtml = '';
 let sommaireDansContenu = false;
-if (sommaire) {
+if (sommaireActif) {
   const obj = contenu.search(/<div class="section-bloc objectif"/);
   const objFin = obj >= 0 ? blocDiv(contenu, obj) : -1;
   const ids = new Set<string>();
@@ -171,7 +191,7 @@ if (sommaire) {
   const avecAncres = contenu.replace(/<h3\b([^>]*)>([\s\S]*?)<\/h3>/g, (balise, attrs: string, inner: string, pos: number) => {
     if (obj >= 0 && pos > obj && pos < objFin) return balise; // titre du bloc Objectif : déjà juste au-dessus
     const texte = decoder(inner.replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim().replace(/^[^\p{L}\p{N}]+/u, '');
-    if (!texte) return balise;
+    if (!texte || /^objectif/.test(normaliserTitre(texte))) return balise; // jamais « Objectif »
     let id = attrs.match(/\bid="([^"]+)"/)?.[1];
     if (!id) {
       const base = 'rubrique-' + (normaliserTitre(texte).replace(/ /g, '-').slice(0, 50) || 'sans-titre');
