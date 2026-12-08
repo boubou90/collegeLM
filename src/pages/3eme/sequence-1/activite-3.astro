@@ -5,12 +5,8 @@ import BackButton from '../../../components/BackButton.astro';
 
 const level = "3eme";
 
-const documents = [
-  {
-    title: "Étude de cas",
-    pdfUrl: "/documents/3eme/sequence-1/activite-3/etude-cas.pdf"
-  }
-];
+// Lot 4 : la carte « Étude de cas » pointait vers etude-cas.pdf, fichier jamais ajouté au dépôt (lien mort, 404) : retirée.
+const documents: { title: string; pdfUrl?: string }[] = [];
 ---
 
 <ClassLayout title="Activité 3 - Séquence 1 - 3ème" level={level}>

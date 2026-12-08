@@ -40,7 +40,7 @@ import { join } from 'node:path';
 const m = Astro.url.pathname.match(/^\/([345]eme)\/sequence-(\d+)\/activite-(\d+)\/?$/);
 const exists = (file: string) => existsSync(join(process.cwd(), file));
 // Ressources dont tous les documents sont introuvables : pas de lien tant qu'ils ne sont pas fournis.
-const RESOURCES_EXCLUDED = new Set(['/4eme/sequence-2/resources/']);
+const RESOURCES_EXCLUDED = new Set(['/4eme/sequence-2/resources/', '/3eme/sequence-1/resources/']);
 const shortTitle = (url: string, fallback: string) =>
   (seoMeta[url]?.title ?? fallback).replace(/\s+–\s+[345]ème$/, '');
 
