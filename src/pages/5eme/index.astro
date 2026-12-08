@@ -4,19 +4,13 @@ import ClassLayout from '../../layouts/ClassLayout.astro';
 import ResumeActivity from '../../components/ResumeActivity.astro';
 import ProgramPresentation from '../../components/ProgramPresentation.astro';
 import SequenceButtons from '../../components/SequenceButtons.astro';
+import { sequenceDescriptions } from '../../data/sequenceDescriptions';
 
 const level = "5eme";
 const programDescription = `Le programme de Technologie en classe de 5e au collège permet aux élèves de découvrir les objets techniques, leur fonctionnement, et les matériaux utilisés pour leur fabrication. Ils apprennent à analyser des objets, à identifier leurs fonctions et à comprendre les systèmes techniques qui les composent. L'accent est mis sur la démarche de projet, où les élèves doivent concevoir et fabriquer un prototype en suivant un cahier des charges, tout en apprenant à manipuler des matériaux et à utiliser des outils de transformation (découpe, collage, assemblage, etc.).
 
-Les élèves sont également sensibilisés aux enjeux écologiques et sociaux des objets techniques, en abordant des questions telles que l'impact environnemental des technologies et les questions liées à leur recyclage. Ils développent des compétences en représentation graphique, en communication technique et dans l'utilisation d'outils numériques pour concevoir et présenter des projets. Le programme inclut également des travaux pratiques et des projets, parfois axés sur la robotique, pour renforcer l'apprentissage par l'expérimentation.
-
-Séquence 1 : Exploiter le réseau informatique pour travailler
-Séquence 2 : Faire bon usage des outils numériques
-Séquence 3 : Comprendre l’évolution des objets et systèmes techniques (OST)
-Séquence 4 : La souris : son intéraction avec son environnement
-Séquence 5 : Choisir un OST en fonction de critères – Lampes
-Séquence 6 : Un défi énergétique en zone isolée (Alimenter un habitat en énergie)
-Séquence 7 : Le fonctionnement d’une station météo connectée`;
+Les élèves sont également sensibilisés aux enjeux écologiques et sociaux des objets techniques, en abordant des questions telles que l'impact environnemental des technologies et les questions liées à leur recyclage. Ils développent des compétences en représentation graphique, en communication technique et dans l'utilisation d'outils numériques pour concevoir et présenter des projets. Le programme inclut également des travaux pratiques et des projets, parfois axés sur la robotique, pour renforcer l'apprentissage par l'expérimentation.` + '\n\n' + sequenceDescriptions[level].map((s, i) => `Séquence ${i + 1} : ${s.title}`).join('\n');
+// Liste des séquences générée à partir des titres des cartes (src/data/sequenceDescriptions.ts) : elle reste identique aux cartes.
 ---
 
 <ClassLayout title="Cours Technologie 5ème — Réseaux, SketchUp, Objets Techniques" level={level} description="Cours de technologie en 5ème : réseaux informatiques, objets techniques et modélisation 3D avec SketchUp. Fiches et activités gratuites.">
@@ -66,7 +60,6 @@ Séquence 7 : Le fonctionnement d’une station météo connectée`;
           Les élèves créent des objets en 3D, apprennent à lire des plans techniques et
           comprennent les principes de la conception assistée par ordinateur (CAO).
         </p>
-        <p class="theme-unavailable">Thème du programme : aucune ressource de ce site ne le couvre pour l'instant.</p>
       </div>
       <div class="bg-white rounded-lg p-4 border border-blue-100">
         <h3 class="font-bold text-blue-700 mb-2"><Icon name="bulb" /> Programmation et automatismes</h3>
@@ -75,7 +68,6 @@ Séquence 7 : Le fonctionnement d’une station météo connectée`;
           des séquences simples, des boucles et des conditions pour contrôler des systèmes
           (robot, feu de signalisation, capteurs). Développement de la pensée logique.
         </p>
-        <p class="theme-unavailable">Thème du programme : aucune ressource de ce site ne le couvre pour l'instant.</p>
       </div>
     </div>
     <div class="mt-4 p-3 bg-blue-100 rounded-lg">
@@ -114,15 +106,6 @@ Séquence 7 : Le fonctionnement d’une station météo connectée`;
     border-radius: var(--radius-pill);
     background: var(--level-grad);
   }
-
-  .theme-unavailable {
-    margin-top: 0.5rem;
-    font-size: 0.8rem;
-    font-style: italic;
-    color: #475569;
-  }
-
-  /* Les cartes du programme restent sur fond blanc dans les deux thèmes : #475569 = 7,6:1 */
 
   /* ── LOT F, phase 2 : bloc « Programme officiel » (« Bureau d'études ») ──
      Le balisage (classes Tailwind) et les textes sont inchangés ; ces règles, ciblées sur #programme,

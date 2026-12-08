@@ -1,10 +1,21 @@
 ---
 import Icon from './Icon.astro'; // LOT F, phase 4 : icônes SVG de l'interface
 // Configuration
+// NEWSLETTER DÉSACTIVÉE PROVISOIREMENT : aucun service d'inscription n'est relié à ce formulaire.
+// Tant que NEWSLETTER_ACTIVE vaut false, ni la fenêtre, ni le formulaire, ni le script ne sont rendus :
+// aucune saisie, aucune adresse collectée ou transmise, aucun message de confirmation.
+// Réactivation : relier un vrai service dans inscrire() (script ci-dessous), puis passer NEWSLETTER_ACTIVE à true.
+const NEWSLETTER_ACTIVE = false;
 const delaySeconds = 45; // Afficher après 45 secondes
 const daysBeforeReshow = 7; // Ne pas réafficher pendant 7 jours si fermé
+
+// Pas d'ouverture automatique sur les pages où l'élève travaille : page d'une séquence et tout ce qu'elle
+// contient (activités, ressources, quiz, évaluation). Les pages générales gardent le comportement habituel.
+const pageDeTravail = /^\/(5eme|4eme|3eme)\/sequence-\d+(\/|$)/.test(Astro.url.pathname);
+const ouvertureAuto = !pageDeTravail;
 ---
 
+{NEWSLETTER_ACTIVE && (
 <div id="newsletter-popup" class="newsletter-popup" style="display: none;">
   <div class="newsletter-overlay"></div>
   <div class="newsletter-modal">
@@ -57,6 +68,7 @@ const daysBeforeReshow = 7; // Ne pas réafficher pendant 7 jours si fermé
     </div>
   </div>
 </div>
+)}
 
 <style>
   .newsletter-popup {
@@ -319,7 +331,8 @@ const daysBeforeReshow = 7; // Ne pas réafficher pendant 7 jours si fermé
   }
 </style>
 
-<script is:inline define:vars={{ delaySeconds, daysBeforeReshow }}>
+{NEWSLETTER_ACTIVE && (
+<script is:inline define:vars={{ delaySeconds, daysBeforeReshow, ouvertureAuto }}>
   // Fonction pour vérifier si la popup doit être affichée
   function shouldShowPopup() {
     const lastClosed = localStorage.getItem('newsletter-closed');
@@ -330,7 +343,7 @@ const daysBeforeReshow = 7; // Ne pas réafficher pendant 7 jours si fermé
   }
 
   // Afficher la popup après le délai
-  if (shouldShowPopup()) {
+  if (ouvertureAuto && shouldShowPopup()) {
     setTimeout(() => {
       const popup = document.getElementById('newsletter-popup');
       if (popup) {
@@ -359,6 +372,12 @@ const daysBeforeReshow = 7; // Ne pas réafficher pendant 7 jours si fermé
     overlay.addEventListener('click', closePopup);
   }
 
+  // Point de branchement du futur service d'inscription : envoyer l'adresse au service et renvoyer true
+  // seulement si l'inscription est confirmée. Aucun service n'est relié : rien n'est envoyé ni enregistré.
+  async function inscrire(email) {
+    return false;
+  }
+
   // Gérer la soumission du formulaire
   const form = document.getElementById('newsletter-form');
   if (form) {
@@ -368,12 +387,10 @@ const daysBeforeReshow = 7; // Ne pas réafficher pendant 7 jours si fermé
       const emailInput = document.getElementById('newsletter-email');
       const email = emailInput.value;
 
-      // TODO: Intégrer avec votre service d'emailing (Mailchimp, Sendinblue, etc.)
-      console.log('Email soumis:', email);
-
-      // Afficher le message de succès
+      // Le message de confirmation ne s'affiche que si le service a réellement enregistré l'inscription.
+      const inscriptionReussie = await inscrire(email);
       const successMessage = document.getElementById('newsletter-success');
-      if (successMessage) {
+      if (inscriptionReussie && successMessage) {
         form.style.display = 'none';
         successMessage.style.display = 'block';
 
@@ -392,3 +409,4 @@ const daysBeforeReshow = 7; // Ne pas réafficher pendant 7 jours si fermé
     }
   });
 </script>
+)}
