@@ -27,3 +27,10 @@
   from = "/4eme/sequence-8/quiz/"
   to = "/4eme/sequence-1/quiz-2/"
   status = 301
+
+# Lot 5 : la page « Évaluation » de la séquence 1 de 5ème est supprimée (elle reprenait les fiches de la
+# page Ressources). L'ancienne URL est redirigée vers la page de la séquence.
+[[redirects]]
+  from = "/5eme/sequence-1/evaluation/"
+  to = "/5eme/sequence-1/"
+  status = 301

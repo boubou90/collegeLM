@@ -504,10 +504,6 @@ export const seoMeta: Record<string, SeoMeta> = {
     title: 'Ressources : les réseaux informatiques – 5ème',
     description: 'Fiches de cours de la séquence 1 de 5ème : réseau local et Internet, composants d\'un réseau (commutateur, routeur, serveur), adresses IP et routage.',
   },
-  '/5eme/sequence-1/evaluation/': {
-    title: 'Évaluation : les réseaux informatiques – 5ème',
-    description: 'Fiches de connaissances pour préparer l\'évaluation de la séquence 1 de 5ème : réseau local et Internet, composants d\'un réseau, adresses IP et routage.',
-  },
   '/4eme/sequence-1/resources/': {
     title: 'Ressources : intelligences artificielles génératives – 4ème',
     description: 'Document de synthèse de la séquence 1 de 4ème sur les intelligences artificielles génératives (IAG) : prompts, avantages et biais. Fiche en PDF.',
