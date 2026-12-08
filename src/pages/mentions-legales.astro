@@ -1,0 +1,121 @@
+---
+import Layout from '../layouts/Layout.astro';
+// Lot 9 : page préparée selon le régime de l'éditeur non professionnel (LCEN, art. 1-1, II).
+// Avant toute mise en production : (1) l'éditeur valide ce régime ; (2) il a effectivement transmis
+// à Netlify ses éléments d'identification (nom, prénoms, domicile, téléphone — art. 1-1, I) ;
+// le repère « À confirmer avant publication » est alors retiré.
+---
+
+<Layout title="Mentions légales" description="Mentions légales du site collegelouisemichel.net : éditeur, hébergeur, droit de réponse et contact.">
+  <main class="max-w-3xl mx-auto px-4 py-12">
+    <h1>Mentions légales</h1>
+    <p><em>Dernière mise à jour : décembre 2026</em></p>
+
+    <h2>1. Éditeur du site</h2>
+    <p>
+      Le site <strong>collegelouisemichel.net</strong> est un site pédagogique personnel, édité à titre non professionnel par un
+      particulier, professeur de technologie, en dehors de son activité d'enseignant. Ce n'est pas le site officiel du
+      Collège Louise Michel.
+    </p>
+    <p>
+      Conformément à l'article 1-1, II, de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique,
+      l'éditeur préserve son anonymat : seules les coordonnées de l'hébergeur sont indiquées ci-dessous. Ses éléments
+      d'identification personnelle ont été communiqués à l'hébergeur.
+      <mark class="a-completer">[À confirmer avant publication]</mark>
+    </p>
+    <p>Adresse électronique : <a href="mailto:revizon.contact@gmail.com">revizon.contact@gmail.com</a></p>
+
+    <h2>2. Hébergeur</h2>
+    <p>
+      Le site est hébergé par <strong>Netlify, Inc.</strong>, 101 2nd Street, San Francisco, CA 94105, États-Unis
+      (<a href="https://www.netlify.com" target="_blank" rel="noopener noreferrer">www.netlify.com<span class="sr-only"> (nouvel onglet)</span></a>).
+    </p>
+
+    <h2>3. Droit de réponse</h2>
+    <p>
+      Toute personne nommée ou désignée sur le site dispose d'un droit de réponse. Conformément à l'article 1-1, III, de la
+      loi du 21 juin 2004, la demande peut être adressée à l'hébergeur, qui la transmet sans délai au directeur de la
+      publication. Elle peut également être envoyée à
+      <a href="mailto:revizon.contact@gmail.com">revizon.contact@gmail.com</a>.
+    </p>
+
+    <h2>4. Activité du site</h2>
+    <p>
+      Le site met gratuitement à disposition des ressources de technologie pour les élèves de collège (5ème, 4ème et 3ème).
+      Il est financé par l'affichage de publicités Google AdSense et par des dons volontaires (Tipeee).
+    </p>
+
+    <h2>5. Contact</h2>
+    <p>
+      Pour toute question sur le site, écrivez à <a href="mailto:revizon.contact@gmail.com">revizon.contact@gmail.com</a>.
+    </p>
+
+    <h2>6. Données personnelles et cookies</h2>
+    <p>
+      Le traitement des données personnelles et l'utilisation des cookies sont décrits dans la
+      <a href="/politique-confidentialite/">politique de confidentialité</a>.
+    </p>
+  </main>
+</Layout>
+
+<style>
+  main {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+  }
+
+  h1 {
+    color: var(--primary-dark);
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+  }
+
+  h2 {
+    color: var(--primary-dark);
+    font-size: 1.3rem;
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+  }
+
+  p, li {
+    color: #4b5563;
+    line-height: 1.8;
+    margin-bottom: 0.75rem;
+  }
+
+  :global([data-theme="dark"]) p,
+  :global([data-theme="dark"]) li {
+    color: #cbd5e1;
+  }
+
+  ul {
+    padding-left: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  a {
+    color: var(--primary);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  a:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  em {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  /* Champs à renseigner par l'éditeur avant la mise en production */
+  .a-completer {
+    background: #FEF3C7;
+    color: #78350F;
+    padding: 0 0.25rem;
+    border-radius: 0.25rem;
+    font-weight: 600;
+  }
+</style>

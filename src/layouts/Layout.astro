@@ -208,9 +208,36 @@ const courseSchema = isCourse ? JSON.stringify({
           <ul role="list">
             <li><a href="/actualites/">Actualités</a></li>
             <li><a href="/politique-confidentialite/">Politique de confidentialité</a></li>
+            <li><a href="/mentions-legales/">Mentions légales</a></li>
+            <!-- Lot 9 : retrait / modification du consentement (CMP Google « Confidentialité et messages »).
+                 Affiché seulement quand l'API de consentement est prête et que le RGPD s'applique au visiteur. -->
+            <li id="gerer-cookies-item" hidden><button type="button" class="footer-cookies" id="gerer-cookies">Gérer mes cookies</button></li>
             <li><a href="/materiel-recommande/">Matériel recommandé</a></li>
           </ul>
         </nav>
+        <script is:inline>
+          // Méthode officielle Google (Privacy & Messaging JavaScript API, aide AdSense « Add a consent revocation
+          // link ») : googlefc.callbackQueue.push(googlefc.showRevocationMessage). Le message affiché est celui
+          // configuré dans AdSense ; aucune autre CMP ni bannière n'est créée ici.
+          (function () {
+            window.googlefc = window.googlefc || {};
+            window.googlefc.callbackQueue = window.googlefc.callbackQueue || [];
+            var item = document.getElementById('gerer-cookies-item');
+            var bouton = document.getElementById('gerer-cookies');
+            if (!item || !bouton) return;
+            bouton.addEventListener('click', function () {
+              window.googlefc.callbackQueue.push(window.googlefc.showRevocationMessage);
+            });
+            window.googlefc.callbackQueue.push({
+              'CONSENT_API_READY': function () {
+                if (typeof window.__tcfapi !== 'function') return;
+                window.__tcfapi('addEventListener', 0, function (tcdata, success) {
+                  item.hidden = !(success && tcdata && tcdata.gdprApplies);
+                });
+              },
+            });
+          })();
+        </script>
 
         <!-- Liens de l'ancienne barre d'accès rapide (destinations inchangées) -->
         <nav class="footer-col" aria-label="Liens utiles">
@@ -574,6 +601,19 @@ const courseSchema = isCourse ? JSON.stringify({
     transition: color var(--t-fast);
   }
   .site-footer a:hover { color: var(--c-5eme-ink); text-decoration: underline; text-underline-offset: 3px; }
+  /* Lot 9 : « Gérer mes cookies » (bouton, car il ouvre un message) présenté comme les liens du pied de page */
+  .site-footer .footer-cookies {
+    font: inherit;
+    color: var(--ink);
+    background: none;
+    border: 0;
+    padding: 6px 0;
+    cursor: pointer;
+    text-align: left;
+    transition: color var(--t-fast);
+  }
+  .site-footer .footer-cookies:hover { color: var(--c-5eme-ink); text-decoration: underline; text-underline-offset: 3px; }
+  .site-footer .footer-cookies:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 
   .tipeee-banner { margin: 0; }
   .tipeee-description {
