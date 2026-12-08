@@ -227,6 +227,36 @@ if (sommaireActif) {
 }
 const avecSommaire = !!sommaireHtml;
 const sommaireApresDescription = avecSommaire && !sommaireDansContenu;
+
+// LOT 8 — Publicité mobile inchangée. Sur ces activités (sans bloc Objectif), le sommaire placé sous la
+// situation (ou sous la situation et la fiche) déplacerait l'emplacement publicitaire mobile, que le script de
+// ClassLayout insère « après le premier bloc » pendant la lecture de la page. Ici, le sommaire reste donc
+// masqué sur smartphone pendant ce placement (aucune hauteur : l'emplacement est calculé exactement comme
+// avant), puis il est placé juste après la publicité une fois la page chargée. Sur ordinateur, il reste sous
+// la situation. Aucun code ni aucune règle publicitaire n'est modifié. Les pages pilotes (LOT 7) ne sont pas
+// concernées. 11 pages sans fiche + 8 pages (5 avec fiche de travail, 3 de ressources / connaissances).
+const SOMMAIRE_APRES_PUB = new Set([
+  '3eme/sequence-1/activite-2',
+  '3eme/sequence-1/activite-3',
+  '3eme/sequence-1/activite-4',
+  '3eme/sequence-10/activite-2',
+  '4eme/sequence-1/activite-3',
+  '4eme/sequence-3/activite-4',
+  '4eme/sequence-8/activite-3',
+  '4eme/sequence-9/activite-3',
+  '4eme/sequence-10/activite-2',
+  '4eme/sequence-10/activite-3',
+  '5eme/sequence-6/activite-4',
+  '3eme/sequence-1/activite-1',
+  '3eme/sequence-2/activite-2',
+  '3eme/sequence-2/activite-3',
+  '3eme/sequence-3/activite-1',
+  '3eme/sequence-3/activite-2',
+  '4eme/sequence-4/activite-5',
+  '4eme/sequence-6/activite-5',
+  '4eme/sequence-7/activite-4',
+]);
+const sommaireApresPub = sommaireApresDescription && SOMMAIRE_APRES_PUB.has(pageActivite);
 ---
 
 {sequenceHref && activityNumber && totalActivities && (
@@ -281,7 +311,34 @@ const sommaireApresDescription = avecSommaire && !sommaireDansContenu;
 
 <section class:list={['activity-section', { 'avec-sommaire': avecSommaire }]}>
   <h2 class:list={[{ 'sr-only': titreRepeteH1 }]}>{title}</h2>
-  {sommaireApresDescription ? (
+  {sommaireApresPub ? (
+    <>
+      {ficheApresDescription ? (
+        <div class="situation-et-fiche">
+          <p class="description">{description}</p>
+          <Fragment set:html={ficheHtml} />
+        </div>
+      ) : (
+        <p class="description">{description}</p>
+      )}
+      <div class="sommaire-apres-pub"><Fragment set:html={sommaireHtml} /></div>
+      <script is:inline>
+        (function () {
+          var bloc = document.currentScript && document.currentScript.previousElementSibling;
+          if (!bloc) return;
+          function placer() {
+            var pub = document.querySelector('.content-wrapper .ad-container[data-ad-placement="after-first-block"]');
+            if (pub && window.matchMedia('(max-width: 768px)').matches && pub.closest('.activity-section')) {
+              pub.insertAdjacentElement('afterend', bloc);
+            }
+            bloc.classList.add('sommaire-place');
+          }
+          if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', placer);
+          else placer();
+        })();
+      </script>
+    </>
+  ) : sommaireApresDescription ? (
     <div class="situation-et-fiche">
       <p class="description">{description}</p>
       {ficheApresDescription && <Fragment set:html={ficheHtml} />}
@@ -635,6 +692,21 @@ const sommaireApresDescription = avecSommaire && !sommaireDansContenu;
   }
   .situation-et-fiche > :global(.sommaire-activite) {
     margin: -1rem 0 1.5rem;
+  }
+  /* Pages de SOMMAIRE_APRES_PUB : masqué sur smartphone tant qu'il n'est pas placé après la publicité */
+  :global(.sommaire-apres-pub) {
+    margin: -1rem 0 1.5rem;
+  }
+  :global(.sommaire-apres-pub > .sommaire-activite) {
+    margin: 0;
+  }
+  @media (max-width: 768px) {
+    :global(.sommaire-apres-pub:not(.sommaire-place)) {
+      display: none;
+    }
+    :global(.sommaire-apres-pub.sommaire-place) {
+      margin: 0 0 1.5rem;
+    }
   }
   :global(.activity-section .sommaire-activite .sommaire-titre) {
     margin: 0;
