@@ -35,6 +35,8 @@ const TYPE_BADGES: Record<string, { icon: string; label: string }> = {
 };
 ---
 
+<!-- LOT 2 : seule liste des activités de la séquence (l'encadré « Activités » de SequencePresentation, qui la répétait, est supprimé). -->
+<h2 class="activity-links-title">Activités</h2>
 <nav class="activity-links" data-level={level} aria-label="Activités de la séquence">
   {activities.map((activity, index) => (
     <a 
@@ -102,11 +104,18 @@ const TYPE_BADGES: Record<string, { icon: string; label: string }> = {
   /* Refonte « Atelier lumineux » : chaque activité est une carte cliquable (numéro dans une pastille
      au dégradé du niveau) ; le quiz est une carte mise en avant, teintée du niveau.
      Textes en tokens, lisibles en clair et en sombre, y compris au survol. */
+  .activity-links-title {
+    color: var(--title);
+    margin-top: var(--sp-6);
+    margin-bottom: var(--sp-4);
+    font-size: var(--fs-h2);
+    font-weight: 800;
+  }
+
   .activity-links {
     display: flex;
     flex-direction: column;
     gap: var(--sp-3);
-    margin-top: var(--sp-6);
   }
 
   .activity-link {
