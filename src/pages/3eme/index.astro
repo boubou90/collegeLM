@@ -37,6 +37,10 @@ const cours = [
 
   <BrevetCountdown client:load />
 
+  <!-- SÉQUENCES — Lot 6 : avant les cours, comme sur les pages 5ème et 4ème. -->
+  <h2 class="section-title">Séquences</h2>
+  <SequenceButtons count={10} level={level} />
+
   <!-- COURS -->
   <h2 class="section-title">Cours</h2>
   <div class="card-grid" data-level="3eme">
@@ -54,10 +58,6 @@ const cours = [
       </a>
     ))}
   </div>
-
-  <!-- SÉQUENCES -->
-  <h2 class="section-title">Séquences</h2>
-  <SequenceButtons count={10} level={level} />
 
   <!-- Lot UX : les cartes des séquences passent avant la présentation du programme (contenu inchangé). -->
   <ProgramPresentation
