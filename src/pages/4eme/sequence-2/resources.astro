@@ -1,43 +1,29 @@
 ---
 import ClassLayout from '../../../layouts/ClassLayout.astro';
 import BackButton from '../../../components/BackButton.astro';
-import KnowledgeSheet from '../../../components/KnowledgeSheet.astro';
 
 const level = "4eme";
 
-const resources = [
-  {
-    title: "Analyse fonctionnelle",
-    description: "Document de synthèse sur les outils d'analyse fonctionnelle",
-    pdfUrl: "/documents/4eme/sequence-2/resources/analyse-fonctionnelle.pdf"
-  },
-  {
-    title: "Diagramme Bête à Cornes",
-    description: "Guide d'utilisation du diagramme Bête à Cornes",
-    pdfUrl: "/documents/4eme/sequence-2/resources/bete-a-cornes.pdf"
-  },
-  {
-    title: "Diagramme Pieuvre",
-    description: "Guide d'utilisation du diagramme Pieuvre",
-    pdfUrl: "/documents/4eme/sequence-2/resources/pieuvre.pdf"
-  }
-];
+// Les trois documents listés auparavant (analyse fonctionnelle, bête à cornes, pieuvre) n'ont jamais
+// existé dans le dépôt (liens morts, 404) : retirés. Les ressources réelles de la séquence sont
+// regroupées dans l'activité 3. Page conservée en noindex,follow et sans publicité (audit AdSense).
 ---
 
-<ClassLayout title="Ressources - Séquence 2 - 4ème" level={level}>
+<ClassLayout title="Ressources - Séquence 2 - 4ème" level={level} noindex noAds>
   <BackButton href={`/${level}/sequence-2/`} />
-  <h1>Ressources - Analyse fonctionnelle</h1>
+  <h1>Ressources — L'évolution des objets techniques</h1>
 
-  <section class="resources-section">
-    <h2>Documents de cours</h2>
-    <div class="knowledge-sheets">
-      {resources.map(resource => (
-        <KnowledgeSheet
-          title={resource.title}
-          description={resource.description}
-          pdfUrl={resource.pdfUrl}
-        />
-      ))}
+  <section class="resources-section" aria-labelledby="res-ou-title">
+    <h2 id="res-ou-title">Où trouver les ressources de la séquence ?</h2>
+    <div class="res-redirect">
+      <p>
+        Les ressources pédagogiques de la séquence 2 sont regroupées dans l'activité 3 : le diaporama de
+        lancement « Un monde en évolution », la fiche de connaissances OST1a sur l'invention, l'innovation et
+        le développement durable, ainsi que les fiches des activités 1 et 2.
+      </p>
+      <a class="res-redirect-link" href={`/${level}/sequence-2/activite-3/`}>
+        Voir les ressources de la séquence (activité 3) <span aria-hidden="true">→</span>
+      </a>
     </div>
   </section>
 </ClassLayout>
@@ -68,48 +54,37 @@ const resources = [
     margin-bottom: var(--sp-4);
   }
 
-  .knowledge-sheets {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
+  .res-redirect {
+    padding: var(--sp-5);
     background: var(--surface);
-    border: var(--rule-w-strong) solid var(--rule-strong);
-    border-radius: var(--radius);
-    counter-reset: rep;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
   }
 
-  .knowledge-sheets > :global(.knowledge-sheet) {
-    position: relative;
-    border: 0;
-    border-top: var(--rule-w) solid var(--rule);
-    border-radius: 0;
-    padding: var(--sp-4) var(--sp-5) var(--sp-4) 4.5rem;
-    counter-increment: rep;
+  .res-redirect p {
+    max-width: 48rem;
+    margin: 0 0 var(--sp-4);
+    color: var(--ink);
+    line-height: 1.7;
   }
 
-  .knowledge-sheets > :global(.knowledge-sheet:first-child) {
-    border-top: 0;
+  .res-redirect-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
+    padding: 10px 18px;
+    border-radius: var(--radius-pill);
+    background: var(--level-grad);
+    color: #ffffff;
+    font-weight: 700;
+    text-decoration: none;
   }
 
-  /* Repère de nomenclature (01, 02…) : décoratif, généré en CSS */
-  .knowledge-sheets > :global(.knowledge-sheet)::before {
-    content: counter(rep, decimal-leading-zero);
-    position: absolute;
-    left: var(--sp-5);
-    top: var(--sp-4);
-    font-family: var(--font-mono);
-    font-size: var(--fs-small);
-    font-weight: 600;
-    line-height: 1.9;
-    color: var(--level-ink);
-  }
+  .res-redirect-link:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 
   @media (max-width: 640px) {
-    .knowledge-sheets > :global(.knowledge-sheet) {
-      padding: var(--sp-4) var(--sp-4) var(--sp-4) 3.5rem;
-    }
-    .knowledge-sheets > :global(.knowledge-sheet)::before {
-      left: var(--sp-4);
-    }
+    .res-redirect { padding: var(--sp-4); }
+    .res-redirect-link { display: flex; justify-content: center; }
   }
 </style>

@@ -509,8 +509,8 @@ export const seoMeta: Record<string, SeoMeta> = {
     description: 'Document de synthèse de la séquence 1 de 4ème sur les intelligences artificielles génératives (IAG) : prompts, avantages et biais. Fiche en PDF.',
   },
   '/4eme/sequence-2/resources/': {
-    title: 'Ressources : analyse fonctionnelle – 4ème',
-    description: 'Documents de cours de 4ème sur l\'analyse fonctionnelle : synthèse des outils, guide du diagramme bête à cornes et guide du diagramme pieuvre.',
+    title: 'Ressources : l\'évolution des objets techniques – 4ème',
+    description: 'Ressources de la séquence 2 de 4ème sur l\'évolution des objets techniques : diaporama de lancement, fiche de connaissances OST1a et fiches d\'activité, regroupés dans l\'activité 3.',
   },
   '/3eme/sequence-1/resources/': {
     title: 'Ressources : chaînes d\'énergie et d\'information – 3ème',

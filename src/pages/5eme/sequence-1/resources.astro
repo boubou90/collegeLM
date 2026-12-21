@@ -1,149 +1,145 @@
 ---
 import ClassLayout from '../../../layouts/ClassLayout.astro';
 import BackButton from '../../../components/BackButton.astro';
-import KnowledgeSheet from '../../../components/KnowledgeSheet.astro';
+import ResourceDocument from '../../../components/ResourceDocument.astro';
 
-const courseResources = [
+const level = "5eme";
+
+// Page « Ressources » de la séquence (audit AdSense, phase 3) : documents réellement présents et lisibles
+// dans public/documents/5eme/sequence-1/, décrits d'après leur contenu. Les PDF ne sont pas modifiés.
+// Non présentés : fiche-3-adresses-ip.pdf et trame-pdg.pdf (fichiers tronqués, illisibles, en attente des
+// originaux), et guide-notes, methode-schema-reseau, exercices-supplementaires (jamais présents : liens morts).
+const DOCS = '/documents/5eme/sequence-1/';
+
+const connaissances = [
   {
-    title: "Le réseau local et Internet",
-    description: "Comprendre la différence entre un réseau local et le réseau mondial (Internet)",
-    pdfUrl: "/documents/5eme/sequence-1/activite-4/fiche-1-reseaux.pdf"
+    kind: "Fiche de connaissances",
+    code: "SFC1n",
+    title: "Un réseau local, le réseau mondial (Internet)",
+    contenu: "La différence entre un réseau local (LAN), qui relie les appareils d'un même lieu comme le collège ou la maison, et Internet, qui relie des milliards de réseaux locaux à travers le monde. Avec des exemples de ce qu'un réseau permet : communiquer, partager des informations, apprendre, se divertir.",
+    apprendre: "Distinguer un réseau local d'Internet et dire à quoi sert un réseau informatique.",
+    usage: "Pour rédiger la synthèse de l'activité 2, puis pour réviser avant le quiz.",
+    pdfUrl: DOCS + "activite-4/fiche-1-reseaux.pdf",
+    pages: 1,
   },
   {
-    title: "Les composants d'un réseau",
-    description: "Le rôle d'un terminal, d'une carte réseau, des liaisons (filaires ou non filaires), d'un commutateur, d'un routeur, d'un serveur",
-    pdfUrl: "/documents/5eme/sequence-1/activite-4/fiche-2-composants.pdf"
+    kind: "Fiche de connaissances",
+    code: "SFC1o",
+    title: "Le rôle des composants d'un réseau",
+    contenu: "Un schéma simplifié du réseau du collège et ses composants : terminaux, cartes réseau, commutateur, serveurs et modem-routeur, reliés par des câbles (liaisons filaires) ou par Wi-Fi (liaisons non filaires).",
+    apprendre: "Nommer les composants d'un réseau, expliquer leur rôle et comprendre comment les données y circulent.",
+    usage: "Pendant les activités 2 et 3, dont les synthèses s'appuient sur cette fiche, et pour réviser.",
+    pdfUrl: DOCS + "activite-4/fiche-2-composants.pdf",
+    pages: 1,
   },
-  {
-    title: "Les adresses IP et le routage",
-    description: "Le rôle et la structure d'une adresse IP, des tables de routage",
-    pdfUrl: "/documents/5eme/sequence-1/resources/fiche-3-adresses-ip.pdf"
-  }
 ];
 
-const studentResources = [
+const activites = [
   {
-    title: "Trame Page de Garde",
-    description: "Modèle de page de garde à utiliser pour vos documents",
-    pdfUrl: "/documents/5eme/sequence-1/resources/trame-pdg.pdf"
+    kind: "Fiche d'activité 1",
+    title: "Lancement de séquence : la circulation de l'information dans un réseau",
+    contenu: "La fiche de travail de groupe de la première séance, avec des cadres pour noter tes observations, le problème à résoudre, tes idées et celles que la classe retient.",
+    apprendre: "Passer d'une situation observée à un problème à résoudre, avec ton groupe.",
+    usage: "Première séance de la séquence (activité 1, 30 minutes).",
+    pdfUrl: DOCS + "activite-1/introduction-reseaux.pdf",
+    pages: 1,
   },
   {
-    title: "Guide de prise de notes",
-    description: "Comment organiser vos notes de cours efficacement",
-    pdfUrl: "/documents/5eme/sequence-1/resources/guide-notes.pdf"
+    kind: "Fiche d'activité 2",
+    title: "Identifier les composants du réseau informatique",
+    contenu: "Un QCM sur le réseau local et Internet, l'inventaire du matériel de la salle de technologie, un tableau pour nommer les composants d'un réseau puis rédiger leur rôle, et le trajet des données selon l'action réalisée : envoyer un fichier, imprimer, stocker, aller sur Internet.",
+    apprendre: "Identifier chaque composant d'un réseau, expliquer son rôle et le fonctionnement d'ensemble du réseau.",
+    usage: "Activité 2 de la séquence.",
+    pdfUrl: DOCS + "activite-1/5E-Séquence 1 Activité 2- Fiche Eleves - Identifier les composants d_un réseau informatique.pdf",
+    pages: 5,
   },
   {
-    title: "Fiche méthode - Schéma réseau",
-    description: "Comment réaliser un schéma de réseau clair et précis",
-    pdfUrl: "/documents/5eme/sequence-1/resources/methode-schema-reseau.pdf"
+    kind: "Fiche d'activité 3",
+    title: "Comprendre le réseau informatique",
+    contenu: "Dans le logiciel Filius, tu construis un réseau de deux terminaux et d'un commutateur, tu leur attribues des adresses IP (192.168.1.1, 192.168.1.2… avec le masque 255.255.255.0), tu testes la communication avec la commande ping, puis tu reproduis deux salles de technologie.",
+    apprendre: "Simuler la circulation de l'information et comprendre pourquoi chaque terminal doit être identifié par une adresse IP.",
+    usage: "Activité 3 de la séquence.",
+    pdfUrl: DOCS + "activite-3/activite-3.pdf",
+    pages: 3,
   },
-  {
-    title: "Exercices supplémentaires",
-    description: "Exercices d'entraînement sur les réseaux",
-    pdfUrl: "/documents/5eme/sequence-1/resources/exercices-supplementaires.pdf"
-  }
 ];
 ---
 
-<ClassLayout title="Ressources - Séquence 1 - 5ème" level="5eme">
-  <BackButton href="/5eme/sequence-1/" />
-  <h1>Ressources - Les réseaux</h1>
+<ClassLayout title="Ressources - Séquence 1 - 5ème" level={level} singleAd>
+  <BackButton href={`/${level}/sequence-1/`} />
+  <h1>Ressources — Les réseaux informatiques</h1>
 
-  <section class="resources-section">
-    <h2>Fiches de cours</h2>
-    <div class="knowledge-sheets">
-      {courseResources.map(resource => (
-        <KnowledgeSheet
-          title={resource.title}
-          description={resource.description}
-          pdfUrl={resource.pdfUrl}
-        />
-      ))}
+  <div class="res-intro">
+    <p>Tous les documents de la séquence sur les réseaux informatiques sont réunis ici : les deux fiches de connaissances à garder dans ton classeur et les fiches d'activité utilisées en classe.</p>
+    <p>Avant une évaluation ou pour terminer une activité, retrouve vite le bon document. Pour chacun, tu sais ce qu'il contient, ce qu'il t'apprend et à quel moment t'en servir.</p>
+  </div>
+
+  <section class="res-section" aria-labelledby="res-connaissances">
+    <h2 id="res-connaissances">Fiches de connaissances</h2>
+    <div class="res-grid">
+      {connaissances.map((d) => <ResourceDocument {...d} />)}
     </div>
   </section>
 
-  <section class="resources-section">
-    <h2>Ressources pour les élèves</h2>
-    <div class="knowledge-sheets">
-      {studentResources.map(resource => (
-        <KnowledgeSheet
-          title={resource.title}
-          description={resource.description}
-          pdfUrl={resource.pdfUrl}
-        />
-      ))}
+  <section class="res-section" aria-labelledby="res-activites">
+    <h2 id="res-activites">Fiches d'activité</h2>
+    <div class="res-grid">
+      {activites.map((d) => <ResourceDocument {...d} />)}
     </div>
   </section>
+
+  <p class="res-back"><a href={`/${level}/sequence-1/`}>← Retour à la séquence 1 : les réseaux informatiques</a></p>
 </ClassLayout>
 
 <style>
-  /* LOT C : « Bureau d'études » — titre aligné à gauche à l'encre, documents présentés en nomenclature
-     (liste encadrée, filets, repère 01, 02… de la couleur du niveau). Plus de panneau blanc figé
-     (il restait blanc en mode sombre), plus d'ombre ni de dégradé. Textes et liens inchangés. */
-  h1 {
-    text-align: left;
+  .res-intro {
+    margin: var(--sp-2) 0 var(--sp-6);
+  }
+
+  .res-intro p {
+    max-width: 48rem;
+    margin: 0 0 var(--sp-3);
     color: var(--ink);
-    letter-spacing: -0.02em;
-    margin: var(--sp-5) 0 var(--sp-6);
+    font-size: var(--fs-body);
+    line-height: 1.7;
   }
 
-  .resources-section {
-    margin-top: var(--sp-6);
+  .res-intro p:first-child {
+    color: var(--title);
+    font-size: var(--fs-lead);
+    font-weight: 500;
   }
 
-  .resources-section + .resources-section {
-    margin-top: var(--sp-7);
+  .res-section {
+    margin: var(--sp-6) 0;
   }
 
-  h2 {
-    color: var(--ink);
+  .res-section h2 {
+    color: var(--title);
     font-size: var(--fs-h2);
-    line-height: var(--lh-title);
+    font-weight: 800;
     margin-bottom: var(--sp-4);
   }
 
-  .knowledge-sheets {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    background: var(--surface);
-    border: var(--rule-w-strong) solid var(--rule-strong);
-    border-radius: var(--radius);
-    counter-reset: rep;
+  .res-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-4);
   }
 
-  .knowledge-sheets > :global(.knowledge-sheet) {
-    position: relative;
-    border: 0;
-    border-top: var(--rule-w) solid var(--rule);
-    border-radius: 0;
-    padding: var(--sp-4) var(--sp-5) var(--sp-4) 4.5rem;
-    counter-increment: rep;
+  .res-back {
+    margin: var(--sp-6) 0 0;
+    font-weight: 700;
   }
 
-  .knowledge-sheets > :global(.knowledge-sheet:first-child) {
-    border-top: 0;
-  }
-
-  /* Repère de nomenclature (01, 02…) : décoratif, généré en CSS */
-  .knowledge-sheets > :global(.knowledge-sheet)::before {
-    content: counter(rep, decimal-leading-zero);
-    position: absolute;
-    left: var(--sp-5);
-    top: var(--sp-4);
-    font-family: var(--font-mono);
-    font-size: var(--fs-small);
-    font-weight: 600;
-    line-height: 1.9;
+  .res-back a {
     color: var(--level-ink);
+    text-decoration: none;
   }
 
-  @media (max-width: 640px) {
-    .knowledge-sheets > :global(.knowledge-sheet) {
-      padding: var(--sp-4) var(--sp-4) var(--sp-4) 3.5rem;
-    }
-    .knowledge-sheets > :global(.knowledge-sheet)::before {
-      left: var(--sp-4);
-    }
+  .res-back a:hover { text-decoration: underline; }
+
+  @media (max-width: 760px) {
+    .res-grid { grid-template-columns: 1fr; }
   }
 </style>
