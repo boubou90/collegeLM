@@ -572,10 +572,6 @@ export const seoMeta: Record<string, SeoMeta> = {
     title: 'L\'apprentissage après la 3ème',
     description: 'L\'apprentissage après la 3ème : formation en alternance entre entreprise et centre de formation, diplômes accessibles, démarches et avantages.',
   },
-  '/3eme/orientation/calculateur-brevet/': {
-    title: 'Calculateur de moyenne du Brevet',
-    description: 'Entre tes notes sur 100 en français, mathématiques, histoire-géographie-EMC, sciences et à l\'oral : le calculateur affiche ta moyenne sur 20 et ta mention.',
-  },
   '/3eme/orientation/lycee-general/': {
     title: 'Lycées généraux et technologiques de Paris',
     description: 'Les lycées généraux et technologiques de Paris classés par secteur géographique : adresse, spécialités proposées et lien vers le site de chaque lycée.',
@@ -583,10 +579,6 @@ export const seoMeta: Record<string, SeoMeta> = {
   '/3eme/orientation/lycee-professionnel/': {
     title: 'Lycées professionnels de Paris',
     description: 'Les lycées professionnels de Paris, leurs formations et spécialités, avec les dates de portes ouvertes et de mini-stages pour préparer son orientation.',
-  },
-  '/3eme/orientation/lycees-parisiens/': {
-    title: 'Lycées de Paris : généraux et professionnels',
-    description: 'Découvrir les lycées de Paris selon son projet d\'orientation : accès aux lycées généraux et technologiques et aux lycées professionnels, avec leurs spécialités.',
   },
   '/3eme/orientation/recherche-lycees/': {
     title: 'Rechercher un lycée à Paris par spécialité',
