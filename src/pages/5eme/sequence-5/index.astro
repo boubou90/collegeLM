@@ -2,6 +2,9 @@
 import ClassLayout from '../../../layouts/ClassLayout.astro';
 import SequencePresentation from '../../../components/SequencePresentation.astro';
 import ActivityLinks from '../../../components/ActivityLinks.astro';
+import SequenceObjectives from '../../../components/SequenceObjectives.astro';
+import SequenceNotions from '../../../components/SequenceNotions.astro';
+import { getSequenceGuide } from '../../../data/sequenceGuides';
 import BackButton from '../../../components/BackButton.astro';
 
 const description = "Cette séquence permet aux élèves d'apprendre à choisir un objet technique performant et respectueux de l'environnement, en s'appuyant sur l'étude de lampes de bureau : identifier le cycle de vie d'un objet technique, exploiter une notice ou une documentation technique, puis comparer des critères de performance pour justifier un choix éco-responsable. Elle comporte deux activités d'une heure chacune, permettant d'étudier le cycle de vie, le développement durable, la documentation technique et les critères de performance d'un objet technique.";
@@ -16,20 +19,29 @@ const activities = [
     description: "Identifier des critères de performance et les utiliser pour comparer et choisir un objet technique adapté à un besoin."
   }
 ];
+
+// Présentation pédagogique (phase 2 de l'audit AdSense) : textes dans src/data/sequenceGuides.ts
+const guide = getSequenceGuide('5eme', 5)!;
+const activitiesWithSummary = activities.map((a, i) => ({ ...a, summary: guide.etapes[i] }));
 ---
 
-<ClassLayout title="Séquence 5 - 5ème" level="5eme">
+<ClassLayout title="Séquence 5 - 5ème" level="5eme" singleAd>
   <BackButton href="/5eme/" />
   <h1>Séquence 5 — Choisir un objet technique performant et respectueux de l'environnement</h1>
 
   <SequencePresentation
+    intro={guide.intro}
     title="Présentation de la séquence"
     description={description}
     activities={activities.map(a => a.description)}
     question="Comment choisir un objet technique performant et respectueux de l'environnement ?"
   />
 
-  <ActivityLinks sequenceNumber={5} activities={activities} level="5eme" />
+  <SequenceObjectives objectifs={guide.objectifs} />
+
+  <ActivityLinks sequenceNumber={5} activities={activitiesWithSummary} level="5eme" heading="Ton parcours" />
+
+  <SequenceNotions notions={guide.notions} competences={guide.competences} />
 </ClassLayout>
 
 <style>

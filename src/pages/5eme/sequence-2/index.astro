@@ -2,6 +2,9 @@
 import ClassLayout from '../../../layouts/ClassLayout.astro';
 import SequencePresentation from '../../../components/SequencePresentation.astro';
 import ActivityLinks from '../../../components/ActivityLinks.astro';
+import SequenceObjectives from '../../../components/SequenceObjectives.astro';
+import SequenceNotions from '../../../components/SequenceNotions.astro';
+import { getSequenceGuide } from '../../../data/sequenceGuides';
 import BackButton from '../../../components/BackButton.astro';
 
 const description = "Organiser ses fichiers, choisir le bon format et gérer les droits d'accès, agir face aux usages dangereux du numérique et protéger ses données personnelles.";
@@ -24,20 +27,29 @@ const activities = [
     description: "Comment construire un bouclier numérique efficace pour protéger ses données ?"
   }
 ];
+
+// Présentation pédagogique (phase 2 de l'audit AdSense) : textes dans src/data/sequenceGuides.ts
+const guide = getSequenceGuide('5eme', 2)!;
+const activitiesWithSummary = activities.map((a, i) => ({ ...a, summary: guide.etapes[i] }));
 ---
 
-<ClassLayout title="Séquence 2 – Faire bon usage des outils numériques - 5ème" level="5eme">
+<ClassLayout title="Séquence 2 – Faire bon usage des outils numériques - 5ème" level="5eme" singleAd>
   <BackButton href="/5eme/" />
   <h1>Séquence 2 – Faire bon usage des outils numériques</h1>
 
   <SequencePresentation
+    intro={guide.intro}
     title="Présentation de la séquence"
     description={description}
     activities={activities.map(a => a.description)}
     question="Comment utiliser les outils numériques au quotidien de façon sûre, responsable et efficace ?"
   />
 
-  <ActivityLinks sequenceNumber={2} activities={activities} level="5eme" />
+  <SequenceObjectives objectifs={guide.objectifs} />
+
+  <ActivityLinks sequenceNumber={2} activities={activitiesWithSummary} level="5eme" heading="Ton parcours" />
+
+  <SequenceNotions notions={guide.notions} competences={guide.competences} />
 </ClassLayout>
 
 <style>

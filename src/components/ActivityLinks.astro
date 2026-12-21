@@ -6,11 +6,15 @@ interface Props {
     description: string;
     videoFile?: string;
     type?: "activite" | "ressource" | "evaluation" | "cours";
+    /** Ce que l'élève fait dans l'activité (sequenceGuides.ts), affiché sous la question. */
+    summary?: string;
   }[];
   level: string;
+  /** Titre de la liste (par défaut « Activités »). */
+  heading?: string;
 }
 
-const { sequenceNumber, activities, level } = Astro.props;
+const { sequenceNumber, activities, level, heading = "Activités" } = Astro.props;
 
 import { quizData, extraQuizData } from '../data/quizData';
 import Icon from './Icon.astro';
@@ -36,7 +40,7 @@ const TYPE_BADGES: Record<string, { icon: string; label: string }> = {
 ---
 
 <!-- LOT 2 : seule liste des activités de la séquence (l'encadré « Activités » de SequencePresentation, qui la répétait, est supprimé). -->
-<h2 class="activity-links-title">Activités</h2>
+<h2 class="activity-links-title">{heading}</h2>
 <nav class="activity-links" data-level={level} aria-label="Activités de la séquence">
   {activities.map((activity, index) => (
     <a 
@@ -52,6 +56,7 @@ const TYPE_BADGES: Record<string, { icon: string; label: string }> = {
         )}
         <h3>{activity.title}</h3>
         <p>{activity.description}</p>
+        {activity.summary && <p class="activity-summary">{activity.summary}</p>}
         {activity.videoFile && (
           <div class="video-indicator">
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
@@ -176,6 +181,13 @@ const TYPE_BADGES: Record<string, { icon: string; label: string }> = {
     line-height: 1.35;
     margin-bottom: var(--sp-1);
     color: var(--title);
+  }
+
+  .activity-summary {
+    margin-top: var(--sp-2);
+    color: var(--ink);
+    font-size: var(--fs-small);
+    line-height: 1.55;
   }
 
   .activity-link:hover h3 { color: var(--level-ink); }

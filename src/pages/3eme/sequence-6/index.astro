@@ -3,6 +3,9 @@ import ClassLayout from '../../../layouts/ClassLayout.astro';
 import SequencePresentation from '../../../components/SequencePresentation.astro';
 import ActivityLinks from '../../../components/ActivityLinks.astro';
 import BackButton from '../../../components/BackButton.astro';
+import SequenceObjectives from '../../../components/SequenceObjectives.astro';
+import SequenceNotions from '../../../components/SequenceNotions.astro';
+import { getSequenceGuide } from '../../../data/sequenceGuides';
 
 const description = `Dans cette séquence, les élèves analysent l'environnement d'un objet ou système technique en identifiant ses interacteurs extérieurs, puis apprennent à choisir un OST selon plusieurs critères grâce à une démarche multicritère. Le support d'étude est le Raspberry Pi 5 :`;
 
@@ -18,20 +21,29 @@ const activities = [
 ];
 
 const level = "3eme";
+
+// Présentation pédagogique (phase 2 de l'audit AdSense) : textes dans src/data/sequenceGuides.ts
+const guide = getSequenceGuide(level, 6)!;
+const activitiesWithSummary = activities.map((a, i) => ({ ...a, summary: guide.etapes[i] }));
 ---
 
-<ClassLayout title="Séquence 6 – L'OST idéal : L'ordinateur Raspberry Pi - 3ème" level={level}>
+<ClassLayout title="Séquence 6 – L'OST idéal : L'ordinateur Raspberry Pi - 3ème" level={level} singleAd>
   <BackButton href={`/${level}/`} />
   <h1>Séquence 6 – L'OST idéal : L'ordinateur Raspberry Pi</h1>
 
   <SequencePresentation
-    title="Le Raspberry Pi 5 : analyser l'environnement et choisir selon des critères"
+    title="Présentation de la séquence"
     description={description}
+    intro={guide.intro}
     activities={activities.map(a => a.description)}
     question="Comment identifier les interacteurs d'un objet technique et choisir le modèle le mieux adapté à un besoin ?"
   />
 
-  <ActivityLinks sequenceNumber={6} activities={activities} level={level} />
+  <SequenceObjectives objectifs={guide.objectifs} />
+
+  <ActivityLinks sequenceNumber={6} activities={activitiesWithSummary} level={level} heading="Ton parcours" />
+
+  <SequenceNotions notions={guide.notions} competences={guide.competences} />
 </ClassLayout>
 
 <style>

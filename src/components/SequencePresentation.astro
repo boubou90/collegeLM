@@ -4,9 +4,11 @@ interface Props {
   description: string;
   activities?: string[];
   question?: string;
+  /** Introduction rédigée (sequenceGuides.ts) : remplace `description` quand elle est fournie. */
+  intro?: string[];
 }
 
-const { title, description, activities, question } = Astro.props;
+const { title, description, activities, question, intro } = Astro.props;
 
 // ── LOT B (restylé par la refonte « Atelier lumineux ») : cartouche (données existantes uniquement, rien n'est saisi à la main) ──
 // Niveau et numéro : URL de la page (/4eme/sequence-4/) ; thème : sequenceDescriptions (titres repris
@@ -88,7 +90,13 @@ const enhancedDescription = description
   )}
   </div>
   <h3 class="seq-title">{title}</h3>
-  <p class="description" set:html={enhancedDescription} />
+  {intro ? (
+    <div class="seq-intro">
+      {intro.map((p) => <p>{p}</p>)}
+    </div>
+  ) : (
+    <p class="description" set:html={enhancedDescription} />
+  )}
 </section>
 
 <style>
@@ -217,6 +225,20 @@ const enhancedDescription = description
     font-size: var(--fs-lead);
     line-height: 1.7;
     margin-bottom: var(--sp-4);
+  }
+
+  .seq-intro p {
+    color: var(--ink);
+    font-size: var(--fs-body);
+    line-height: 1.7;
+    margin: 0 0 var(--sp-3);
+    max-width: 48rem;
+  }
+
+  .seq-intro p:first-child {
+    font-size: var(--fs-lead);
+    font-weight: 500;
+    color: var(--title);
   }
 
   h3 {
