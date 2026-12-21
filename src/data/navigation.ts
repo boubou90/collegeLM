@@ -21,7 +21,6 @@ export const TOOLS_3EME = [
   { href: '/3eme/brevet/', label: 'Sujet Brevet' },
   { href: '/3eme/orientation/', label: 'Orientation' },
   { href: '/3eme/revisions/', label: 'Révisions' },
-  { href: '/3eme/orientation/calculateur-brevet/', label: 'Calculateur Brevet' },
 ];
 
 /** Liens de premier niveau (libellés et destinations inchangés). */
@@ -69,10 +68,8 @@ const CRUMB_LABELS: Record<string, string> = {
   // Orientation
   affectation: 'Affectation',
   apprentissage: 'Apprentissage',
-  'calculateur-brevet': 'Calculateur Brevet',
   'lycee-general': 'Lycées généraux et technologiques',
   'lycee-professionnel': 'Lycées professionnels',
-  'lycees-parisiens': 'Lycées parisiens',
   'recherche-lycees': 'Recherche de lycées',
   'recherche-lycees-pro': 'Recherche de lycées professionnels',
   // Actualités
