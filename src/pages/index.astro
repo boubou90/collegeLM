@@ -152,47 +152,17 @@ const frDate = (d: string) => new Date(`${d}T12:00:00`).toLocaleDateString('fr-F
 
 			<!-- ── Outils externes : RevizON et Orientation 3e ── -->
 			<div class="apps">
-				<section class="app app--revizon" id="revizon" aria-labelledby="revizon-title">
-					<picture>
-						<source srcset="/images/logo-revizon-192.webp" type="image/webp" />
-						<img src="/images/logo-revizon.png" alt="Logo RevizON" class="app-logo" width="88" height="88" loading="lazy" />
-					</picture>
-					<div class="app-body">
-						<p class="eyebrow">Ton application pour réussir le Brevet</p>
-						<h2 id="revizon-title" class="app-title">Prépare ton Brevet avec RevizON</h2>
-						<p class="app-desc">
-							RevizON est l'application de révision pour réussir le Brevet, notamment pensée pour les élèves de 3<sup>e</sup>.
-						</p>
-						<ul class="app-benefits" role="list">
-							<li>Quiz par matière</li>
-							<li>Fiches de révision</li>
-							<li>Exercices progressifs</li>
-							<li>Suivi de progression</li>
-						</ul>
-						<div class="app-actions">
-							<a href="https://www.revizon.net/" target="_blank" rel="noopener noreferrer" class="app-link">
-								Découvrir RevizON <span aria-hidden="true">→</span><span class="sr-only"> (nouvel onglet)</span>
-							</a>
-							<div class="app-stores">
-								<a href="https://apps.apple.com/fr/app/revizON-r%C3%A9visions-coll%C3%A8ge/id6757845570" target="_blank" rel="noopener noreferrer" class="app-link app-link--store">
-									<svg class="app-store-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M11.182.008C11.148-.03 9.923.023 8.857 1.18c-1.066 1.156-.902 2.482-.878 2.516s1.52.087 2.475-1.258.762-2.391.728-2.43m3.314 11.733c-.048-.096-2.325-1.234-2.113-3.422s1.675-2.789 1.698-2.854-.597-.79-1.254-1.157a3.7 3.7 0 0 0-1.563-.434c-.108-.003-.483-.095-1.254.116-.508.139-1.653.589-1.968.607-.316.018-1.256-.522-2.267-.665-.647-.125-1.333.131-1.824.328-.49.196-1.422.754-2.074 2.237-.652 1.482-.311 3.83-.067 4.56s.625 1.924 1.273 2.796c.576.984 1.34 1.667 1.659 1.899s1.219.386 1.843.067c.502-.308 1.408-.485 1.766-.472.357.013 1.061.154 1.782.539.571.197 1.111.115 1.652-.105.541-.221 1.324-1.059 2.238-2.758q.52-1.185.473-1.282"/></svg>
-									Télécharger sur l'App Store<span class="sr-only"> (nouvel onglet)</span>
-								</a>
-								<a href="https://play.google.com/store/apps/details?id=com.revizon.app" target="_blank" rel="noopener noreferrer" class="app-link app-link--store">
-									<svg class="app-store-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M14.222 9.374c1.037-.61 1.037-2.137 0-2.748L11.528 5.04 8.32 8l3.207 2.96zm-3.595 2.116L7.583 8.68 1.03 14.73c.201 1.029 1.36 1.61 2.303 1.055zM1 13.396V2.603L6.846 8zM1.03 1.27l6.553 6.05 3.044-2.81L3.333.215C2.39-.341 1.231.24 1.03 1.27"/></svg>
-									Télécharger sur Google Play<span class="sr-only"> (nouvel onglet)</span>
-								</a>
-							</div>
-						</div>
-					</div>
-					<!-- Capture réelle de l'application dans un cadre de téléphone (décorative : l'information est dans le texte) -->
-					<div class="app-shot" aria-hidden="true">
-						<span class="app-shot-notch"></span>
+				<!-- Bannière RevizON : visuel officiel de l'application, affiché tel quel (aucun contenu recréé en HTML) -->
+				<section class="revizon-banner" id="revizon" aria-labelledby="revizon-title">
+					<h2 id="revizon-title" class="sr-only">Prépare ton Brevet avec RevizON</h2>
+					<a href="https://www.revizon.net/app" target="_blank" rel="noopener noreferrer" class="revizon-banner-link">
 						<picture>
-							<source srcset="/images/revizon-app-280.webp" type="image/webp" />
-							<img src="/images/revizon-app.png" alt="" width="1320" height="2868" loading="lazy" />
+							<source type="image/avif" srcset="/images/revizon-banniere-640.avif 640w, /images/revizon-banniere-960.avif 960w, /images/revizon-banniere-1280.avif 1280w, /images/revizon-banniere-1672.avif 1672w" sizes="(max-width: 640px) calc(100vw - 2rem), (max-width: 1200px) calc(100vw - 4rem), 1136px" />
+							<source type="image/webp" srcset="/images/revizon-banniere-640.webp 640w, /images/revizon-banniere-960.webp 960w, /images/revizon-banniere-1280.webp 1280w, /images/revizon-banniere-1672.webp 1672w" sizes="(max-width: 640px) calc(100vw - 2rem), (max-width: 1200px) calc(100vw - 4rem), 1136px" />
+							<img src="/images/revizon-banniere.png" alt="RevizON, l'application pour préparer ton Brevet : toutes les matières du Brevet, un suivi de progression, des quiz et des examens blancs, un planning personnalisé jusqu'au jour J. Découvrir l'application RevizON." width="1672" height="941" loading="lazy" decoding="async" />
 						</picture>
-					</div>
+						<span class="sr-only"> (nouvel onglet)</span>
+					</a>
 				</section>
 
 				<!-- Badges officiels de téléchargement (Apple : toolbox.marketingtools.apple.com ; Google : play.google.com/intl/en_us/badges) -->
@@ -947,76 +917,32 @@ const frDate = (d: string) => new Date(`${d}T12:00:00`).toLocaleDateString('fr-F
 		color: var(--graphite);
 	}
 
-	/* RevizON : identité d'origine de l'application (dégradé violet, icône officielle, capture) */
-	.app--revizon {
-		grid-template-columns: 88px minmax(0, 1fr) auto;
-		align-items: start;
-		column-gap: var(--sp-6);
-		padding: var(--card-pad-lg) var(--sp-7) var(--card-pad-lg) var(--card-pad-lg);
-		background:
-			radial-gradient(circle at 15% 20%, rgba(167, 139, 250, 0.35) 0%, transparent 45%),
-			radial-gradient(circle at 85% 80%, rgba(96, 165, 250, 0.3) 0%, transparent 45%),
-			linear-gradient(135deg, #4c1d95 0%, #5b21b6 45%, #1e3a8a 100%);
-		border-color: #4c1d95;
-		color: #ffffff;
+	/* Bannière RevizON : image officielle sur toute la largeur de la zone de contenu,
+	   proportions d'origine (1672×941), jamais recadrée ni déformée */
+	.revizon-banner { margin: 0; }
+	.revizon-banner-link {
+		display: block;
+		border-radius: var(--radius-xl);
+		overflow: hidden;
 		box-shadow: var(--shadow-lg);
+		transition: transform var(--t-fast) var(--ease-out), box-shadow var(--t-fast) var(--ease-out);
 	}
-	.app--revizon picture { display: contents; }
-	.app--revizon .app-logo {
-		width: 88px;
-		height: 88px;
-		border-radius: 22px;
-		border: 1px solid rgba(255, 255, 255, 0.3);
-		box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+	.revizon-banner-link img {
+		display: block;
+		width: 100%;
+		height: auto;
 	}
-	.app--revizon .app-logo { grid-column: 1; grid-row: 1; }
-	.app--revizon .app-body { grid-column: 2; grid-row: 1; }
-	.app--revizon .eyebrow { color: rgba(255, 255, 255, 0.92); }
-	.app--revizon .app-title { color: #ffffff; }
-	.app--revizon .app-desc { color: rgba(255, 255, 255, 0.92); }
-	.app--revizon .app-benefits {
-		gap: var(--sp-2);
-		margin-top: var(--sp-4);
-		color: #ffffff;
+	@media (hover: hover) and (pointer: fine) {
+		.revizon-banner-link:hover {
+			transform: translateY(-3px);
+			box-shadow: 0 18px 40px rgba(76, 29, 149, 0.28);
+		}
 	}
-	.app--revizon .app-benefits li {
-		padding: 0.3rem 0.75rem;
-		background: rgba(255, 255, 255, 0.12);
-		border: 1px solid rgba(255, 255, 255, 0.24);
-		border-radius: 999px;
-		font-weight: 600;
+	@media (prefers-reduced-motion: reduce) {
+		.revizon-banner-link { transition: none; }
+		.revizon-banner-link:hover { transform: none; }
 	}
-	.app--revizon .app-benefits li::before { color: #ffffff; }
-	.app--revizon .app-link {
-		margin-top: var(--sp-5);
-		background: #ffffff;
-		color: #4c1d95; /* 12:1 */
-		box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-	}
-	.app--revizon a:focus-visible { outline: 3px solid #ffffff; outline-offset: 3px; }
-
-	/* RevizON : liens App Store / Google Play sous « Découvrir » (variante contour) */
-	.app-actions {
-		display: flex;
-		flex-direction: column;
-		align-items: flex-start;
-		gap: var(--sp-3);
-		margin-top: var(--sp-5);
-	}
-	.app--revizon .app-actions .app-link { margin-top: 0; }
-	.app-stores {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--sp-3);
-	}
-	.app--revizon .app-link--store {
-		background: rgba(255, 255, 255, 0.12);
-		color: #ffffff;
-		border: 2px solid rgba(255, 255, 255, 0.85);
-		box-shadow: none;
-	}
-	.app--revizon .app-link--store:hover { background: rgba(255, 255, 255, 0.22); }
-	.app-store-icon { width: 1.1em; height: 1.1em; flex-shrink: 0; }
+	.revizon-banner-link:focus-visible { outline: 3px solid var(--title); outline-offset: 4px; }
 
 	/* Badges officiels sous la bannière RevizON : même hauteur visible (48 px).
 	   Le PNG Google (646×250) contient 29 px de marge transparente en haut et en bas
@@ -1049,39 +975,6 @@ const frDate = (d: string) => new Date(`${d}T12:00:00`).toLocaleDateString('fr-F
 	.store-badge--google img {
 		height: calc(var(--badge-h) * 250 / 192);
 		margin: calc(var(--badge-h) * -29 / 192) 0;
-	}
-
-	/* Capture réelle de l'application dans un cadre de téléphone */
-	.app-shot {
-		grid-column: 3;
-		grid-row: 1;
-		align-self: center;
-		position: relative;
-		width: 140px;
-		padding: 1.2rem 0.5rem 0.5rem;
-		background: #0b1225;
-		border: 3px solid #2a2558;
-		border-radius: 1.4rem;
-		box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-		transform: rotate(4deg);
-	}
-
-	.app-shot-notch {
-		position: absolute;
-		top: 0.45rem;
-		left: 50%;
-		transform: translateX(-50%);
-		width: 36px;
-		height: 5px;
-		border-radius: 3px;
-		background: #2a2558;
-	}
-
-	.app-shot img {
-		display: block;
-		width: 100%;
-		height: auto;
-		border-radius: 0.6rem;
 	}
 
 	/* ── Actualités : cartes ── */
@@ -1327,7 +1220,6 @@ const frDate = (d: string) => new Date(`${d}T12:00:00`).toLocaleDateString('fr-F
 			grid-template-columns: 1fr;
 		}
 		.methodology { grid-template-columns: 1fr 1fr; }
-		.app--revizon { padding-right: var(--card-pad-lg); }
 	}
 
 	/* Recherche : titre au-dessus du champ dès que la largeur manque */
@@ -1375,13 +1267,6 @@ const frDate = (d: string) => new Date(`${d}T12:00:00`).toLocaleDateString('fr-F
 		.app-logo { width: 56px; height: 56px; }
 		.app-link { width: 100%; }
 		.app-note { display: block; margin: var(--sp-3) 0 0; text-align: center; }
-		.app--revizon { grid-template-columns: 1fr; row-gap: var(--sp-4); padding: var(--card-pad-lg); }
-		.app--revizon .app-body { grid-column: 1; grid-row: 2; }
-		.app--revizon .app-logo { width: 72px; height: 72px; border-radius: 18px; }
-		.app-shot { display: none; }
-		.app--revizon .app-actions { align-items: stretch; }
-		.app-stores { flex-direction: column; }
-		.app--revizon .app-link--store { padding: 0 var(--sp-3); text-align: center; }
 		.useful-link { border-radius: var(--radius-lg); }
 	}
 
