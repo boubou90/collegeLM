@@ -1,0 +1,179 @@
+---
+/**
+ * Fiche de présentation d'un document PDF d'une page « Ressources » de séquence.
+ * Le contenu décrit est celui réellement lu dans le PDF. Couleur du niveau héritée de main[data-level].
+ */
+import Icon from './Icon.astro';
+
+interface Props {
+  /** Nature du document : « Fiche de connaissances », « Fiche méthode », « Fiche d'activité »… */
+  kind: string;
+  title: string;
+  /** Code de la fiche de connaissances, s'il figure sur le document (ex. SFC1n). */
+  code?: string;
+  contenu: string;
+  apprendre: string;
+  usage: string;
+  pdfUrl: string;
+  pages?: number;
+}
+
+const { kind, title, code, contenu, apprendre, usage, pdfUrl, pages } = Astro.props;
+const pagesLabel = pages ? ` · ${pages} page${pages > 1 ? 's' : ''}` : '';
+---
+
+<article class="resource-doc">
+  <header class="doc-head">
+    <span class="doc-icon" aria-hidden="true"><Icon name="clipboard" /></span>
+    <div>
+      <p class="doc-kind">{kind}{code && <span class="doc-code">{code}</span>}</p>
+      <h3 class="doc-title">{title}</h3>
+    </div>
+  </header>
+
+  <dl class="doc-details">
+    <div>
+      <dt>Ce que contient le document</dt>
+      <dd>{contenu}</dd>
+    </div>
+    <div>
+      <dt>Ce que tu vas apprendre</dt>
+      <dd>{apprendre}</dd>
+    </div>
+    <div>
+      <dt>Quand l'utiliser</dt>
+      <dd>{usage}</dd>
+    </div>
+  </dl>
+
+  <a class="doc-open" href={encodeURI(pdfUrl)} target="_blank" rel="noopener noreferrer">
+    <Icon name="book-open" />
+    <span>Ouvrir le PDF<span class="doc-pages">{pagesLabel}</span></span>
+    <span class="sr-only"> : {title} (nouvel onglet)</span>
+  </a>
+</article>
+
+<style>
+  .resource-doc {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-4);
+    padding: var(--sp-5) var(--sp-5) var(--sp-5) calc(var(--sp-5) + 4px);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+  }
+
+  .resource-doc::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 4px;
+    background: var(--level-grad);
+  }
+
+  .doc-head {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--sp-3);
+  }
+
+  .doc-icon {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius);
+    background: var(--level-soft);
+    color: var(--level-ink);
+    font-size: 1.25rem;
+  }
+
+  .doc-kind {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-2);
+    margin: 0 0 2px;
+    color: var(--level-ink);
+    font-size: var(--fs-meta);
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .doc-code {
+    padding: 0 8px;
+    border-radius: var(--radius-pill);
+    background: var(--level-soft);
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .doc-title {
+    margin: 0;
+    color: var(--title);
+    font-size: var(--fs-h3);
+    font-weight: 800;
+    line-height: 1.3;
+  }
+
+  .doc-details {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+    margin: 0;
+  }
+
+  .doc-details dt {
+    color: var(--muted);
+    font-size: var(--fs-meta);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+
+  .doc-details dd {
+    margin: 0;
+    color: var(--ink);
+    font-size: var(--fs-small);
+    line-height: 1.6;
+  }
+
+  .doc-open {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
+    margin-top: auto;
+    padding: 10px 18px;
+    border-radius: var(--radius-pill);
+    background: var(--level-grad);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: var(--fs-small);
+    text-decoration: none;
+    box-shadow: 0 8px 16px -8px color-mix(in srgb, var(--level) 80%, transparent);
+    transition: transform var(--t-fast) var(--ease-out);
+  }
+
+  .doc-open:hover { transform: translateY(-2px); }
+  .doc-open:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+  .doc-pages { font-weight: 500; opacity: 0.92; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .doc-open { transition: none; }
+    .doc-open:hover { transform: none; }
+  }
+
+  @media (max-width: 640px) {
+    .resource-doc { padding: var(--sp-4) var(--sp-4) var(--sp-4) calc(var(--sp-4) + 4px); }
+    .doc-open { align-self: stretch; justify-content: center; }
+  }
+</style>

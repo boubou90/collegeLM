@@ -14,9 +14,16 @@ interface Props {
   /** Pages de séquence : aucun emplacement publicitaire dans ce gabarit ; seule reste l'annonce
    *  commune avant le pied de page (Layout), placée après tout le contenu pédagogique. */
   singleAd?: boolean;
+  /** Page en noindex,follow (transmis à Layout). */
+  noindex?: boolean;
+  /** Page sans aucune publicité : ni emplacement dans ce gabarit, ni annonce de fin de page ni script
+   *  AdSense (option noAds de Layout). */
+  noAds?: boolean;
 }
 
-const { title, level, description, singleAd = false } = Astro.props;
+const { title, level, description, singleAd = false, noindex = false, noAds = false } = Astro.props;
+// Emplacements publicitaires propres à ce gabarit : absents avec singleAd ou noAds.
+const classAds = !singleAd && !noAds;
 const seo = getSeoMeta(Astro.url.pathname);
 
 // Corrigés : le composant EXISTANT CorrectionUnlock (même fonction unlock-correction, même table,
@@ -103,7 +110,7 @@ const courseSchema = JSON.stringify({
 });
 ---
 
-<Layout title={title} description={description} breadcrumb={false}>
+<Layout title={title} description={description} breadcrumb={false} noindex={noindex} noAds={noAds}>
   <script is:inline type="application/ld+json" set:html={courseSchema}></script>
   <script is:inline type="application/ld+json" set:html={breadcrumbSchema}></script>
   <main data-level={level} data-single-ad={singleAd ? '' : undefined}>
@@ -112,12 +119,12 @@ const courseSchema = JSON.stringify({
     <Breadcrumb />
 
     <!-- Publicité après la navigation : ordinateur uniquement (inchangée) -->
-    {!singleAd && <GoogleAd format="auto" lazy={false} className="mb-6" hideOn="mobile" />}
+    {classAds && <GoogleAd format="auto" lazy={false} className="mb-6" hideOn="mobile" />}
 
     <div class="content-wrapper">
       <slot />{showCorrection && correctionActivity && <CorrectionUnlock client:load activityId={correctionActivity.id} />}
       <!-- Même emplacement en mobile, déplacé sous le début du contenu par le script ci-dessous -->
-      {!singleAd && <GoogleAd format="auto" lazy={true} hideOn="desktop" placement="after-first-block" />}
+      {classAds && <GoogleAd format="auto" lazy={true} hideOn="desktop" placement="after-first-block" />}
     </div>
 
     <script is:inline>
@@ -164,7 +171,7 @@ const courseSchema = JSON.stringify({
     {visitedActivity && <RememberActivity activityId={visitedActivity.id} />}
 
     <!-- Publicité en fin de page -->
-    {!singleAd && <GoogleAd format="rectangle" className="mx-auto mt-8 mb-4" />}
+    {classAds && <GoogleAd format="rectangle" className="mx-auto mt-8 mb-4" />}
   </main>
 </Layout>
 

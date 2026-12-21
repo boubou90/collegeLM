@@ -1,105 +1,133 @@
 ---
 import ClassLayout from '../../../layouts/ClassLayout.astro';
 import BackButton from '../../../components/BackButton.astro';
-import KnowledgeSheet from '../../../components/KnowledgeSheet.astro';
+import ResourceDocument from '../../../components/ResourceDocument.astro';
 
 const level = "4eme";
 
-const resources = [
+// Page « Ressources » de la séquence (audit AdSense, phase 3) : documents réellement présents dans
+// public/documents/4eme/sequence-1/, décrits d'après leur contenu. Les PDF eux-mêmes ne sont pas modifiés.
+const DOCS = '/documents/4eme/sequence-1/activite-1/';
+
+const connaissances = [
   {
-    title: "OST1w - Les intelligences artificielles génératives (IAG), prompts, avantages et biais (Hors programme)",
-    description: "Document synthèse",
-    pdfUrl: "/documents/4eme/sequence-1/activite-1/OST1w - Les intelligences artificielles génératives (IAG), prompts, avantages et biais (Hors programme).pdf"
-  }
+    kind: "Fiche de connaissances",
+    code: "OST1w",
+    title: "Les intelligences artificielles génératives (IAG) : prompts, avantages et biais",
+    contenu: "Ce qu'est une IAG et ce qu'est un prompt, ce qu'elle sait faire (résumer, trouver des idées, expliquer une notion) et ses limites : les hallucinations et sa consommation d'énergie et de données. La fiche rappelle la méthode ACTIF et les règles d'un usage responsable. Le document porte la mention « hors programme ».",
+    apprendre: "Expliquer ce qu'est une IA générative, repérer ses limites et vérifier une réponse avant de l'utiliser.",
+    usage: "Pendant l'activité 1 pour rédiger ta synthèse, puis pour réviser avant le quiz.",
+    pdfUrl: DOCS + "OST1w - Les intelligences artificielles génératives (IAG), prompts, avantages et biais (Hors programme).pdf",
+    pages: 1,
+  },
+  {
+    kind: "Fiche méthode",
+    title: "Créer un prompt efficace avec la méthode ACTIF",
+    contenu: "Les cinq éléments d'un bon prompt (Identité, Contexte, Action, Tonalité, Format), avec pour chacun la question à se poser et un exemple. Un tableau à compléter pour construire ton propre prompt, un exemple de prompt complet et une liste de vérification.",
+    apprendre: "Formuler une demande claire et complète à une IA générative.",
+    usage: "Dans la seconde partie de l'activité 1, quand tu rédiges ton prompt sur l'évolution du smartphone.",
+    pdfUrl: DOCS + "Fiche Eleve - Créer un prompt efficace avec la méthode ACTIF.pdf",
+    pages: 2,
+  },
+];
+
+const activites = [
+  {
+    kind: "Fiche d'activité 1",
+    title: "Utiliser l'IA générative comme assistant personnel",
+    contenu: "La situation de deux élèves : l'un a fait rédiger tout son devoir par ChatGPT, l'autre a comparé des informations trouvées sur Internet. Des QCM et des associations pour distinguer une IAG d'un moteur de recherche et définir algorithme, hallucination et prompt, puis la rédaction d'un prompt avec la méthode ACTIF et ta synthèse.",
+    apprendre: "Comprendre ce qu'une IAG peut faire et ne pas faire, et t'en servir pour progresser plutôt que pour faire le travail à ta place.",
+    usage: "Activité 1 de la séquence.",
+    pdfUrl: DOCS + "4ème - Séquence 0-Activité 1.pdf",
+    pages: 4,
+  },
+  {
+    kind: "Fiche d'activité 2",
+    title: "Le numérique au quotidien : savoir l'utiliser sans danger",
+    contenu: "Des QCM et des associations sur les IA génératives, les objets communicants, les cookies et l'identité numérique. Puis un cas pratique : conseiller un camarade qui utilise une IA pour ses devoirs, une enceinte connectée et un compte Google resté ouvert sur tous ses appareils, avant une analyse de situation et une synthèse.",
+    apprendre: "Repérer les risques d'Internet, des IA génératives et des objets communicants, et appliquer les règles de cybersécurité et de lutte contre la cyberviolence.",
+    usage: "Activité 2 de la séquence.",
+    pdfUrl: DOCS + "4ème - Séquence 1-Activité 2- Fiche d'activité - Fiche Eleves - Le numérique au quotidien _ savoir l’utiliser sans danger.pdf",
+    pages: 4,
+  },
 ];
 ---
 
-<ClassLayout title="Ressources - Séquence 1 - 4ème" level={level}>
+<ClassLayout title="Ressources - Séquence 1 - 4ème" level={level} singleAd>
   <BackButton href={`/${level}/sequence-1/`} />
-  <h1>Ressources - Les intelligences artificielles génératives (IAG)</h1>
+  <h1>Ressources — L'intelligence artificielle générative</h1>
 
-  <section class="resources-section">
-    <h2>Documents de cours</h2>
-    <div class="knowledge-sheets">
-      {resources.map(resource => (
-        <KnowledgeSheet
-          title={resource.title}
-          description={resource.description}
-          pdfUrl={resource.pdfUrl}
-        />
-      ))}
+  <div class="res-intro">
+    <p>Cette page rassemble les documents de la séquence sur l'intelligence artificielle générative : la fiche de connaissances à garder, la fiche méthode pour écrire un bon prompt et les deux fiches d'activité utilisées en classe.</p>
+    <p>Garde-la sous la main pour finir une activité, retrouver une consigne ou réviser avant le quiz. Pour chaque document, tu sais ce qu'il contient, ce qu'il t'apprend et à quel moment t'en servir.</p>
+  </div>
+
+  <section class="res-section" aria-labelledby="res-connaissances">
+    <h2 id="res-connaissances">Fiches à connaître</h2>
+    <div class="res-grid">
+      {connaissances.map((d) => <ResourceDocument {...d} />)}
     </div>
   </section>
+
+  <section class="res-section" aria-labelledby="res-activites">
+    <h2 id="res-activites">Fiches d'activité</h2>
+    <div class="res-grid">
+      {activites.map((d) => <ResourceDocument {...d} />)}
+    </div>
+  </section>
+
+  <p class="res-back"><a href={`/${level}/sequence-1/`}>← Retour à la séquence 1 : l'Intelligence Artificielle</a></p>
 </ClassLayout>
 
 <style>
-  /* LOT C : « Bureau d'études » — titre aligné à gauche à l'encre, documents présentés en nomenclature
-     (liste encadrée, filets, repère 01, 02… de la couleur du niveau). Plus de panneau blanc figé
-     (il restait blanc en mode sombre), plus d'ombre ni de dégradé. Textes et liens inchangés. */
-  h1 {
-    text-align: left;
+  .res-intro {
+    margin: var(--sp-2) 0 var(--sp-6);
+  }
+
+  .res-intro p {
+    max-width: 48rem;
+    margin: 0 0 var(--sp-3);
     color: var(--ink);
-    letter-spacing: -0.02em;
-    margin: var(--sp-5) 0 var(--sp-6);
+    font-size: var(--fs-body);
+    line-height: 1.7;
   }
 
-  .resources-section {
-    margin-top: var(--sp-6);
+  .res-intro p:first-child {
+    color: var(--title);
+    font-size: var(--fs-lead);
+    font-weight: 500;
   }
 
-  .resources-section + .resources-section {
-    margin-top: var(--sp-7);
+  .res-section {
+    margin: var(--sp-6) 0;
   }
 
-  h2 {
-    color: var(--ink);
+  .res-section h2 {
+    color: var(--title);
     font-size: var(--fs-h2);
-    line-height: var(--lh-title);
+    font-weight: 800;
     margin-bottom: var(--sp-4);
   }
 
-  .knowledge-sheets {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    background: var(--surface);
-    border: var(--rule-w-strong) solid var(--rule-strong);
-    border-radius: var(--radius);
-    counter-reset: rep;
+  .res-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-4);
   }
 
-  .knowledge-sheets > :global(.knowledge-sheet) {
-    position: relative;
-    border: 0;
-    border-top: var(--rule-w) solid var(--rule);
-    border-radius: 0;
-    padding: var(--sp-4) var(--sp-5) var(--sp-4) 4.5rem;
-    counter-increment: rep;
+  .res-back {
+    margin: var(--sp-6) 0 0;
+    font-weight: 700;
   }
 
-  .knowledge-sheets > :global(.knowledge-sheet:first-child) {
-    border-top: 0;
-  }
-
-  /* Repère de nomenclature (01, 02…) : décoratif, généré en CSS */
-  .knowledge-sheets > :global(.knowledge-sheet)::before {
-    content: counter(rep, decimal-leading-zero);
-    position: absolute;
-    left: var(--sp-5);
-    top: var(--sp-4);
-    font-family: var(--font-mono);
-    font-size: var(--fs-small);
-    font-weight: 600;
-    line-height: 1.9;
+  .res-back a {
     color: var(--level-ink);
+    text-decoration: none;
   }
 
-  @media (max-width: 640px) {
-    .knowledge-sheets > :global(.knowledge-sheet) {
-      padding: var(--sp-4) var(--sp-4) var(--sp-4) 3.5rem;
-    }
-    .knowledge-sheets > :global(.knowledge-sheet)::before {
-      left: var(--sp-4);
-    }
+  .res-back a:hover { text-decoration: underline; }
+
+  @media (max-width: 760px) {
+    .res-grid { grid-template-columns: 1fr; }
   }
 </style>

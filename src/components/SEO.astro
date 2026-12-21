@@ -7,6 +7,8 @@ interface Props {
   canonicalURL?: string;
   noindex?: boolean;
   type?: string;
+  /** Page sans publicité : pas de préconnexion au serveur AdSense. */
+  noAds?: boolean;
 }
 
 const SITE_NAME = 'La technologie au collège';
@@ -22,6 +24,7 @@ const {
   canonicalURL = Astro.url.href,
   noindex = false,
   type = 'website',
+  noAds = false,
 } = Astro.props;
 
 // Suffixe de marque conservé seulement si le title complet reste lisible dans Google (≤ 65 caractères)
@@ -67,4 +70,4 @@ const isDefaultImage = image === '/images/og-image.jpg';
 
 <!-- Preconnect aux domaines réellement utilisés -->
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
-<link rel="preconnect" href="https://pagead2.googlesyndication.com" />
+{!noAds && <link rel="preconnect" href="https://pagead2.googlesyndication.com" />}

@@ -34,6 +34,9 @@ function lastModified(url) {
   return dates.length ? dates[dates.length - 1] : undefined;
 }
 
+// Pages en noindex,follow exclues du sitemap (pages ressources sans contenu propre, audit AdSense).
+const SITEMAP_EXCLUDED = ['/3eme/sequence-1/resources/', '/4eme/sequence-2/resources/'];
+
 export default defineConfig({
   site: 'https://collegelouisemichel.net',
   integrations: [
@@ -46,6 +49,9 @@ export default defineConfig({
       changefreq: 'weekly',
       priority: 0.7,
       serialize(item) {
+        // Pages ressources orphelines en noindex,follow (audit AdSense) : exclues du sitemap
+        // (une entrée sans retour est ignorée par @astrojs/sitemap).
+        if (SITEMAP_EXCLUDED.some((path) => item.url.endsWith(path))) return undefined;
         const lastmod = lastModified(item.url);
         if (lastmod) item.lastmod = lastmod;
         else delete item.lastmod;

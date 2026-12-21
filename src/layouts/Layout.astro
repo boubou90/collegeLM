@@ -19,6 +19,9 @@ interface Props {
   noindex?: boolean;
   /** Fil d'Ariane affiché par Layout (false quand le gabarit l'affiche lui-même, ex. ClassLayout). */
   breadcrumb?: boolean;
+  /** Page sans publicité : ni script AdSense (donc pas d'annonces automatiques) ni emplacement
+   *  avant le pied de page. Désactivé par défaut ; utilisé par les quiz en noindex. */
+  noAds?: boolean;
 }
 
 const {
@@ -29,6 +32,7 @@ const {
   canonicalURL,
   noindex = false,
   breadcrumb = true,
+  noAds = false,
 } = Astro.props;
 
 // Fil d'Ariane : toutes les pages intérieures (pas l'accueil ni la page 404)
@@ -80,7 +84,7 @@ const courseSchema = isCourse ? JSON.stringify({
     <meta name="generator" content={Astro.generator} />
     <meta name="google-site-verification" content="4OsN4oYdMPyqvw4BnIcwIYVVHrwce9zTEkvwO1WV3Ng" />
 
-    <SEO title={metaTitle} description={metaDescription} noindex={noindex} canonicalURL={pageCanonical} />
+    <SEO title={metaTitle} description={metaDescription} noindex={noindex} canonicalURL={pageCanonical} noAds={noAds} />
     <link rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/" />
 
     <!-- Refonte « Atelier lumineux » : police du système (aucun fichier de police à précharger). -->
@@ -94,8 +98,11 @@ const courseSchema = isCourse ? JSON.stringify({
     </style>
 
     <!-- Google AdSense -->
-    <script is:inline async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1488538824613314"
-      crossorigin="anonymous"></script>
+    {/* Absent des pages noAds (quiz en noindex) : pas d'annonces automatiques. */}
+    {!noAds && (
+      <script is:inline async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1488538824613314"
+        crossorigin="anonymous"></script>
+    )}
 
     <!-- Données structurées : identité du site.
          Site pédagogique PERSONNEL d'un enseignant — ce n'est pas le site officiel du collège.
@@ -197,9 +204,11 @@ const courseSchema = isCourse ? JSON.stringify({
     </aside>
 
     <!-- T9 : Ad avant footer (optimisation AdSense) -->
-    <div class="footer-ad">
-      <GoogleAd slot="6632233129" format="auto" lazy={true} />
-    </div>
+    {!noAds && (
+      <div class="footer-ad">
+        <GoogleAd slot="6632233129" format="auto" lazy={true} />
+      </div>
+    )}
 
     <footer class="site-footer">
       <div class="footer-inner">
