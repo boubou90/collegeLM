@@ -2,6 +2,9 @@
 import ClassLayout from '../../../layouts/ClassLayout.astro';
 import SequencePresentation from '../../../components/SequencePresentation.astro';
 import ActivityLinks from '../../../components/ActivityLinks.astro';
+import SequenceObjectives from '../../../components/SequenceObjectives.astro';
+import SequenceNotions from '../../../components/SequenceNotions.astro';
+import { getSequenceGuide } from '../../../data/sequenceGuides';
 import BackButton from '../../../components/BackButton.astro';
 
 const description = "Comprendre l’évolution des outils d’écriture en étudiant leurs fonctions, leurs principes techniques, leurs familles et leurs lignées.";
@@ -12,20 +15,29 @@ const activities = [
     description: "Comprendre l’évolution des outils d’écriture en étudiant leurs fonctions, leurs principes techniques, leurs familles et leurs lignées."
   }
 ];
+
+// Présentation pédagogique (phase 2 de l'audit AdSense) : textes dans src/data/sequenceGuides.ts
+const guide = getSequenceGuide('5eme', 3)!;
+const activitiesWithSummary = activities.map((a, i) => ({ ...a, summary: guide.etapes[i] }));
 ---
 
-<ClassLayout title="Séquence 3 – Comprendre l'évolution des outils d'écriture - 5ème" level="5eme">
+<ClassLayout title="Séquence 3 – Comprendre l'évolution des outils d'écriture - 5ème" level="5eme" singleAd>
   <BackButton href="/5eme/" />
   <h1>Séquence 3 – Comprendre l'évolution des outils d'écriture</h1>
 
   <SequencePresentation
-    title="Comprendre l'évolution des outils d'écriture"
+    intro={guide.intro}
+    title="Présentation de la séquence"
     description={description}
     activities={activities.map(a => a.description)}
     question="Comment faire pour classer ces outils d'écriture et expliquer leurs évolutions ?"
   />
 
-  <ActivityLinks sequenceNumber={3} activities={activities} level="5eme" />
+  <SequenceObjectives objectifs={guide.objectifs} />
+
+  <ActivityLinks sequenceNumber={3} activities={activitiesWithSummary} level="5eme" heading="Ton parcours" />
+
+  <SequenceNotions notions={guide.notions} competences={guide.competences} />
 </ClassLayout>
 
 <style>

@@ -1,0 +1,177 @@
+---
+/**
+ * Notions clés et compétences du programme d'une séquence (données : src/data/sequenceGuides.ts).
+ * Couleur du niveau héritée de main[data-level].
+ */
+import type { SequenceGuide } from '../data/sequenceGuides';
+
+interface Props {
+  notions: SequenceGuide['notions'];
+  competences: SequenceGuide['competences'];
+}
+
+const { notions, competences } = Astro.props;
+---
+
+<section class="seq-notions" aria-labelledby="seq-notions-title">
+  <h2 id="seq-notions-title" class="seq-block-title">Les notions clés</h2>
+  <dl class="notions-grid">
+    {notions.map((n) => (
+      <div class="notion">
+        <dt>{n.terme}</dt>
+        <dd>{n.definition}</dd>
+      </div>
+    ))}
+  </dl>
+
+  {competences.length > 0 && (
+    <div class="competences">
+      <h3 class="competences-title">Compétences du programme travaillées</h3>
+      <ul class="competences-list" role="list">
+        {competences.map((c) => (
+          <li class="competence">
+            <span class="competence-code">{c.code}</span>
+            {c.libelle && <span class="competence-label">{c.libelle}</span>}
+            {c.details && (c.details.some((d) => d.includes('—'))
+              ? <ul class="competence-details competence-details--list" role="list">{c.details.map((d) => <li>{d}</li>)}</ul>
+              : <span class="competence-details">{c.details.join(' · ')}</span>)}
+          </li>
+        ))}
+      </ul>
+    </div>
+  )}
+</section>
+
+<style>
+  .seq-notions {
+    margin: var(--sp-7) 0 var(--sp-5);
+  }
+
+  .seq-block-title {
+    color: var(--title);
+    font-size: var(--fs-h2);
+    font-weight: 800;
+    margin-bottom: var(--sp-4);
+  }
+
+  .notions-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--sp-3);
+    margin: 0;
+  }
+
+  .notion {
+    position: relative;
+    padding: var(--sp-4) var(--sp-4) var(--sp-4) calc(var(--sp-4) + 4px);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+  }
+
+  .notion::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 4px;
+    background: var(--level-grad);
+  }
+
+  .notion dt {
+    color: var(--level-ink);
+    font-weight: 800;
+    font-size: var(--fs-body);
+    line-height: 1.3;
+    margin-bottom: var(--sp-1);
+  }
+
+  .notion dd {
+    margin: 0;
+    color: var(--graphite);
+    font-size: var(--fs-small);
+    line-height: 1.55;
+  }
+
+  .competences {
+    margin-top: var(--sp-5);
+    padding: var(--sp-4) var(--sp-5);
+    background: var(--level-soft);
+    border-radius: var(--radius-lg);
+  }
+
+  .competences-title {
+    color: var(--level-ink);
+    font-size: var(--fs-small);
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin: 0 0 var(--sp-3);
+  }
+
+  .competences-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+  }
+
+  .competence {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--sp-1) var(--sp-3);
+    color: var(--ink);
+    font-size: var(--fs-small);
+    line-height: 1.5;
+  }
+
+  .competence-code {
+    flex-shrink: 0;
+    display: inline-block;
+    min-width: 4.25rem;
+    padding: 1px 10px;
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+    color: var(--level-ink);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+  }
+
+  .competence-details {
+    flex-basis: 100%;
+    padding-left: calc(4.25rem + var(--sp-3));
+    color: var(--muted);
+    font-size: var(--fs-meta);
+  }
+
+  .competence-details--list {
+    list-style: none;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  @media (max-width: 960px) {
+    .notions-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  /* Pages de séquence (annonce unique) : sur mobile, espace resserré entre la fin du contenu et la
+     section auteur. Ce composant n'existe que sur les pages de séquence : aucun effet ailleurs. */
+  @media (max-width: 640px) {
+    :global(main[data-single-ad]) { padding-bottom: var(--sp-4); }
+    :global(main[data-single-ad] ~ .author-section) { margin-top: var(--sp-5); }
+  }
+
+  @media (max-width: 640px) {
+    .seq-notions { margin-bottom: 0; }
+    .notions-grid { grid-template-columns: 1fr; }
+    .competences { padding: var(--sp-4); }
+    .competence-details { padding-left: 0; }
+  }
+</style>

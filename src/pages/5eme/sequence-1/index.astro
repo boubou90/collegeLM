@@ -4,6 +4,9 @@ import SequencePresentation from '../../../components/SequencePresentation.astro
 import ActivityLinks from '../../../components/ActivityLinks.astro';
 import BackButton from '../../../components/BackButton.astro';
 import SequenceExtraLinks from '../../../components/SequenceExtraLinks.astro';
+import SequenceObjectives from '../../../components/SequenceObjectives.astro';
+import SequenceNotions from '../../../components/SequenceNotions.astro';
+import { getSequenceGuide } from '../../../data/sequenceGuides';
 
 const description = "Dans cette séquence, les élèves apprennent à comprendre les réseaux et leur fonctionnement, des différents composants nécessaires pour créer un réseau informatique jusqu'à la circulation des informations à l'intérieur.";
 
@@ -30,24 +33,33 @@ const activities = [
     type: "activite" as const
   }
 ];
+
+// Présentation pédagogique (phase 2 de l'audit AdSense) : textes dans src/data/sequenceGuides.ts
+const guide = getSequenceGuide('5eme', 1)!;
+const activitiesWithSummary = activities.map((a, i) => ({ ...a, summary: guide.etapes[i] }));
 ---
 
-<ClassLayout title="Séquence 1 - 5ème" level="5eme">
+<ClassLayout title="Séquence 1 - 5ème" level="5eme" singleAd>
   <BackButton href="/5eme/" />
   <h1>Séquence 1 — Les réseaux informatiques</h1>
   
   <SequencePresentation 
     title="Présentation de la séquence"
     description={description}
+    intro={guide.intro}
     activities={activities.map(a => a.description)}
     question="Comment les ordinateurs d'un réseau local communiquent-ils entre eux pour partager des informations ?"
   />
 
-  <ActivityLinks sequenceNumber={1} activities={activities} level="5eme" />
+  <SequenceObjectives objectifs={guide.objectifs} />
+
+  <ActivityLinks sequenceNumber={1} activities={activitiesWithSummary} level="5eme" heading="Ton parcours" />
 
   <SequenceExtraLinks links={[
     { href: '/5eme/sequence-1/resources/', title: 'Ressources', description: 'Fiches de cours sur le réseau local, les composants d\'un réseau et les adresses IP' },
   ]} />
+
+  <SequenceNotions notions={guide.notions} competences={guide.competences} />
 </ClassLayout>
 
 <style>

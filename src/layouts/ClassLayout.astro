@@ -11,9 +11,12 @@ interface Props {
   title: string;
   level: string;
   description?: string;
+  /** Pages de séquence : aucun emplacement publicitaire dans ce gabarit ; seule reste l'annonce
+   *  commune avant le pied de page (Layout), placée après tout le contenu pédagogique. */
+  singleAd?: boolean;
 }
 
-const { title, level, description } = Astro.props;
+const { title, level, description, singleAd = false } = Astro.props;
 const seo = getSeoMeta(Astro.url.pathname);
 
 // Corrigés : le composant EXISTANT CorrectionUnlock (même fonction unlock-correction, même table,
@@ -103,18 +106,18 @@ const courseSchema = JSON.stringify({
 <Layout title={title} description={description} breadcrumb={false}>
   <script is:inline type="application/ld+json" set:html={courseSchema}></script>
   <script is:inline type="application/ld+json" set:html={breadcrumbSchema}></script>
-  <main data-level={level}>
+  <main data-level={level} data-single-ad={singleAd ? '' : undefined}>
     <!-- LOT 5, phase 2 : fil d'Ariane seul, au même emplacement que l'ancienne barre de contexte
          (la recherche et les raccourcis de 3ème sont passés dans l'en-tête unique). -->
     <Breadcrumb />
 
     <!-- Publicité après la navigation : ordinateur uniquement (inchangée) -->
-    <GoogleAd format="auto" lazy={false} className="mb-6" hideOn="mobile" />
+    {!singleAd && <GoogleAd format="auto" lazy={false} className="mb-6" hideOn="mobile" />}
 
     <div class="content-wrapper">
       <slot />{showCorrection && correctionActivity && <CorrectionUnlock client:load activityId={correctionActivity.id} />}
       <!-- Même emplacement en mobile, déplacé sous le début du contenu par le script ci-dessous -->
-      <GoogleAd format="auto" lazy={true} hideOn="desktop" placement="after-first-block" />
+      {!singleAd && <GoogleAd format="auto" lazy={true} hideOn="desktop" placement="after-first-block" />}
     </div>
 
     <script is:inline>
@@ -161,7 +164,7 @@ const courseSchema = JSON.stringify({
     {visitedActivity && <RememberActivity activityId={visitedActivity.id} />}
 
     <!-- Publicité en fin de page -->
-    <GoogleAd format="rectangle" className="mx-auto mt-8 mb-4" />
+    {!singleAd && <GoogleAd format="rectangle" className="mx-auto mt-8 mb-4" />}
   </main>
 </Layout>
 

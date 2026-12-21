@@ -2,6 +2,9 @@
 import ClassLayout from '../../../layouts/ClassLayout.astro';
 import SequencePresentation from '../../../components/SequencePresentation.astro';
 import ActivityLinks from '../../../components/ActivityLinks.astro';
+import SequenceObjectives from '../../../components/SequenceObjectives.astro';
+import SequenceNotions from '../../../components/SequenceNotions.astro';
+import { getSequenceGuide } from '../../../data/sequenceGuides';
 import BackButton from '../../../components/BackButton.astro';
 
 const description = `Dans cette séquence, les élèves explorent le smartphone comme système de création, de stockage et de partage de fichiers numériques. Ils comprennent comment les données circulent dans les réseaux et sont stockées dans des infrastructures numériques, avant d'analyser les incidences du stockage et de la circulation massive des données :`;
@@ -14,20 +17,29 @@ const activities = [
 ];
 
 const level = "3eme";
+
+// Présentation pédagogique (phase 2 de l'audit AdSense) : textes dans src/data/sequenceGuides.ts
+const guide = getSequenceGuide('3eme', 5)!;
+const activitiesWithSummary = activities.map((a, i) => ({ ...a, summary: guide.etapes[i] }));
 ---
 
-<ClassLayout title="Séquence 5 – Datas : Le poids caché de nos vies numériques - 3ème" level={level}>
+<ClassLayout title="Séquence 5 – Datas : Le poids caché de nos vies numériques - 3ème" level={level} singleAd>
   <BackButton href={`/${level}/`} />
   <h1>Séquence 5 – Datas : Le poids caché de nos vies numériques</h1>
 
   <SequencePresentation
-    title="Du smartphone aux centres de données : quand nos fichiers voyagent dans le monde entier"
+    intro={guide.intro}
+    title="Présentation de la séquence"
     description={description}
     activities={activities.map(a => a.description)}
     question="Comment des fichiers qui ne pèsent (presque) rien dans nos téléphones peuvent-ils avoir un poids énorme pour la société ?"
   />
 
-  <ActivityLinks sequenceNumber={5} activities={activities} level={level} />
+  <SequenceObjectives objectifs={guide.objectifs} />
+
+  <ActivityLinks sequenceNumber={5} activities={activitiesWithSummary} level={level} heading="Ton parcours" />
+
+  <SequenceNotions notions={guide.notions} competences={guide.competences} />
 </ClassLayout>
 
 <style>

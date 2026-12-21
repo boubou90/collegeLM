@@ -1,0 +1,80 @@
+---
+/**
+ * Objectifs d'apprentissage d'une séquence (données : src/data/sequenceGuides.ts).
+ * Couleur du niveau héritée de main[data-level] (tokens --level, --level-ink, --level-soft).
+ */
+import Icon from './Icon.astro';
+
+interface Props {
+  objectifs: string[];
+}
+
+const { objectifs } = Astro.props;
+---
+
+<section class="seq-objectives" aria-labelledby="seq-objectives-title">
+  <h2 id="seq-objectives-title" class="seq-block-title">Ce que tu vas apprendre</h2>
+  <ul class="objectives-grid" role="list">
+    {objectifs.map((o) => (
+      <li class="objective">
+        <span class="objective-icon" aria-hidden="true"><Icon name="check" /></span>
+        <span>{o}</span>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .seq-objectives {
+    margin: var(--sp-6) 0 var(--sp-7);
+  }
+
+  .seq-block-title {
+    color: var(--title);
+    font-size: var(--fs-h2);
+    font-weight: 800;
+    margin-bottom: var(--sp-4);
+  }
+
+  .objectives-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-3);
+  }
+
+  .objective {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--sp-3);
+    padding: var(--sp-4);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    color: var(--ink);
+    font-size: var(--fs-body);
+    line-height: 1.5;
+  }
+
+  .objective-icon {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    margin-top: -1px;
+    border-radius: 50%;
+    background: var(--level-soft);
+    color: var(--level-ink);
+    font-size: 1rem;
+  }
+
+  @media (max-width: 640px) {
+    .objectives-grid { grid-template-columns: 1fr; }
+    .objective { padding: var(--sp-3) var(--sp-4); }
+  }
+</style>
