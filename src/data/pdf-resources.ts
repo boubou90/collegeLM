@@ -22,19 +22,9 @@ export const sequence1Resources: SequenceResources = {
       title: "Les composants d'un réseau",
       description: "Le rôle d'un terminal, d'une carte réseau, des liaisons (filaires ou non filaires), d'un commutateur, d'un routeur, d'un serveur",
       pdfUrl: "/documents/5eme/sequence-1/resources/fiche-2-composants.pdf"
-    },
-    {
-      title: "Les adresses IP et le routage",
-      description: "Le rôle et la structure d'une adresse IP, des tables de routage",
-      pdfUrl: "/documents/5eme/sequence-1/resources/fiche-3-adresses-ip.pdf"
     }
   ],
   studentResources: [
-    {
-      title: "Trame Page de Garde",
-      description: "Modèle de page de garde à utiliser pour vos documents",
-      pdfUrl: "/documents/5eme/sequence-1/resources/trame-pdg.pdf"
-    },
     {
       title: "Guide de prise de notes",
       description: "Comment organiser vos notes de cours efficacement",
@@ -73,11 +63,6 @@ export const sequence2Resources: SequenceResources = {
     }
   ],
   studentResources: [
-    {
-      title: "Trame Page de Garde",
-      description: "Modèle de page de garde à utiliser pour vos documents",
-      pdfUrl: "/documents/5eme/sequence-2/resources/trame-pdg.pdf"
-    },
     {
       title: "Guide - Protection des données",
       description: "Comment protéger ses données personnelles",

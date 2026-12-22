@@ -4,12 +4,7 @@ import ActivitySection from '../../../components/ActivitySection.astro';
 import BackButton from '../../../components/BackButton.astro';
 import '../../../styles/fiche-activite.css';
 
-const documents = [
-  {
-    title: "Trame de page de garde (fichier actuellement illisible)",
-    pdfUrl: "/documents/5eme/sequence-1/resources/trame-pdg.pdf"
-  }
-];
+const documents: { title: string; pdfUrl: string }[] = [];
 ---
 
 <ClassLayout title="Activité 5 - Séquence 1 - 5ème" level="5eme">
@@ -59,7 +54,7 @@ const documents = [
       <div class="section-bloc">
         <h3>Ce que l'on trouve sur une page de garde</h3>
         <p>Une page de garde permet d'identifier un document du premier coup d'œil. Celle du classeur de technologie, visible dans la situation de l'activité 1, indique notamment à qui appartient le classeur (nom, prénom) et, pour chaque année du cycle 4, l'année scolaire, la classe et le professeur.</p>
-        <p class="section-info">La trame en PDF ne s'ouvre pas correctement pour le moment : demande la page de garde papier à ton professeur.</p>
+        <p class="section-info">Demande la page de garde papier à ton professeur.</p>
       </div>
 
     </div>
