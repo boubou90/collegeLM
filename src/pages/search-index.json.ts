@@ -53,8 +53,8 @@ function typeOf(url: string): string {
   return 'Page';
 }
 
-// Exclus : page sans contenu pédagogique ; page de ressources dont tous les documents sont introuvables.
-const EXCLUDED = new Set(['/politique-confidentialite/', '/4eme/sequence-2/resources/', '/3eme/sequence-1/resources/']);
+// Exclus : pages sans contenu pédagogique (institutionnelles) ; page de ressources dont tous les documents sont introuvables.
+const EXCLUDED = new Set(['/politique-confidentialite/', '/a-propos/', '/contact/', '/mentions-legales/', '/4eme/sequence-2/resources/', '/3eme/sequence-1/resources/']);
 
 export function GET() {
   const entries: SearchEntry[] = [];

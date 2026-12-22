@@ -32,6 +32,18 @@ export const seoMeta: Record<string, SeoMeta> = {
     title: 'Politique de confidentialité',
     description: 'Politique de confidentialité de collegelouisemichel.net : responsable du traitement, données collectées, cookies et publicités, et vos droits RGPD.',
   },
+  '/a-propos/': {
+    title: 'À propos du site',
+    description: 'Site pédagogique personnel de M. Bouteba, professeur de technologie : cours, activités et quiz gratuits pour la 5ème, la 4ème et la 3ème, alignés sur le programme officiel.',
+  },
+  '/contact/': {
+    title: 'Contact',
+    description: 'Contacter collegelouisemichel.net : signaler une erreur ou un lien cassé, poser une question sur une ressource ou exercer vos droits sur vos données.',
+  },
+  '/mentions-legales/': {
+    title: 'Mentions légales',
+    description: 'Mentions légales de collegelouisemichel.net : éditeur, directeur de la publication, hébergeur, propriété intellectuelle et publicité.',
+  },
 
   // ── Niveaux ──────────────────────────────────────────────────────
   '/5eme/': {
