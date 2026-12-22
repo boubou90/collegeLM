@@ -77,6 +77,10 @@ const frDate = (d: string) => new Date(`${d}T12:00:00`).toLocaleDateString('fr-F
 							</picture>
 							Réviser avec RevizON<span class="sr-only"> (nouvel onglet)</span>
 						</a>
+						<a href="https://orientation3e.com" target="_blank" rel="noopener noreferrer" class="btn btn-o360">
+							<img src="/images/orientation360/logo-orientation-360.svg" alt="" class="btn-o360-logo" width="30" height="30" />
+							Préparer mon orientation<span class="sr-only"> avec Orientation 360 (nouvel onglet)</span>
+						</a>
 					</div>
 					<ul class="hero-concepts" role="list">
 						<li>Créer</li>
@@ -150,7 +154,12 @@ const frDate = (d: string) => new Date(`${d}T12:00:00`).toLocaleDateString('fr-F
 				</section>
 			</div>
 
-			<!-- ── Outils externes : RevizON et Orientation 3e ── -->
+			<!-- ── Outils externes : RevizON et Orientation 360, deux outils complémentaires ── -->
+			<section class="tools" aria-labelledby="tools-title">
+			<div class="sec-head tools-head">
+				<h2 id="tools-title">Deux outils pour aller plus loin</h2>
+				<p class="tools-lead">Réviser le Brevet avec RevizON, préparer ton orientation avec Orientation 360.</p>
+			</div>
 			<div class="apps">
 				<!-- Bannière RevizON : visuel officiel de l'application, affiché tel quel (aucun contenu recréé en HTML) -->
 				<section class="revizon-banner" id="revizon" aria-labelledby="revizon-title">
@@ -181,21 +190,52 @@ const frDate = (d: string) => new Date(`${d}T12:00:00`).toLocaleDateString('fr-F
 					</li>
 				</ul>
 
-				<section class="app" aria-labelledby="orientation-title">
-					<img src="/images/logo-orientation3e.png" alt="Logo Orientation 3e" class="app-logo" width="72" height="72" loading="lazy" />
-					<div class="app-body">
-						<p class="eyebrow">Outil d'aide à l'orientation</p>
-						<h2 id="orientation-title" class="app-title">Orientation 3e&nbsp;: choisis ton avenir</h2>
-						<p class="app-desc">
-							Orientation 3e t'aide à y voir plus clair sur les filières, les lycées et les choix à faire après la 3<sup>e</sup>.
+				<!-- Carte Orientation 360 : identité de l'outil (crème, bleu nuit, orange, couleurs des rubriques
+				     Métiers / Formations / Lycées), symbole et photos repris du projet Orientation 360 -->
+				<section class="o360" id="orientation-360" aria-labelledby="o360-title">
+					<div class="o360-body">
+						<p class="o360-brand">
+							<img src="/images/orientation360/logo-orientation-360.svg" alt="" class="o360-logo" width="44" height="44" loading="lazy" />
+							<span>Orientation 360</span>
 						</p>
-						<a href="https://www.orientation3e.com/" target="_blank" rel="noopener noreferrer" class="app-link">
-							Découvrir Orientation 3e <span aria-hidden="true">→</span><span class="sr-only"> (nouvel onglet)</span>
+						<h2 id="o360-title" class="o360-title">Prépare ton orientation après la 3<sup>e</sup></h2>
+						<p class="o360-desc">
+							Découvre les métiers, explore les formations et trouve ton lycée à Paris. Orientation 360 t'aide à construire un projet qui te ressemble, avec des informations issues de sources officielles.
+						</p>
+						<ul class="o360-pillars" role="list">
+							<li class="o360-pillar o360-pillar--metiers">
+								<span class="o360-pillar-name">Métiers</span>
+								<span class="o360-pillar-desc">Des fiches claires sur des métiers concrets</span>
+							</li>
+							<li class="o360-pillar o360-pillar--formations">
+								<span class="o360-pillar-name">Formations</span>
+								<span class="o360-pillar-desc">CAP, bac pro, voie générale et technologique</span>
+							</li>
+							<li class="o360-pillar o360-pillar--lycees">
+								<span class="o360-pillar-name">Lycées</span>
+								<span class="o360-pillar-desc">Les lycées parisiens et leurs formations</span>
+							</li>
+						</ul>
+						<a href="https://orientation3e.com" target="_blank" rel="noopener noreferrer" class="o360-cta">
+							Découvrir Orientation 360 <span aria-hidden="true">→</span><span class="sr-only"> (nouvel onglet)</span>
 						</a>
-						<p class="app-note">Ton avenir commence ici&nbsp;!</p>
+					</div>
+					<!-- Photos d'Orientation 360 (décoratives : l'information est dans le texte) -->
+					<div class="o360-visual" aria-hidden="true">
+						<picture class="o360-photo o360-photo--metiers">
+							<source type="image/avif" srcset="/images/orientation360/o360-metiers-400.avif 400w, /images/orientation360/o360-metiers-640.avif 640w" sizes="(max-width: 960px) 50vw, 260px" />
+							<source type="image/webp" srcset="/images/orientation360/o360-metiers-400.webp 400w, /images/orientation360/o360-metiers-640.webp 640w" sizes="(max-width: 960px) 50vw, 260px" />
+							<img src="/images/orientation360/o360-metiers.jpg" alt="" width="640" height="720" loading="lazy" decoding="async" />
+						</picture>
+						<picture class="o360-photo o360-photo--formations">
+							<source type="image/avif" srcset="/images/orientation360/o360-formations-400.avif 400w, /images/orientation360/o360-formations-640.avif 640w" sizes="(max-width: 960px) 50vw, 260px" />
+							<source type="image/webp" srcset="/images/orientation360/o360-formations-400.webp 400w, /images/orientation360/o360-formations-640.webp 640w" sizes="(max-width: 960px) 50vw, 260px" />
+							<img src="/images/orientation360/o360-formations.jpg" alt="" width="640" height="480" loading="lazy" decoding="async" />
+						</picture>
 					</div>
 				</section>
 			</div>
+			</section>
 
 			<!-- ── Actualités (données réelles : src/data/actualites.ts) ── -->
 			<section class="news" aria-labelledby="news-title">
@@ -280,9 +320,9 @@ const frDate = (d: string) => new Date(`${d}T12:00:00`).toLocaleDateString('fr-F
 						</a>
 					</li>
 					<li>
-						<a href="https://www.orientation3e.com/" target="_blank" rel="noopener noreferrer" class="useful-link">
-							<img src="/images/logo-orientation3e.png" alt="Logo Orientation 3e" class="useful-link-logo" width="32" height="32" />
-							<span class="useful-link-name">Orientation 3e</span>
+						<a href="https://orientation3e.com" target="_blank" rel="noopener noreferrer" class="useful-link">
+							<img src="/images/orientation360/logo-orientation-360.svg" alt="Logo Orientation 360" class="useful-link-logo useful-link-logo--o360" width="32" height="32" />
+							<span class="useful-link-name">Orientation 360</span>
 							<span class="sr-only"> (nouvel onglet)</span>
 						</a>
 					</li>
@@ -475,6 +515,13 @@ const frDate = (d: string) => new Date(`${d}T12:00:00`).toLocaleDateString('fr-F
 		.hero-cta-group { grid-auto-flow: row; width: 100%; }
 	}
 	.hero .btn:focus-visible { outline: 3px solid #ffffff; outline-offset: 3px; }
+	/* Trois boutons : « Découvrir mon niveau » sur toute la largeur, puis RevizON et Orientation 360
+	   côte à côte (même largeur) ; l'un sous l'autre quand la place manque (règles ci-dessus). */
+	.hero-cta-group { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row; }
+	.hero-cta-group .btn-primary { grid-column: 1 / -1; }
+	@media (min-width: 961px) and (max-width: 1199px), (max-width: 720px) {
+		.hero-cta-group { grid-template-columns: minmax(0, 1fr); }
+	}
 
 	.btn-primary {
 		background: #ffffff;
@@ -496,6 +543,18 @@ const frDate = (d: string) => new Date(`${d}T12:00:00`).toLocaleDateString('fr-F
 		width: 30px;
 		height: 30px;
 		border-radius: 50%;
+		flex-shrink: 0;
+	}
+	/* Accès Orientation 360 : même traitement que RevizON, avec le symbole d'Orientation 360 */
+	.btn-o360 {
+		background: rgba(15, 23, 42, 0.28);
+		border-color: rgba(255, 255, 255, 0.45);
+		color: #ffffff;
+	}
+	.btn-o360:hover { background: rgba(15, 23, 42, 0.4); }
+	.btn-o360-logo {
+		width: 30px;
+		height: 30px;
 		flex-shrink: 0;
 	}
 
@@ -829,93 +888,170 @@ const frDate = (d: string) => new Date(`${d}T12:00:00`).toLocaleDateString('fr-F
 		border-radius: var(--radius-lg);
 	}
 
-	/* ── RevizON et Orientation 3e ── */
+	/* ── Outils externes : RevizON et Orientation 360 ── */
+	.tools-head { flex-direction: column; align-items: flex-start; gap: var(--sp-1); }
+	.tools-lead {
+		font-size: var(--fs-lead);
+		line-height: 1.5;
+		color: var(--graphite);
+		max-width: 60ch;
+	}
+
 	.apps {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--sp-4);
 	}
 
-	.app {
-		position: relative;
+	/* Carte Orientation 360 : couleurs de l'outil (orientation3e.com, thème « Carnet d'exploration ») */
+	.o360 {
+		--o360-bg: #FCF9F3;          /* crème */
+		--o360-ink: #0D1C42;         /* bleu nuit : 15,8:1 sur crème */
+		--o360-text: #3A4566;        /* texte courant : 9,0:1 */
+		--o360-rule: #E9E2D6;
+		--o360-orange: #E86518;      /* orange du symbole */
+		--o360-orange-ink: #B04200;  /* orange d'Orientation 360 (#C14900) assombri : 5,5:1 sur crème */
+		--o360-cta-bg: #0D1C42;
+		--o360-cta-ink: #FDFBF9;
+		--o360-metiers: #B04200;     --o360-metiers-soft: #FFECD1; /* 5,0:1 */
+		--o360-formations: #005EB3;  --o360-formations-soft: #DFF3FF;
+		--o360-lycees: #8031C0;      --o360-lycees-soft: #F6ECFF;
 		display: grid;
-		grid-template-columns: 72px minmax(0, 1fr);
-		align-items: start;
-		gap: var(--sp-5);
-		padding: var(--card-pad-lg);
-		background: var(--surface);
-		border: 1px solid var(--rule);
+		grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+		align-items: stretch;
+		gap: var(--sp-7);
+		padding: var(--sp-7);
+		background: var(--o360-bg);
+		border: 1px solid var(--o360-rule);
 		border-radius: var(--radius-xl);
-		box-shadow: var(--shadow-sm);
+		box-shadow: var(--shadow-lg);
+		color: var(--o360-text);
 		overflow: hidden;
 	}
-
-	.app-logo {
-		width: 72px;
-		height: 72px;
-		border-radius: 18px;
-		border: 1px solid var(--rule);
-		box-shadow: var(--shadow-sm);
+	:global([data-theme='dark']) .o360 {
+		--o360-bg: #141A36;
+		--o360-ink: #F8F5EF;
+		--o360-text: #C9CEE0;
+		--o360-rule: #2A3358;
+		--o360-orange-ink: #FB9D59;
+		--o360-cta-bg: #F8F5EF;
+		--o360-cta-ink: #0D1C42;
+		--o360-metiers: #FB9D59;     --o360-metiers-soft: #47270F;
+		--o360-formations: #6AB1F3;  --o360-formations-soft: #12304A;
+		--o360-lycees: #C797FD;      --o360-lycees-soft: #39264C;
 	}
 
-	.app-title {
-		margin: var(--sp-1) 0 var(--sp-2);
-		font-size: var(--fs-h3);
+	.o360-body { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+
+	.o360-brand {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--sp-3);
+		margin: 0;
+		font-size: 1.125rem;
 		font-weight: 800;
-		color: var(--title);
+		letter-spacing: -0.01em;
+		color: var(--o360-ink);
+	}
+	.o360-logo { width: 44px; height: 44px; flex-shrink: 0; }
+
+	.o360-title {
+		margin: var(--sp-4) 0 var(--sp-3);
+		font-size: clamp(1.625rem, 1.2rem + 1.4vw, 2.25rem);
+		font-weight: 800;
+		line-height: 1.15;
+		letter-spacing: -0.02em;
+		color: var(--o360-ink);
+	}
+	.o360-title sup { font-size: 0.55em; }
+
+	.o360-desc {
+		max-width: 56ch;
+		font-size: 1rem;
+		line-height: 1.6;
+		color: var(--o360-text);
 	}
 
-	.app-desc {
-		font-size: 0.9375rem;
-		color: var(--graphite);
-		max-width: 60ch;
-	}
-
-	.app-benefits {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--sp-1) var(--sp-4);
+	/* Les trois rubriques d'Orientation 360, chacune dans sa couleur */
+	.o360-pillars {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: var(--sp-3);
+		width: 100%;
 		list-style: none;
-		margin: var(--sp-3) 0 0;
+		margin: var(--sp-5) 0 0;
 		padding: 0;
-		font-size: var(--fs-small);
-		color: var(--ink);
 	}
-
-	.app-benefits li::before {
-		content: '✓';
-		margin-right: var(--sp-1);
-		color: var(--success);
-		font-weight: 700;
+	.o360-pillar {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+		padding: var(--sp-3) var(--sp-4);
+		border-radius: 16px;
+		border-top: 4px solid var(--pillar);
+		background: var(--pillar-soft);
 	}
+	.o360-pillar--metiers { --pillar: var(--o360-metiers); --pillar-soft: var(--o360-metiers-soft); }
+	.o360-pillar--formations { --pillar: var(--o360-formations); --pillar-soft: var(--o360-formations-soft); }
+	.o360-pillar--lycees { --pillar: var(--o360-lycees); --pillar-soft: var(--o360-lycees-soft); }
+	.o360-pillar-name { font-weight: 800; font-size: 1rem; color: var(--pillar); }
+	.o360-pillar-desc { font-size: var(--fs-small); line-height: 1.4; color: var(--o360-ink); }
 
-	.app-link {
+	.o360-cta {
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
 		gap: var(--sp-2);
 		min-height: var(--btn-h);
-		margin-top: var(--sp-4);
-		padding: 0 var(--btn-pad-x);
+		margin-top: var(--sp-6);
+		padding: 0 var(--sp-6);
 		font-size: var(--btn-fs);
-		border-radius: var(--radius-pill);
-		background: #ECFDF5;
-		color: #047857;
 		font-weight: 700;
 		text-decoration: none;
-		transition: transform var(--t-fast) var(--ease-out);
+		border-radius: var(--radius-pill);
+		background: var(--o360-cta-bg);
+		color: var(--o360-cta-ink);
+		box-shadow: 0 10px 24px -8px rgba(13, 28, 66, 0.45);
+		transition: transform var(--t-fast) var(--ease-out), box-shadow var(--t-fast);
 	}
-	:global([data-theme='dark']) .app-link { background: rgba(16, 185, 129, 0.16); color: #34D399; }
-
-	.app-link:hover { transform: translateY(-2px); }
-
-	.app-note {
-		display: inline-block;
-		margin: var(--sp-4) 0 0 var(--sp-4);
-		font-size: var(--fs-small);
-		font-style: italic;
-		color: var(--graphite);
+	.o360-cta:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -8px rgba(13, 28, 66, 0.55); }
+	.o360-cta:focus-visible { outline: 3px solid var(--o360-orange-ink); outline-offset: 3px; }
+	@media (prefers-reduced-motion: reduce) {
+		.o360-cta { transition: none; }
+		.o360-cta:hover { transform: none; }
 	}
+
+	/* Photos : la plus haute à gauche, la seconde décalée, sur une pastille orange (le symbole) */
+	.o360-visual {
+		position: relative;
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: var(--sp-3);
+		align-items: center;
+		min-height: 100%;
+	}
+	.o360-visual::before {
+		content: '';
+		position: absolute;
+		right: -12%;
+		top: -14%;
+		width: 62%;
+		aspect-ratio: 1;
+		border-radius: 50%;
+		background: var(--o360-orange);
+		opacity: 0.9;
+	}
+	.o360-photo { position: relative; display: block; }
+	.o360-photo img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		border-radius: 22px;
+		box-shadow: var(--shadow-md);
+	}
+	.o360-photo--metiers { aspect-ratio: 4 / 5; }
+	.o360-photo--formations { aspect-ratio: 4 / 5; margin-top: var(--sp-8); }
 
 	/* Bannière RevizON : image officielle sur toute la largeur de la zone de contenu,
 	   proportions d'origine (1672×941), jamais recadrée ni déformée */
@@ -1144,6 +1280,8 @@ const frDate = (d: string) => new Date(`${d}T12:00:00`).toLocaleDateString('fr-F
 	}
 
 	.useful-link-logo { align-self: center; }
+	/* Symbole d'Orientation 360 : pastille orange pleine, sans fond blanc ni marge */
+	.useful-link-logo--o360 { padding: 0; background: none; border: 0; }
 
 	.useful-link-name {
 		align-self: end;
@@ -1159,7 +1297,7 @@ const frDate = (d: string) => new Date(`${d}T12:00:00`).toLocaleDateString('fr-F
 		color: var(--graphite);
 	}
 
-	/* Lien sans sous-titre (Orientation 3e) : nom centré verticalement */
+	/* Lien sans sous-titre (Orientation 360) : nom centré verticalement */
 	.useful-link-name:not(:has(+ .useful-link-sub)) { grid-row: span 2; align-self: center; }
 
 	/* ── Tablette et mobile : une seule colonne ; la carte dégradée accueille les niveaux ── */
@@ -1219,6 +1357,12 @@ const frDate = (d: string) => new Date(`${d}T12:00:00`).toLocaleDateString('fr-F
 		.intro-columns {
 			grid-template-columns: 1fr;
 		}
+		/* Orientation 360 : photos en bandeau au-dessus du texte */
+		.o360 { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); padding: var(--sp-6); }
+		.o360-visual { order: -1; min-height: 0; }
+		.o360-visual::before { top: -40%; right: -8%; width: 40%; }
+		.o360-photo--metiers,
+		.o360-photo--formations { aspect-ratio: 16 / 10; margin-top: 0; }
 		.methodology { grid-template-columns: 1fr 1fr; }
 	}
 
@@ -1263,10 +1407,10 @@ const frDate = (d: string) => new Date(`${d}T12:00:00`).toLocaleDateString('fr-F
 		.learn-label { padding-top: 2px; }
 		.news-list { grid-template-columns: 1fr; }
 		.methodology { grid-template-columns: 1fr; }
-		.app { grid-template-columns: 56px minmax(0, 1fr); align-items: start; gap: var(--sp-4); border-radius: var(--radius-lg); }
-		.app-logo { width: 56px; height: 56px; }
-		.app-link { width: 100%; }
-		.app-note { display: block; margin: var(--sp-3) 0 0; text-align: center; }
+		.o360 { padding: var(--sp-5); border-radius: var(--radius-lg); }
+		.o360-pillars { grid-template-columns: minmax(0, 1fr); gap: var(--sp-2); }
+		.o360-pillar { flex-direction: row; align-items: baseline; flex-wrap: wrap; column-gap: var(--sp-2); border-top: 0; border-left: 4px solid var(--pillar); border-radius: 12px; }
+		.o360-cta { width: 100%; padding: 0 var(--sp-4); }
 		.useful-link { border-radius: var(--radius-lg); }
 	}
 
