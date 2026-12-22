@@ -78,6 +78,9 @@ const CRUMB_LABELS: Record<string, string> = {
   // Pages diverses
   'materiel-recommande': 'Matériel recommandé',
   'politique-confidentialite': 'Politique de confidentialité',
+  'a-propos': 'À propos',
+  contact: 'Contact',
+  'mentions-legales': 'Mentions légales',
 };
 
 export function crumbLabel(slug: string): string {

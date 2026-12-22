@@ -1,0 +1,75 @@
+---
+// Gabarit des pages institutionnelles (À propos, Contact, Mentions légales) : même mise en page
+// que la politique de confidentialité, mode sombre compris. Pages indexables, sans publicité.
+import Layout from '../layouts/Layout.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Date affichée sous le titre (ex. « décembre 2026 »). */
+  updated: string;
+}
+
+const { title, description, updated } = Astro.props;
+---
+<Layout title={title} description={description} noAds>
+  <main class="info-page">
+    <h1>{title}</h1>
+    <p><em>Dernière mise à jour : {updated}</em></p>
+    <slot />
+  </main>
+</Layout>
+
+<style>
+  /* Mêmes valeurs que src/pages/politique-confidentialite.astro. Le contenu vient de la page
+     (slot) : les règles passent par :global() sous .info-page pour s'y appliquer. */
+  .info-page {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+  }
+  .info-page :global(h1) {
+    color: var(--primary-dark);
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+  }
+  .info-page :global(h2) {
+    color: var(--primary-dark);
+    font-size: 1.3rem;
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+  }
+  .info-page :global(p),
+  .info-page :global(li) {
+    color: #4b5563;
+    line-height: 1.8;
+    margin-bottom: 0.75rem;
+  }
+  :global([data-theme="dark"]) .info-page :global(p),
+  :global([data-theme="dark"]) .info-page :global(li) {
+    color: #cbd5e1; /* #4b5563 sur fond sombre = 2,36:1 */
+  }
+  .info-page :global(ul) {
+    padding-left: 1.5rem;
+    margin-bottom: 1rem;
+  }
+  /* Liens du texte soulignés (identifiables sans la couleur — WCAG 1.4.1) ; les adresses longues
+     (e-mail, URL) peuvent passer à la ligne sur petit écran. */
+  .info-page :global(a) {
+    color: var(--primary);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+  }
+  .info-page :global(a:hover) {
+    text-decoration-thickness: 2px;
+  }
+  .info-page :global(em) {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  .info-page :global(address) {
+    font-style: normal;
+  }
+</style>
