@@ -43,9 +43,9 @@ export default defineConfig({
     react(),
     tailwind(),
     sitemap({
-      // Quiz de révision générale 3ème S2-S9 : même questionnaire que S10, pages en noindex,follow
-      // (LOT 3 ter) → absents du sitemap. Le quiz S10 reste indexable.
-      filter: (page) => !/\/3eme\/sequence-[2-9]\/quiz\/$/.test(page),
+      // Quiz (5ème, 4ème, 3ème, y compris les « quiz 2 ») : pages en noindex,follow et sans publicité
+      // (audit AdSense) → absents du sitemap.
+      filter: (page) => !/\/[345]eme\/sequence-\d+\/quiz(-2)?\/$/.test(page),
       changefreq: 'weekly',
       priority: 0.7,
       serialize(item) {
