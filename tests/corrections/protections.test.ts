@@ -30,11 +30,39 @@ test('CorrectionUnlock.tsx est identique à la version livrée (5 couleurs autor
   assert.equal(diff.length, 10, '5 lignes remplacées (couleurs) depuis la référence');
 });
 
+// Seule modification autorisée d'une page protégée : retrait des deux liens PDF morts de la 5e S1 A3
+// (mapping-reseau.pdf et correction-mapping.pdf, absents de public/). Le bloc exact est retiré de la version
+// de référence avant comparaison : toute autre différence dans cette page fait toujours échouer le test.
+const AUTORISE: Record<string, string> = {
+  '5eme/sequence-1/activite-3': [
+    '  },',
+    '  {',
+    '    title: "Exercice de mapping réseau",',
+    '    pdfUrl: "/documents/5eme/sequence-1/activite-3/mapping-reseau.pdf"',
+    '  },',
+    '  {',
+    '    title: "Correction du mapping",',
+    '    pdfUrl: "/documents/5eme/sequence-1/activite-3/correction-mapping.pdf"',
+    '',
+  ].join('\n'),
+};
+
 test('les 14 pages du système protégé sont inchangées', () => {
   for (const a of ACTIVITIES.filter((x) => x.legacy)) {
     const file = `src/pages/${a.id}.astro`;
-    assert.equal(read(file), gitShow('HEAD', file), file);
+    const reference = gitShow('HEAD', file);
+    const retrait = AUTORISE[a.id];
+    assert.equal(read(file), retrait ? reference.replace(retrait, '') : reference, file);
   }
+});
+
+test('5e S1 A3 : les deux liens PDF morts sont retirés, le reste de la page protégée est conservé', () => {
+  const page = read('src/pages/5eme/sequence-1/activite-3.astro');
+  assert.ok(!/mapping-reseau\.pdf|correction-mapping\.pdf/.test(page), 'aucun lien vers les deux PDF absents');
+  assert.ok(page.includes('pdfUrl: "/documents/5eme/sequence-1/activite-3/activite-3.pdf"'), 'document de l\'activité conservé');
+  assert.ok(existsSync(join(ROOT, 'public/documents/5eme/sequence-1/activite-3/activite-3.pdf')), 'PDF de l\'activité présent');
+  assert.match(page, /<CorrectionUnlock\s+client:load\s+activityId="5eme\/sequence-1\/activite-3"\s+\/>/, 'formulaire de correction conservé');
+  assert.equal((page.match(/pdfUrl:/g) ?? []).length, 1, 'un seul document listé');
 });
 
 test('les 7 variables CSS protégées sont inchangées', () => {
