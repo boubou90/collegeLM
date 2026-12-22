@@ -17,9 +17,10 @@ const meta = extraQuizMeta('4eme', seqNum, quiz.questions.length);
 // Exemples de questions réellement posées dans le quiz (sans les réponses), rendus en HTML
 // pour que le sujet soit compréhensible sans JavaScript.
 const sample = quiz.questions.slice(0, 3).map(q => q.q);
+// Tous les quiz : noindex,follow et sans publicité (audit AdSense) — page accessible aux élèves, liens suivis.
 ---
 
-<Layout title={meta.title} description={meta.description}>
+<Layout title={meta.title} description={meta.description} noindex noAds>
   <main data-level="4eme" style="max-width: 800px; margin: 0 auto; padding: 2rem 1rem;">
     <header class="quiz-intro">
       <p class="quiz-eyebrow">Technologie 4ème · Séquence {seqNum} · Quiz 2</p>

@@ -19,9 +19,10 @@ const meta = quizMeta('5eme', seqNum, quiz.questions.length);
 const sample = quiz.questions.slice(0, 3).map(q => q.q);
 // Portée réelle du quiz (révision générale, ou couverture partielle de la séquence)
 const scope = getQuizScope('5eme', seqNum);
+// Tous les quiz : noindex,follow et sans publicité (audit AdSense) — page accessible aux élèves, liens suivis.
 ---
 
-<Layout title={meta.title} description={meta.description}>
+<Layout title={meta.title} description={meta.description} noindex noAds>
   <main data-level="5eme" style="max-width: 800px; margin: 0 auto; padding: 2rem 1rem;">
     <header class="quiz-intro">
       <p class="quiz-eyebrow">Technologie 5ème · Séquence {seqNum}</p>

@@ -19,10 +19,11 @@ const meta = quizMeta('3eme', seqNum, quiz.questions.length);
 const sample = quiz.questions.slice(0, 3).map(q => q.q);
 // Portée réelle du quiz (révision générale, ou couverture partielle de la séquence)
 const scope = getQuizScope('3eme', seqNum);
-// Quiz S2-S9 : même questionnaire que S10 → noindex,follow (page accessible aux élèves, liens suivis).
+// Quiz S2-S9 : même questionnaire que S10.
+// Tous les quiz : noindex,follow et sans publicité (audit AdSense) — page accessible aux élèves, liens suivis.
 ---
 
-<Layout title={meta.title} description={meta.description} noindex={!!scope?.shared}>
+<Layout title={meta.title} description={meta.description} noindex noAds>
   <main data-level="3eme" style="max-width: 800px; margin: 0 auto; padding: 2rem 1rem;">
     <header class="quiz-intro">
       <p class="quiz-eyebrow">Technologie 3ème · Séquence {seqNum}</p>
